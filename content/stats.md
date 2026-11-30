@@ -7,7 +7,7 @@ total_km: 78333
 baseline_km: 75000
 since_year: 2009
 # as_of = month of the last good run sync (YYYY-MM). The run sync (strava_activity/adapters/site.py) sets it; the home run-line reads it.
-as_of: 2026-11
+as_of: 2026-12
 # Earth circumference: 40,075 km. Moon distance: 384,400 km.
 
 ## reading_current
