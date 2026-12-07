@@ -26,7 +26,7 @@ function storage(seed = {}, throws = false) {
   };
 }
 
-function run({ origin = 'https://ajin.im', search = '', webdriver = false, store, links = [] } = {}) {
+function run({ frameElement, origin = 'https://ajin.im', search = '', webdriver = false, store, links = [] } = {}) {
   const appended = [];
   const listeners = new Map();
   const document = {
@@ -39,7 +39,7 @@ function run({ origin = 'https://ajin.im', search = '', webdriver = false, store
     createElement: tag => ({ tagName: tag }),
     head: { appendChild: node => appended.push(node) },
   };
-  const window = { location: { origin, search } };
+  const window = { location: { origin, search }, frameElement };
   const context = {
     window, document, navigator: { webdriver }, localStorage: store || storage(),
     URLSearchParams, Date, encodeURIComponent,
@@ -101,4 +101,11 @@ test('navigation retargeting remains active when analytics is blocked', () => {
   assert.equal(explicit.target, '_self');
   assert.equal(explicit.rel, 'author');
   assert.equal(anchor.target, '');
+});
+
+test('the browse wrapper counts only one page view per arrival', () => {
+  const host = { hasAttribute: name => name === 'data-browse-embed' };
+  const child = run({ frameElement: host });
+  assert.equal(child.appended.length, 0);
+  assert.equal(run({ frameElement: { hasAttribute: () => false } }).appended.length, 1);
 });

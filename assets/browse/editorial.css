@@ -1,0 +1,63 @@
+/* Additions to Essential D's paper, EB Garamond and Space Grotesk. */
+.writing-label { color:var(--soft); font:italic 19px/1.25 var(--type); margin:0 0 .45em; }
+.excerpt .prose { margin-top:clamp(16px,2.2vw,24px); }
+.excerpt .prose h4 { font:600 1em/1.3 var(--type); }
+.continue, .back-link, .original { display:inline-flex; align-items:center; min-height:44px; }
+.continue { margin-top:9px; font:500 19px/1.3 var(--type); text-underline-offset:.2em; }
+.source-line, .original { color:var(--soft); font:13px/1.45 var(--labels); }
+.source-line { margin:9px 0 0; }
+.classified .writing-label { margin-top:0; }
+.classified .classified-kicker { margin-bottom:.2em; }
+.foot { display:block; }
+.foot-links { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 18px; }
+.foot-links a { font:14px/1.25 var(--labels); }
+.foot .footnote { display:block; margin:6px 0 0; color:var(--soft); font:13px/1.4 var(--labels); }
+.moon-link { gap:9px; }
+.moon-mark { position:relative; display:inline-block; width:30px; height:1px; background:#9b9286; }
+.moon-mark::before,.moon-mark::after { position:absolute; content:""; border-radius:50%; top:50%; transform:translate(-50%,-50%); }
+.moon-mark::before { left:var(--progress); width:5px; height:5px; background:var(--oxide); }
+.moon-mark::after { left:100%; width:7px; height:7px; background:var(--paper); border:1px solid var(--soft); }
+.resume { position:sticky; top:0; z-index:2; background:var(--paper); border-bottom:1px solid var(--rule); }
+.back-link { gap:.4em; color:var(--oxide); font:14px/1.2 var(--labels); }
+#continue, #browse, li[id^="item-"], input[id^="choose-"] { scroll-margin-block-start:52px; }
+#browse:focus { outline:2px solid var(--oxide); outline-offset:2px; }
+#continue:focus { outline:none; }
+.portal-compact .continue { margin-block:7px 3px; }
+.portal-compact .screen-note { margin:0; }
+.console-glimpse,.machine-glimpse { display:block; width:min(100%,410px); height:auto; margin-top:8px; }
+.machine-glimpse { width:auto; max-width:100%; height:clamp(150px,27vh,245px); }
+.native-paper { width:min(960px,calc(100% - 2 * var(--inset))); }
+.paper-frame { display:block; border:0; width:100%; height:70vh; }
+.original { margin-block:3px; }
+.year-jump { width:6.2em; position:relative; }
+.year-jump nav { position:absolute; left:auto; right:0; transform:none; z-index:2; display:grid; min-width:120px; padding:4px 14px; background:var(--paper); border:1px solid var(--rule); gap:0; }
+.catalog-group { border-bottom:1px solid var(--rule); }
+.catalog-group summary { cursor:pointer; padding-block:10px; min-height:48px; color:var(--ink); font:23px/1.25 var(--type); }
+.catalog-group summary span { color:var(--soft); font:13px/1.2 var(--labels); }
+.catalog-group[open] ol { margin-inline-start:16px; }
+.follow-page h2 { margin-top:25px; font:500 28px/1.2 var(--type); }
+.follow-page ul { list-style:none; margin:8px 0 0; padding:0; }
+.follow-page li a { display:inline-flex; min-height:44px; align-items:center; }
+.immersive { display:flex; flex-direction:column; height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+.return-head { display:flex; flex:0 0 auto; justify-content:space-between; align-items:center; gap:10px; padding:0 max(14px,env(safe-area-inset-left)); border-bottom:1px solid var(--rule); }
+.return-head > a { min-height:44px; display:inline-flex; align-items:center; font:14px/1.2 var(--labels); }
+.immersive main { flex:1; min-height:0; }
+.immersive iframe { display:block; width:100%; height:100%; border:0; }
+@media(max-width:530px) {
+  .year-jump { width:5.7em; }
+  .native-paper { width:calc(100% - 16px); }
+  .index .forms { column-gap:11px; }
+  .excerpt .prose { line-height:1.37; }
+}
+
+/* Short entries leave the personal detail and illustration note at the foot
+   of the screen; on longer ones the footer follows the reading column. */
+body:not(.steady-reader):not(.immersive):not(:has(.checklist)) { display:flex; flex-direction:column; min-height:100vh; min-height:100svh; }
+body:not(.steady-reader):not(.immersive):not(:has(.checklist)) > main { margin-bottom:clamp(38px,6vw,76px); }
+body:not(.steady-reader):not(.immersive):not(:has(.checklist)) > .foot { margin-top:auto; }
+.foot .footnote { font:15px/1.4 var(--type); text-wrap:pretty; }
+.foot .moon-link { font-size:13px; }
+.portal-launch { display:block; width:fit-content; max-width:100%; color:var(--oxide); text-decoration:none; }
+.portal-launch .continue { text-decoration:underline; text-underline-offset:.2em; }
+.portal-launch:is(:hover,:focus-visible) .continue { text-decoration-thickness:2px; }
+.year-jump { width:auto; }

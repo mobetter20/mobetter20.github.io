@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build Home and the stats pages from templates and committed content.
 
-Home reads its pinned cartoon and running stats through paper_site. Running,
+Home reads the selected browsing sequence. Running,
 Reading and Learning read content/stats.md. The daily running adapter relies on
 this output set; Writing and Building belong to the explicit build_sections
 publisher, never this daily entry point.
@@ -18,8 +18,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import home_catalog
-import paper_site
+import build_browse
 
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_TEMPLATE_PATH = ROOT / "templates" / "root.html"
@@ -263,8 +262,6 @@ def replacements_for_root() -> dict[str, str]:
     if not learning:
         raise StatsError("learning: section body is empty")
 
-    paper_home = paper_site.render_home(total_km, since_year, running_as_of)
-
     return {
         "{{running_total_km}}": total_km_fmt,
         "{{running_since}}": str(since_year),
@@ -276,14 +273,12 @@ def replacements_for_root() -> dict[str, str]:
         "{{reading_year}}": reading_year_str,
         "{{learning}}": learning,
         "{{running_as_of}}": running_as_of,
-        "{{paper_home}}": paper_home,
-        "{{paper_head}}": paper_site.head("home"),
     }
 
 
 def expected_root() -> str:
     """Return the exact current source-derived home document."""
-    return render(ROOT_TEMPLATE_PATH, replacements_for_root())
+    return build_browse.home()
 
 
 def check_home() -> None:
@@ -316,7 +311,7 @@ def build(check_only: bool = False, root_only: bool = False) -> None:
         )
 
     for tpl, out_path in targets:
-        output = render(tpl, replacements)
+        output = expected_root() if tpl == ROOT_TEMPLATE_PATH else render(tpl, replacements)
         if check_only:
             print(f"--check mode: would write {out_path} ({len(output)} bytes)")
         else:
@@ -338,7 +333,7 @@ def main() -> int:
             print(f"checked {INDEX_PATH}")
         else:
             build(check_only=args.check, root_only=args.root_only)
-    except (StatsError, home_catalog.CatalogError, ValueError) as e:
+    except (StatsError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     return 0

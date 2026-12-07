@@ -14,6 +14,7 @@ import build_root
 import build_essays
 import build_writes
 import home_catalog
+import build_browse
 import paper_site
 import build_sections
 
@@ -58,34 +59,22 @@ class HomeBuildTest(unittest.TestCase):
             output = Path(directory) / "index.html"
             with patch.object(build_root, "STATS_PATH", stats), patch.object(build_root, "INDEX_PATH", output):
                 build_root.build(root_only=True)
-                self.assertIn("80,000", output.read_text())
-                self.assertIn('--progress:20.812%', output.read_text())
+                self.assertNotIn("80,000", output.read_text())
+                self.assertEqual(output.read_text(), build_root.expected_root())
                 build_root.check_home()
                 output.write_text(output.read_text() + "stale")
                 with self.assertRaises(build_root.StatsError):
                     build_root.check_home()
 
-    def test_distinct_home_with_running_below_the_work(self):
+    def test_home_opens_with_the_saved_cartoon(self):
         output = build_root.expected_root()
-        self.assertIn('class="home-page"', output)
-        self.assertNotIn('is running</a>', output)
-        self.assertEqual(output.count('href="/is/running/"'), 1)
-        self.assertNotIn('href="/is/writing/bird-coo/"', output)
-        self.assertNotIn('data-essay-slug', output)
-        self.assertNotRegex(output, r'<a\b[^>]*href="/(?:writes|wrote)/')
-        self.assertLess(output.index('id="writing-heading"'), output.index('id="building-heading"'))
-        self.assertLess(output.index('</main>'), output.index('class="running"'))
-        self.assertIn('href="/is/building/kenbaiki/"', output)
-        self.assertNotIn('home-images.js', output)
-        self.assertIn('href="/is/writing/austen-at-work/" target="_self"', output)
-        self.assertNotIn('id="cartoon-dialog"', output)
-        self.assertNotIn('Local mock', output)
+        self.assertIn('class="steady-reader"', output)
+        self.assertIn('data-slug="the-other-bird"', output)
+        self.assertIn('href="/browse/archive.html" target="_self"', output)
+        self.assertIn('href="/browse/negative-id.html" target="_self" rel="next"', output)
+        self.assertIn('Illustrations generated with AI.', output)
+        self.assertNotIn('/is/running/', output)
         self.assertNotIn('content="noindex', output)
-        running = build_root.parse_kv(build_root.require(build_root.parse_stats(build_root.STATS_PATH), "running"), "running")
-        self.assertIn(build_root.as_of_label(running.get("as_of", "")), output)
-        self.assertEqual(build_root.as_of_label("2026-07"), "to July 2026")
-        with self.assertRaises(build_root.StatsError):
-            build_root.as_of_label("July 2026")
 
     def test_daily_build_does_not_rewrite_sections(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -202,9 +191,10 @@ class HomeBuildTest(unittest.TestCase):
         baseline = paper_site.render_writing(essays).split('<section id="selection"')[1].split('<section id="all"')[0]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            with patch.object(build_writes, "WRITES_ROOT", root / "writes"), patch.object(build_root, "INDEX_PATH", root / "index.html"), patch.object(build_sections, "OUTPUT_ROOT", root), patch.object(build_writes, 'collect_items', return_value=[fixture, *essays]):
+            with patch.object(build_writes, "WRITES_ROOT", root / "writes"), patch.object(build_root, "INDEX_PATH", root / "index.html"), patch.object(build_sections, "OUTPUT_ROOT", root), patch.object(build_writes, 'collect_items', return_value=[fixture, *essays]), patch.object(build_browse, 'build') as browse_build:
                 build_writes.main()
                 build_root.check_home()
+                browse_build.assert_called_once_with()
             writing = (root / 'is/writing/index.html').read_text()
             self.assertEqual(writing.split('<section id="selection"')[1].split('<section id="all"')[0], baseline)
             self.assertIn('href="/writes/new-essay/"', writing.split('<ol id="writing-list"')[1])

@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-06T20:32:47Z",
+  "status": "stale",
+  "summary": {
+    "total": 18,
+    "auto": 16,
+    "manual": 1,
+    "seed": 0,
+    "stale": 1,
+    "failures": 1
+  },
+  "stale_indicators": [
+    {
+      "id": "elder-pov",
+      "label": "Elderly poverty rate (66+)",
+      "provider": "oecd",
+      "error": "Provider response could not be parsed.",
+      "last_updated": "2026-09-10"
+    }
+  ],
+  "failed_providers": [
+    "oecd"
+  ],
+  "providers": {
+    "kosis": {
+      "status": "healthy",
+      "indicators": [
+        "tfr",
+        "marriages",
+        "youth-unemp",
+        "single-hh",
+        "kcontent",
+        "kpop-share"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    },
+    "ecos": {
+      "status": "healthy",
+      "indicators": [
+        "hh-debt",
+        "kospi"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    },
+    "kosis_visual_relation": {
+      "status": "healthy",
+      "indicators": [
+        "suicide",
+        "private-edu"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    },
+    "oecd": {
+      "status": "degraded",
+      "indicators": [
+        "elder-pov"
+      ],
+      "last_success_at": "2026-09-10T04:44:26Z",
+      "errors": [
+        "elder-pov: Provider response could not be parsed."
+      ]
+    },
+    "airkorea": {
+      "status": "healthy",
+      "indicators": [
+        "pm25"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    },
+    "customs_item_trade": {
+      "status": "healthy",
+      "indicators": [
+        "semis",
+        "cosmetics",
+        "ramen-exports"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    },
+    "tourism_stats": {
+      "status": "healthy",
+      "indicators": [
+        "tourists"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    },
+    "manual": {
+      "status": "healthy",
+      "indicators": [
+        "passport"
+      ],
+      "last_success_at": null,
+      "errors": []
+    },
+    "fsc_stock": {
+      "status": "healthy",
+      "indicators": [
+        "samsung"
+      ],
+      "last_success_at": "2026-12-06T20:32:47Z",
+      "errors": []
+    }
+  },
+  "manual_reviews": [
+    {
+      "id": "passport",
+      "label": "Passport power",
+      "last_updated": "2026-01-08",
+      "next_review_at": "2027-04-03",
+      "review_window_days": 450
+    }
+  ],
+  "failures": [
+    "elder-pov (oecd): Provider response could not be parsed."
+  ],
+  "source_ladder": {
+    "1": "official_api",
+    "2": "official_download",
+    "3": "public_scrape",
+    "4": "manual_curated"
+  }
+}

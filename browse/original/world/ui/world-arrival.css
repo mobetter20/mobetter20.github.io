@@ -1,0 +1,43 @@
+/* These adjustments use the source site's own type, palette and components. */
+.world-witness { padding: .45rem 1rem; }
+.world-witness .qt { margin: .4rem 0; }
+.world-evidence { margin: .5rem 1rem; }
+.world-evidence > summary {
+  padding: .5rem .6rem;
+  color: #655b4d;
+  font: 12px 'IBM Plex Mono', monospace;
+  cursor: pointer;
+}
+.world-evidence[open] > .card { margin-inline: 0; }
+.world-evidence + .card .q { margin-top: 0; }
+.world-apparatus-context > summary { cursor: pointer; }
+.obm-figure > .obm-coup { margin: 14px 16px; }
+.world-docket-scroll { max-width: 100%; overflow-x: auto; }
+@media (max-width: 520px) {
+  .shell:has(.world-evidence) { margin-top: 0; }
+  .shell:has(.world-evidence) .hd { padding: .65rem 1rem; }
+  .shell:has(.world-evidence) .hd-back { margin-bottom: .25rem; }
+  .shell:has(.world-evidence) .prog { padding: .55rem 1rem .25rem; }
+  .world-witness { padding: .15rem .6rem; }
+  .world-witness .qt { margin: .2rem 0; padding: .5rem .75rem; }
+  .world-evidence { margin-block: .2rem; }
+  .world-evidence > summary { padding: .4rem .3rem; }
+  .world-evidence + .card { padding: .85rem 1rem; }
+  .world-evidence + .card .q { margin: 0 0 .7rem; }
+  .obm-page:has(.world-apparatus-context) { padding-top: 18px; }
+  .obm-page:has(.world-apparatus-context) > .obm-masthead { margin-bottom: 12px; }
+  .world-apparatus-context > .obm-designation { margin-bottom: 14px; }
+  .world-apparatus-context + .obm-figure .obm-btn { min-height: 44px; }
+  /* The source has five labels/controls on one line. On a phone they leave
+     only the thumb's width to drag. Keep its labels and make the track usable. */
+  .obm-figure .obm-coup {
+    display: grid;
+    grid-template: "caption limit" auto "track track" 44px "low high" auto / 1fr 1fr;
+    gap: 0 8px;
+  }
+  .obm-figure .obm-coup > :first-child { grid-area: caption; }
+  .obm-figure .obm-coup > :nth-child(2) { grid-area: low; }
+  .obm-figure .obm-coup > input { grid-area: track; margin: 0; width: 100%; height: 44px; }
+  .obm-figure .obm-coup > :nth-child(4) { grid-area: high; justify-self: end; }
+  .obm-figure .obm-clamp { grid-area: limit; justify-self: end; }
+}

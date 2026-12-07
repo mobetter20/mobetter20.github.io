@@ -47,9 +47,9 @@ The app launcher points to that checkout's script, so ordinary source updates ta
 
 ## What gets featured
 
-Adding work updates Browse all, ordered by publication date, newest first. It never expands or changes the hand-picked Writing selection or Home.
+Adding work updates the Writing archive and D’s Archive, ordered by publication date. The hand-picked Writing selection and the Home browsing sequence are edited separately.
 
-Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. Home separately keeps Austen, Kenbaiki and the smaller Running strip.
+Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The Home browsing sequence is set in `content/browse.json`.
 
 A plain request such as “Replace the top essay with Dear Seoul; keep Randall Flagg below” is enough. No code instructions are needed. [The source map](MAINTENANCE.md#where-to-make-changes) identifies the exact controls for another session.
 
@@ -80,8 +80,8 @@ Ajin can attach images and say **“Publish these”**, or **“Add this illustr
 ## Fixed defaults for images
 
 - New cartoons get their own reader and a newest-first Writing entry. Date defaults to today in Asia/Seoul; confirm it if a preview spans days. Future publication dates are rejected.
-- Austen stays on Home. New images are never featured automatically.
-- Home C is fixed: complete Austen art/caption, Kenbaiki machine preview, then the smaller Running strip and email. Do not add prose, comedy, Coo or catalog rotation to Home.
+- New images enter the archives. The Home sequence is curated separately.
+- Home opens the first entry in the selected sequence. Edit `content/browse.json` to change the order and run `python3 _scripts/build_writes.py` to regenerate Home and Archive.
 - Every catalog cartoon is surfaced through Writing, the overview and native slides. The viewer swaps prepared slides in place and warms only neighbouring artwork. Swipe is an optional touch enhancement; native arrows must remain sufficient without JavaScript or when enhanced loading fails.
 - Preserve the complete image in lossless WebP with a clean filename, actual dimensions and pixel verification. The same batch check generates smaller screen copies automatically. Opening the art full size still uses the lossless original. Publish the intended artwork as supplied; the workflow does not add a byline to an unsigned image.
 - Hide external titles on readers, slides and the cartoon overview by default, even when a title adds context. Use `--show-title` only when Ajin explicitly requests a visible heading. Supplying a title alone does not opt in. Keep titles in Writing, URLs, sharing metadata and accessible headings; preserve separate captions. Never infer panel divisions from aspect ratio.

@@ -1,0 +1,111 @@
+/* The native page owns its typefaces, colors, illustration and state. */
+body[data-instrument] { --entry-edge: clamp(14px, 3vw, 28px); --entry-top: clamp(18px, 3vw, 28px); }
+body[data-instrument] :is(input[type="text"], input[type="date"], textarea, select) { font-size: max(1rem, 16px); }
+body[data-instrument] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+body[data-instrument="questions"] {
+  justify-content: flex-start; padding: var(--entry-top) var(--entry-edge) 20px;
+}
+[data-instrument="questions"] .play-title {
+  margin-bottom: .55em; font-size: clamp(1.6rem, 4vw, 2.15rem);
+}
+[data-instrument="questions"] .progress { margin-bottom: 5px; color: var(--muted); }
+[data-instrument="questions"] .prompt { margin: 0 0 14px; text-align: center; }
+[data-instrument="questions"] .card-inner { min-height: clamp(152px, 27vh, 219px); }
+[data-instrument="questions"] .back-link {
+  margin: 12px 0 0; padding-block: 12px; min-height: 44px; display: inline-grid; align-items: center;
+}
+
+[data-instrument="rehearsal"] .wrap { padding: var(--entry-top) var(--entry-edge) 38px; }
+[data-instrument="rehearsal"] .masthead .title { font-size: 18px; color: var(--fg); }
+[data-instrument="rehearsal"] .masthead .sub, [data-instrument="rehearsal"] .diffnote { font-size: 13px; }
+body[data-instrument="rehearsal"] { --fg-dim: #989fa9; --fg-faint: #8e97a3; }
+[data-instrument="rehearsal"] .optional { text-transform: none; letter-spacing: normal; }
+[data-instrument="rehearsal"] .init { margin-bottom: 14px; }
+[data-instrument="rehearsal"] .prefix-field { min-height: 44px; }
+[data-instrument="rehearsal"] .label { font-size: 12px; }
+[data-instrument="rehearsal"] #draft { min-height: 94px; }
+[data-instrument="rehearsal"] #commitBtn { min-height: 44px; font-size: 14px; }
+[data-instrument="rehearsal"] .stage:not(:has(.commit)) :is(.repoline, .section, #resetBtn) { display: none; }
+[data-instrument="rehearsal"] .repo:has(b:empty) { display: none; }
+[data-instrument="rehearsal"] .statusbar .seg { white-space: nowrap; }
+[data-instrument="rehearsal"] .statusbar a { text-decoration: underline !important; text-underline-offset: .2em; }
+
+body[data-instrument="deadend"] {
+  height: auto; justify-content: flex-start; padding: var(--entry-top) var(--entry-edge) 20px;
+}
+[data-instrument="deadend"] #frame { gap: 18px; }
+[data-instrument="deadend"] #subtitle, [data-instrument="deadend"] #input-guidance { font-size: 14px; color: #ababab; }
+[data-instrument="deadend"] .submit-btn { min-height: 44px; font-size: 13px; }
+[data-instrument="deadend"] #back-link { color: #939393; min-height: 44px; }
+[data-instrument="deadend"] :is(#input, #refute-input)::placeholder { color: #858585; }
+
+[data-instrument="debug-u"] .app { padding: var(--entry-top) var(--entry-edge) 24px; }
+[data-instrument="debug-u"] .header { padding-top: 0; margin-bottom: 18px; }
+[data-instrument="debug-u"] .prompt-sub { margin-bottom: 9px; font-size: 13px; }
+[data-instrument="debug-u"] .raw-textarea { min-height: 64px; height: 68px; }
+[data-instrument="debug-u"] .quick-fills { gap: 5px; margin: 8px 0 12px; }
+[data-instrument="debug-u"] .qf {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 4px 8px; font-size: 12px;
+}
+[data-instrument="debug-u"] .concept-note { margin: 14px 0; }
+[data-instrument="debug-u"] .boot-msg { opacity: 1; animation: none; }
+
+[data-instrument="label"] #app {
+  align-items: flex-start; padding: var(--entry-top) var(--entry-edge) 12px; min-height: auto;
+}
+[data-instrument="label"] .card { margin-block: 0; }
+[data-instrument="label"] .label-grid { margin-top: 22px; }
+[data-instrument="label"] a[href*="/bus/rack/"] {
+  position: static !important; display: inline-grid; align-items: center;
+  margin-inline-start: var(--entry-edge); min-height: 44px;
+}
+
+body[data-instrument="halflife"] { padding: 0 var(--entry-edge) 16px; }
+[data-instrument="halflife"] header { padding-top: var(--entry-top); }
+[data-instrument="halflife"] h1 { font-size: 18px; }
+[data-instrument="halflife"] .sub { text-transform: none; font-size: 14px; letter-spacing: .015em; }
+[data-instrument="halflife"] form { padding-top: 17px; }
+[data-instrument="halflife"] .field { margin-bottom: 14px; }
+[data-instrument="halflife"] label { font-size: 12px; }
+[data-instrument="halflife"] :is(#feel, #prior, #onset, #run) { min-height: 44px; }
+[data-instrument="halflife"] #run { font-size: 13px; }
+
+@media (min-width: 18.5rem) and (max-width: 40rem) {
+  [data-instrument="label"] .label-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  [data-instrument="label"] .label-button { min-height: 48px; padding: 10px 8px; overflow-wrap: anywhere; }
+}
+@media (max-width: 40rem) {
+  [data-instrument="label"] .card { padding: 32px 16px 22px; }
+  [data-instrument="label"] .entry-subtitle { margin-bottom: 0; }
+}
+
+[data-instrument="rehearsal"] .stage .editor { margin-bottom: 12px; }
+[data-instrument="rehearsal"] .init:has(input[readonly]) .optional { display: none; }
+[data-instrument="rehearsal"] .repoline { margin-top: 16px; }
+[data-instrument="debug-u"] .logo-row { margin-bottom: 3px; }
+[data-instrument="debug-u"] .header { padding-bottom: 8px; margin-bottom: 12px; }
+[data-instrument="debug-u"] .prompt-sub { line-height: 1.4; }
+[data-instrument="halflife"] .intensity-head label { margin-bottom: 0; }
+[data-instrument="halflife"] .unit { white-space: normal; margin-bottom: .8em; }
+
+@media (max-width: 32rem) {
+  [data-instrument="debug-u"] .quick-fills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-instrument="debug-u"] .qf { letter-spacing: 0; line-height: 1.3; }
+  [data-instrument="halflife"] form { padding-top: 14px; }
+  [data-instrument="halflife"] .field { margin-bottom: 11px; }
+}
+
+
+/* The original floating rack link covers the assay button inside a short pane. */
+[data-instrument="halflife"] .bus-home {
+  position: static; display: flex; align-items: center; width: fit-content; min-height: 44px;
+  margin: 8px max(0px, calc((100% - 680px) / 2)) 0; z-index: auto;
+}
+@media (max-width: 32rem) and (max-height: 32rem) {
+  [data-instrument="halflife"] header { padding-bottom: 10px; }
+  [data-instrument="halflife"] form { padding-top: 10px; }
+  [data-instrument="halflife"] .field { margin-bottom: 5px; }
+  [data-instrument="halflife"] label { margin-bottom: 4px; }
+  [data-instrument="halflife"] .intensity-head label { margin-bottom: 0; }
+}
