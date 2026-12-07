@@ -62,12 +62,15 @@ def shell(title, body, classes="", canonical="", hidden=False, image=""):
                  '<meta name="twitter:card" content="summary_large_image">')
     css = "".join(f'<link rel="stylesheet" href="/assets/browse/{name}.css">'
                   for name in ("style", "refinement", "editorial", "reader"))
+    embedded_navigation = ""
+    if "data-browse-embed" in body:
+        embedded_navigation = '<script defer src="/assets/browse/embedded-navigation.js"></script>'
     return f"""<!doctype html>
 {GENERATED}
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{h(title)}</title>{head}<link rel="icon" href="/img/a1.png">{css}
-<script defer src="/analytics.js"></script><script defer src="/assets/browse/random.js"></script>
+<script defer src="/analytics.js"></script><script defer src="/assets/browse/random.js"></script>{embedded_navigation}
 </head><body{classes}>{body}</body></html>
 """
 
