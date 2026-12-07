@@ -160,7 +160,7 @@
       "kind": "Essay",
       "day": "2026-11-18",
       "url": "/writes/an-open-letter-to-jensen-huang-from-his-leather-jacket/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>An Open Letter to Jensen Huang From His Leather Jacket</h1><div class=\"prose\"><p>Dear Jensen,</p><p>I would like you to stop wearing me in public for a while.</p><p>I don&#x27;t think this is an unreasonable request. I have stood by you for nearly twenty years. During that time, I have endured countless conferences, long-haul flights, and temperatures at which no reasonable person would consider wearing leather.</p></div><a href=\"/writes/an-open-letter-to-jensen-huang-from-his-leather-jacket/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>An Open Letter to Jensen Huang From His Leather Jacket</h1><div class=\"prose\"><p>Dear Jensen,</p><p>I would like you to stop wearing me in public for a while.</p><p>I don&#x27;t think this is an unreasonable request. I have stood by you for nearly twenty years. During that time, I have endured countless conferences, long-haul flights, and temperatures at which no reasonable person would consider wearing leather.</p></div><a href=\"/writes/an-open-letter-to-jensen-huang-from-his-leather-jacket/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "november-in-my-soul": {
       "title": "November in my soul",
@@ -175,7 +175,7 @@
       "kind": "Essay",
       "day": "2026-11-13",
       "url": "/writes/i-cant-watch-tv-without-doing-math/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>I Can&#x27;t Watch TV Without Doing Math</h1><div class=\"prose\"><p>I can&#x27;t watch television without doing maths anymore.</p><p>A woman is confronting her husband about his affair. She&#x27;s crying, he&#x27;s lying, and I&#x27;m trying to work out how they afford their London flat.</p></div><a href=\"/writes/i-cant-watch-tv-without-doing-math/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>I Can&#x27;t Watch TV Without Doing Math</h1><div class=\"prose\"><p>I can&#x27;t watch television without doing maths anymore.</p><p>A woman is confronting her husband about his affair. She&#x27;s crying, he&#x27;s lying, and I&#x27;m trying to work out how they afford their London flat.</p></div><a href=\"/writes/i-cant-watch-tv-without-doing-math/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "dear-seoul": {
       "title": "Dear Seoul,",
@@ -183,7 +183,7 @@
       "kind": "Essay",
       "day": "2026-11-10",
       "url": "/writes/dear-seoul/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Dear Seoul,</h1><div class=\"prose\"><p>For a while, I wondered whether we might still make things work.</p><p>I suppose what hurts most is that I&#x27;ve been faithful to you all these years. I&#x27;ve tolerated your moods, your expenses, the constant renovations. I&#x27;ve defended you when people said you were becoming impossible.</p></div><a href=\"/writes/dear-seoul/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Dear Seoul,</h1><div class=\"prose\"><p>For a while, I wondered whether we might still make things work.</p><p>I suppose what hurts most is that I&#x27;ve been faithful to you all these years. I&#x27;ve tolerated your moods, your expenses, the constant renovations. I&#x27;ve defended you when people said you were becoming impossible.</p></div><a href=\"/writes/dear-seoul/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "the-dislike-button-and-the-rise-of-bad-engagement": {
       "title": "A good time to be Randall Flagg.",
@@ -191,7 +191,7 @@
       "kind": "Essay",
       "day": "2026-11-09",
       "url": "/writes/the-dislike-button-and-the-rise-of-bad-engagement/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>A good time to be Randall Flagg.</h1><div class=\"prose\"><p>“There’s no such thing as bad publicity” has become a business model on social media. For people who live off outrage, there’s no such thing as bad engagement. It feels like a good time to be Randall Flagg.</p></div><a href=\"/writes/the-dislike-button-and-the-rise-of-bad-engagement/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>A good time to be Randall Flagg.</h1><div class=\"prose\"><p>“There’s no such thing as bad publicity” has become a business model on social media. For people who live off outrage, there’s no such thing as bad engagement. It feels like a good time to be Randall Flagg.</p></div><a href=\"/writes/the-dislike-button-and-the-rise-of-bad-engagement/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "we-cant-both-do-tuesday": {
       "title": "We can’t both do Tuesday",
@@ -889,7 +889,7 @@
       "kind": "Comedy",
       "day": "2023-11-30",
       "url": "/writes/mug-shot-of-my-desk/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Mug Shot of My Desk</h1><div class=\"prose\"><h4><strong>Mug 1</strong>: Decaf Coffee</h4><p>Haven’t been sleeping well.</p><h4><strong>Mug 2</strong>: Caffeinated Coffee</h4><p>Haven’t been sleeping well.</p></div><a href=\"/writes/mug-shot-of-my-desk/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Mug Shot of My Desk</h1><div class=\"prose\"><h4><strong>Mug 1</strong>: Decaf Coffee</h4><p>Haven’t been sleeping well.</p><h4><strong>Mug 2</strong>: Caffeinated Coffee</h4><p>Haven’t been sleeping well.</p></div><a href=\"/writes/mug-shot-of-my-desk/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "i-would-hurt-a-fly": {
       "title": "I Would Hurt a Fly",
@@ -897,7 +897,7 @@
       "kind": "Comedy",
       "day": "2023-08-21",
       "url": "/writes/i-would-hurt-a-fly/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>I Would Hurt a Fly</h1><div class=\"prose\"><p>Don’t tell this to anyone.</p><p>There’s a fly in my fridge.</p><p>I just saw it flying in</p><p>towards yesterday’s sushi, unconcerned.</p></div><a href=\"/writes/i-would-hurt-a-fly/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>I Would Hurt a Fly</h1><div class=\"prose\"><p>Don’t tell this to anyone.</p><p>There’s a fly in my fridge.</p><p>I just saw it flying in</p><p>towards yesterday’s sushi, unconcerned.</p></div><a href=\"/writes/i-would-hurt-a-fly/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "farewell-to-the-pen-that-just-fell-behind-the-desk": {
       "title": "Farewell to the Pen That Just Fell Behind The Desk",
@@ -905,7 +905,7 @@
       "kind": "Comedy",
       "day": "2023-08-08",
       "url": "/writes/farewell-to-the-pen-that-just-fell-behind-the-desk/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Farewell to the Pen That Just Fell Behind The Desk</h1><div class=\"prose\"><p>Dear Parker,</p><p>I hope this letter finds you well, wherever you might be. I imagine you nestled in a dust bunny or cozying up to a Cheez-it maturing under my desk.</p></div><a href=\"/writes/farewell-to-the-pen-that-just-fell-behind-the-desk/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Farewell to the Pen That Just Fell Behind The Desk</h1><div class=\"prose\"><p>Dear Parker,</p><p>I hope this letter finds you well, wherever you might be. I imagine you nestled in a dust bunny or cozying up to a Cheez-it maturing under my desk.</p></div><a href=\"/writes/farewell-to-the-pen-that-just-fell-behind-the-desk/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "why-i-m-definitely-having-a-kid": {
       "title": "Why I’m Definitely Having a Kid",
@@ -927,7 +927,7 @@
       "kind": "Comedy",
       "day": "2023-06-13",
       "url": "/writes/i-feel-neglected-the-solitary-life-of-a-once-worn-lingerie/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>I Feel Neglected : The Solitary Life of a Once-Worn Lingerie</h1><div class=\"prose\"><p>Dear Lady of the Drawer,</p><p>I write to you from the depths of your drawer, squished between the sensible cotton panties and that ambitious sports bra you’ve never worn. Yes, it’s me. The ‘Crimson Conspiracy,’ $120 worth of cat’s cradle you splurged on for the anniversary trip.</p></div><a href=\"/writes/i-feel-neglected-the-solitary-life-of-a-once-worn-lingerie/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>I Feel Neglected : The Solitary Life of a Once-Worn Lingerie</h1><div class=\"prose\"><p>Dear Lady of the Drawer,</p><p>I write to you from the depths of your drawer, squished between the sensible cotton panties and that ambitious sports bra you’ve never worn. Yes, it’s me. The ‘Crimson Conspiracy,’ $120 worth of cat’s cradle you splurged on for the anniversary trip.</p></div><a href=\"/writes/i-feel-neglected-the-solitary-life-of-a-once-worn-lingerie/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "seoul-my-soul": {
       "title": "Seoul My Soul",
@@ -942,7 +942,7 @@
       "kind": "Comedy",
       "day": "2023-03-29",
       "url": "/writes/water-cooler-topics-for-wfh-spouses/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Water Cooler Topics for WFH Spouses</h1><div class=\"prose\"><p>Working from home has its perks, but when it comes to socializing with your co-worker, things can get a bit tricky. You don’t want to end up gossiping about the cat, or worse, your home office politics!</p></div><a href=\"/writes/water-cooler-topics-for-wfh-spouses/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Water Cooler Topics for WFH Spouses</h1><div class=\"prose\"><p>Working from home has its perks, but when it comes to socializing with your co-worker, things can get a bit tricky. You don’t want to end up gossiping about the cat, or worse, your home office politics!</p></div><a href=\"/writes/water-cooler-topics-for-wfh-spouses/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "farewell-to-the-fork": {
       "title": "Farewell to The Fork",
@@ -950,7 +950,7 @@
       "kind": "Comedy",
       "day": "2023-03-15",
       "url": "/writes/farewell-to-the-fork/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Farewell to The Fork</h1><div class=\"prose\"><p>Farewell to the fork that I let slip, <br />Down behind the cabinet, oh what a trip! <br />I was eating at my desk, in a rush to complete,<br />And without a second thought, I let you retreat.</p></div><a href=\"/writes/farewell-to-the-fork/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Farewell to The Fork</h1><div class=\"prose\"><p>Farewell to the fork that I let slip, <br />Down behind the cabinet, oh what a trip! <br />I was eating at my desk, in a rush to complete,<br />And without a second thought, I let you retreat.</p></div><a href=\"/writes/farewell-to-the-fork/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "a-farewell-speech-from-an-ex-child": {
       "title": "A Farewell Speech From An Ex-Child",
@@ -972,7 +972,7 @@
       "kind": "Comedy",
       "day": "2023-02-06",
       "url": "/writes/wife-evolves-into-a-scarier-pokemon/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Wife Evolves Into a Scarier Pokemon</h1><div class=\"prose\"><p><em>The harrowing account of a husband whose wife evolved into a different Pokemon five months after the wedding.</em></p></div><a href=\"/writes/wife-evolves-into-a-scarier-pokemon/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Wife Evolves Into a Scarier Pokemon</h1><div class=\"prose\"><p><em>The harrowing account of a husband whose wife evolved into a different Pokemon five months after the wedding.</em></p></div><a href=\"/writes/wife-evolves-into-a-scarier-pokemon/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "new-finding-on-animal-intelligence-politician-can-t-perceive-time-beyond-term-limit": {
       "title": "New Finding on Animal Intelligence — Politician Can’t Perceive Time Beyond Term Limit",
@@ -980,7 +980,7 @@
       "kind": "Comedy",
       "day": "2023-02-06",
       "url": "/writes/new-finding-on-animal-intelligence-politician-can-t-perceive-time-beyond-term-limit/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>New Finding on Animal Intelligence — Politician Can’t Perceive Time Beyond Term Limit</h1><div class=\"prose\"><p>A newly published study proves that politicians, a subspecies of homo sapience, don’t have a concept of time beyond their term limit. While other animals, such as the crow, a specie of corvid found to anticipate and prepare for the needs that might arise, politicians cannot predict or prepare for the future that doesn’t serve their immediate agenda.</p></div><a href=\"/writes/new-finding-on-animal-intelligence-politician-can-t-perceive-time-beyond-term-limit/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>New Finding on Animal Intelligence — Politician Can’t Perceive Time Beyond Term Limit</h1><div class=\"prose\"><p>A newly published study proves that politicians, a subspecies of homo sapience, don’t have a concept of time beyond their term limit. While other animals, such as the crow, a specie of corvid found to anticipate and prepare for the needs that might arise, politicians cannot predict or prepare for the future that doesn’t serve their immediate agenda.</p></div><a href=\"/writes/new-finding-on-animal-intelligence-politician-can-t-perceive-time-beyond-term-limit/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "suspicious-cake-erosion-reported": {
       "title": "Suspicious Cake Erosion Reported",
@@ -988,7 +988,7 @@
       "kind": "Comedy",
       "day": "2023-01-27",
       "url": "/writes/suspicious-cake-erosion-reported/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Suspicious Cake Erosion Reported</h1><div class=\"prose\"><p><strong>The report of cake erosion brought a contentious mood to the intermarital stage.</strong></p></div><a href=\"/writes/suspicious-cake-erosion-reported/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Suspicious Cake Erosion Reported</h1><div class=\"prose\"><p><strong>The report of cake erosion brought a contentious mood to the intermarital stage.</strong></p></div><a href=\"/writes/suspicious-cake-erosion-reported/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "who-is-mom-s-friend-s-son": {
       "title": "Who Is Mom’s Friend’s Son",
@@ -1003,7 +1003,7 @@
       "kind": "Comedy",
       "day": "2023-01-25",
       "url": "/writes/six-things-to-do-when-your-wife-s-not-talking-to-you/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Six Things to Do When Your Wife’s Not Talking To You</h1><div class=\"prose\"><p>From aggressive maneuvers like heavy breathing to subtle subterfuges such as taking up space, here are six tips on how to own silent treatment like a boss.</p></div><a href=\"/writes/six-things-to-do-when-your-wife-s-not-talking-to-you/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Six Things to Do When Your Wife’s Not Talking To You</h1><div class=\"prose\"><p>From aggressive maneuvers like heavy breathing to subtle subterfuges such as taking up space, here are six tips on how to own silent treatment like a boss.</p></div><a href=\"/writes/six-things-to-do-when-your-wife-s-not-talking-to-you/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "chickpea-hell": {
       "title": "Chickpea Hell",
@@ -1018,7 +1018,7 @@
       "kind": "Comedy",
       "day": "2022-12-23",
       "url": "/writes/say-my-name/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Say My Name</h1><div class=\"prose\"><p>Dear mother of my child, my wife, my love, my darling, my star, my sun and moon, sola mio, my lady, my lass, my gal, my sweetheart, my sunshine, my hunny bunny, my other half, my better half, my missus, my one and only,</p></div><a href=\"/writes/say-my-name/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Say My Name</h1><div class=\"prose\"><p>Dear mother of my child, my wife, my love, my darling, my star, my sun and moon, sola mio, my lady, my lass, my gal, my sweetheart, my sunshine, my hunny bunny, my other half, my better half, my missus, my one and only,</p></div><a href=\"/writes/say-my-name/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "mosquito-battle-song": {
       "title": "Mosquito Battle Song",
@@ -1040,7 +1040,7 @@
       "kind": "Comedy",
       "day": "2022-11-14",
       "url": "/writes/birds-just-going-to-bathroom/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Birds Just Going to Bathroom</h1><p class=\"subtitle\">Birds just like going together</p><div class=\"prose\"><p>Survey shows that not all birds flying in majestic formations are on an epic journey across oceans.</p><p>“Most of the time, it’s just a bathroom trip,” says Marline A l’Orange.</p><p>“You get sick of shitting where you eat pretty quickly. And we like going to the bathroom together. It’s a bonding thing.”</p><p>“Not everything in life has to be an epic journey,” added Debora Confit, the number two in their formation. “Big or small, it’s all call of nature”.</p></div></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Birds Just Going to Bathroom</h1><p class=\"subtitle\">Birds just like going together</p><div class=\"prose\"><p>Survey shows that not all birds flying in majestic formations are on an epic journey across oceans.</p><p>“Most of the time, it’s just a bathroom trip,” says Marline A l’Orange.</p><p>“You get sick of shitting where you eat pretty quickly. And we like going to the bathroom together. It’s a bonding thing.”</p><p>“Not everything in life has to be an epic journey,” added Debora Confit, the number two in their formation. “Big or small, it’s all call of nature”.</p></div></div>"
     },
     "an-offer-to-remember": {
       "title": "An Offer to Remember",
@@ -1069,7 +1069,7 @@
       "kind": "Comedy",
       "day": "2022-10-25",
       "url": "/writes/bean-bag-spineless-chair-for-spineless-people/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Bean Bag — Spineless Chair for Spineless People</h1><div class=\"prose\"><p>Thanks so much for the wait!</p><p>I’m happy to announce new taglines for bean bag chair everyone has been waiting for.</p></div><a href=\"/writes/bean-bag-spineless-chair-for-spineless-people/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Bean Bag — Spineless Chair for Spineless People</h1><div class=\"prose\"><p>Thanks so much for the wait!</p><p>I’m happy to announce new taglines for bean bag chair everyone has been waiting for.</p></div><a href=\"/writes/bean-bag-spineless-chair-for-spineless-people/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "what-do-you-want-questions-from-my-fridge": {
       "title": "What Do You Want? — Questions From My Fridge",
@@ -1077,7 +1077,7 @@
       "kind": "Comedy",
       "day": "2022-10-15",
       "url": "/writes/what-do-you-want-questions-from-my-fridge/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>What Do You Want? — Questions From My Fridge</h1><div class=\"prose\"><p>The fridge light came on.</p><p>A voice with a hint of garlic and despise asked, ‘<strong>What do you want?’</strong></p></div><a href=\"/writes/what-do-you-want-questions-from-my-fridge/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>What Do You Want? — Questions From My Fridge</h1><div class=\"prose\"><p>The fridge light came on.</p><p>A voice with a hint of garlic and despise asked, ‘<strong>What do you want?’</strong></p></div><a href=\"/writes/what-do-you-want-questions-from-my-fridge/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "announcing-the-spousal-credit-system": {
       "title": "Announcing — the Spousal Credit System",
@@ -1120,7 +1120,7 @@
       "kind": "Comedy",
       "day": "2022-09-19",
       "url": "/writes/8-things-my-husband-doesn-t-know-about-me/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>8 Things My Husband Doesn’t Know About Me</h1><div class=\"prose\"><p>A recent conversation with my husband revealed not just a chasm in our marriage, but columns — rows and rows of columns representing his unhealthy infatuation with a relational database.</p></div><a href=\"/writes/8-things-my-husband-doesn-t-know-about-me/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>8 Things My Husband Doesn’t Know About Me</h1><div class=\"prose\"><p>A recent conversation with my husband revealed not just a chasm in our marriage, but columns — rows and rows of columns representing his unhealthy infatuation with a relational database.</p></div><a href=\"/writes/8-things-my-husband-doesn-t-know-about-me/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "i-m-a-cat-and-you-should-just-stop": {
       "title": "I’m a Cat, and You Should Just Stop",
@@ -1128,7 +1128,7 @@
       "kind": "Comedy",
       "day": "2022-09-14",
       "url": "/writes/i-m-a-cat-and-you-should-just-stop/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>I’m a Cat, and You Should Just Stop</h1><div class=\"prose\"><p>Sorry for the negativity. <br />But I only got 12 hours of sleep yesterday, and I just can’t even.</p></div><a href=\"/writes/i-m-a-cat-and-you-should-just-stop/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>I’m a Cat, and You Should Just Stop</h1><div class=\"prose\"><p>Sorry for the negativity. <br />But I only got 12 hours of sleep yesterday, and I just can’t even.</p></div><a href=\"/writes/i-m-a-cat-and-you-should-just-stop/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "step-on-me-please": {
       "title": "Step on Me Please",
@@ -1136,7 +1136,7 @@
       "kind": "Comedy",
       "day": "",
       "url": "/writes/step-on-me-please/",
-      "opening": "<div class=\"manuscript excerpt\"><h1>Step on Me Please</h1><div class=\"prose\"><p>I know what I am.</p><p>A trash can.</p><p>A receptacle for your discarded banana peels, passive-aggressive notes, and that mystery dish that died screaming. I get it. I’m not high-maintenance like the espresso machine or glamorous like the air fryer. But I have one thing they don’t: a foot pedal.</p></div><a href=\"/writes/step-on-me-please/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
+      "opening": "<div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>Step on Me Please</h1><div class=\"prose\"><p>I know what I am.</p><p>A trash can.</p><p>A receptacle for your discarded banana peels, passive-aggressive notes, and that mystery dish that died screaming. I get it. I’m not high-maintenance like the espresso machine or glamorous like the air fryer. But I have one thing they don’t: a foot pedal.</p></div><a href=\"/writes/step-on-me-please/\" target=\"_blank\" rel=\"noopener\" class=\"continue\">Continue reading</a></div>"
     },
     "omen-ops": {
       "title": "omen.ops",
