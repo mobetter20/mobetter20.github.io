@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><base href="/browse/original/seoul/feed/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The indicator feed — Seoul Crushing</title>
+  <meta name="description" content="A factual indicator feed about the ways Korea is crushing it and being crushed.">
+  <meta name="author" content="ajin.im">
+  <link rel="canonical" href="https://seoulcrushing.com/feed/">
+
+  <!-- Open Graph / Twitter share metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seoul Crushing">
+  <meta property="og:url" content="https://seoulcrushing.com/feed/">
+  <meta property="og:title" content="Seoul Crushing">
+  <meta property="og:description" content="A factual indicator feed about the ways Korea is crushing it and being crushed.">
+  <meta property="og:image" content="https://seoulcrushing.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seoul Crushing — a factual indicator feed about Korea.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seoul Crushing">
+  <meta name="twitter:description" content="A factual indicator feed about the ways Korea is crushing it and being crushed.">
+  <meta name="twitter:image" content="https://seoulcrushing.com/og-image.png">
+  <meta name="twitter:image:alt" content="Seoul Crushing — a factual indicator feed about Korea.">
+
+  <link rel="preload" as="font" type="font/woff2" href="/browse/original/seoul/fonts/bagel-fat-one/bagel-fat-one-400-091.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/browse/original/seoul/fonts/source-sans-3/source-sans-3-400-006.woff2" crossorigin>
+  <link rel="icon" href="/browse/original/seoul/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/browse/original/seoul/styles.css">
+</head>
+<body>
+  <div id="app" data-state="loading" data-mobile-panel="feed">
+    <aside id="app-rail" aria-label="Site rail">
+      <a id="app-brand" href="/browse/original/seoul/" aria-label="Seoul Crushing — home">
+        <span class="brand-icon" aria-hidden="true">←</span>
+        <span class="brand-label">SEOUL CRUSHING</span>
+      </a>
+      <button id="app-info" type="button" aria-label="About Seoul Crushing" aria-expanded="false">
+        <span aria-hidden="true">?</span>
+      </button>
+      <span class="data-pulse" title="Data ingestion posture"><span class="dot"></span><span id="global-state">SEED</span></span>
+    </aside>
+
+    <aside id="app-method" class="is-hidden" aria-label="About + methodology" aria-hidden="true" inert>
+      <header>
+        <h2>About</h2>
+        <button type="button" class="close" aria-label="Close about panel">×</button>
+      </header>
+      <main>
+        <p class="lede">Two simultaneous truths about Korea, shown as a factual indicator feed.</p>
+
+        <h3>Indicator scope</h3>
+        <p>Most indicators are national, not Seoul-specific. The site name reflects the cultural and economic gravity of Seoul, not a strict geographic filter. PM2.5 is Seoul-only; everything else is Korea-wide.</p>
+
+        <h3>Update cadence</h3>
+        <p>An automated job runs every 6 hours and pulls fresh data from official APIs. Each card shows its own cadence (daily / monthly / quarterly / annual) — that's how often the underlying number changes upstream, not how often we fetch it.</p>
+
+        <h3>Source ladder</h3>
+        <p>Indicators prefer official APIs over downloads and scrapes:</p>
+        <ul>
+          <li><span class="status-auto">auto</span> — fetched live from an official API (KOSIS, BOK ECOS, AirKorea, Customs, FSC).</li>
+          <li><span class="status-manual">manual</span> — curated by hand from official reports; date shows when last verified.</li>
+          <li><span class="status-stale">stale</span> — auto data that's failing to refresh; last good value preserved.</li>
+          <li><span class="status-seed">seed</span> — placeholder until automation is wired up.</li>
+        </ul>
+
+        <h3>Data &amp; licence</h3>
+        <p>Korean public data (KOSIS, BOK, AirKorea, Korea Customs, FSC) is used under the <a href="https://www.kogl.or.kr/" target="_blank" rel="noopener">Korea Open Government License</a> (KOGL Type 1 · 출처표시). OECD and Henley figures are © their respective publishers.</p>
+
+        <p class="made-by">Made by <a href="https://ajin.im" target="_blank" rel="noopener">ajin.im</a></p>
+      </main>
+    </aside>
+
+    <aside id="app-filters" aria-label="Sources">
+      <header>
+        <nav class="panel-tabs" aria-label="Switch panel">
+          <button type="button" data-panel="filters" class="is-active"><h2>Sources</h2></button>
+          <button type="button" data-panel="feed">Feed</button>
+          <button type="button" data-panel="timeline">Timeline</button>
+        </nav>
+        <div class="sub">filter the feed by data provider</div>
+      </header>
+      <main id="filters-main"></main>
+    </aside>
+
+    <section id="app-feed" aria-label="Indicator feed">
+      <header>
+        <nav class="panel-tabs" aria-label="Switch panel">
+          <button type="button" data-panel="filters">Sources</button>
+          <button type="button" data-panel="feed" class="is-active"><h2>Feed</h2></button>
+          <button type="button" data-panel="timeline">Timeline</button>
+        </nav>
+        <div class="feed-tabs" aria-label="Valence filters">
+          <button type="button" class="is-active" data-valence="all">☷ All</button>
+          <button type="button" data-valence="shine">✨ Crushing it</button>
+          <button type="button" data-valence="doom">💀 Being crushed</button>
+          <span class="live-status">
+            <span class="dot"></span>
+            <span id="last-updated-label">UPDATED</span>
+            <span id="last-updated">—</span>
+          </span>
+        </div>
+      </header>
+      <main id="feed-main">
+        <div class="empty-state">Loading indicators...</div>
+      </main>
+    </section>
+
+    <aside id="app-timeline" aria-label="Update timeline">
+      <header>
+        <nav class="panel-tabs" aria-label="Switch panel">
+          <button type="button" data-panel="filters">Sources</button>
+          <button type="button" data-panel="feed">Feed</button>
+          <button type="button" data-panel="timeline" class="is-active"><h2>Timeline</h2></button>
+        </nav>
+        <div class="sub">when each indicator last refreshed</div>
+      </header>
+      <main id="timeline-main"></main>
+    </aside>
+  </div>
+
+  <noscript>
+    <div class="noscript">Seoul Crushing needs JavaScript to render the indicator feed.</div>
+  </noscript>
+  <script src="/browse/original/seoul/app.js" defer></script>
+</body>
+</html>

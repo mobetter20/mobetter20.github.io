@@ -1,0 +1,118 @@
+/* The art, prose and independent documents share these three rows. */
+html { height: 100%; }
+.steady-reader {
+  --edge: clamp(10px, 2.2vw, 24px);
+  --sheet: min(864px, calc(100% - 2 * var(--edge)));
+  --rim: clamp(5px, .9vh, 9px);
+  height: 100%; height: 100dvh; min-height: 0; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--paper); color: var(--ink);
+}
+.reader-head { padding-top: env(safe-area-inset-top, 0px); }
+.reader-head .head, .reader-rail .paging {
+  width: var(--sheet); margin: 0 auto;
+  align-items: center; justify-content: space-between; flex-wrap: nowrap;
+}
+.reader-head .head {
+  min-height: clamp(59px, 7.6vw, 92px); padding: 4px max(4px, .3vw);
+  border-bottom: 1px solid var(--rule);
+}
+.reader-head .mast, .reader-head .main-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.reader-head .main-nav, .reader-head .back-link { margin: 0; }
+.reader-head .name { white-space: nowrap; }
+.surface {
+  position: relative;
+  width: var(--sheet); height: auto; min-width: 0; min-height: 0;
+  margin: var(--rim) auto 0; padding: 0; box-sizing: border-box;
+}
+.surface.interactive { display: flex; }
+.surface iframe { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; border: 0; }
+.surface iframe:focus-visible { outline: 2px solid var(--oxide); outline-offset: -2px; }
+.surface.paper { overflow: auto; overscroll-behavior-y: contain; scroll-padding-block: 8px; }
+.page-contents { min-height: 100%; display: flex; flex-direction: column; }
+.surface .reading { width: 100%; margin: 0 auto; }
+.surface .reading.art { padding: 0; }
+.surface .reading.text { max-width: 640px; padding: 8px clamp(8px, 2.4vw, 20px) 0; }
+.surface .manuscript { width: 100%; max-width: none; margin: 0; }
+.surface .manuscript h1 { font-size: clamp(32px, 4vw, 47px); line-height: 1.06; }
+.surface .prose { font-size: clamp(20px, 1.85vw, 23px); line-height: 1.42; }
+.surface .writing-label { margin: 0 0 .35em; font: italic 17px/1.25 var(--type); color: var(--soft); }
+.surface .continue, .surface .back-link {
+  display: inline-flex; min-height: 44px; align-items: center;
+  margin-top: 8px; font: 500 19px/1.3 var(--type);
+}
+.surface .source-line, .surface .footnote { color: var(--soft); font: 12px/1.4 var(--labels); }
+.surface .source-line { margin-top: 6px; }
+.surface .footnote { display: block; }
+.surface .drawing .enlarge { width: min(100%, calc((100svh - 145px) * var(--ratio))); }
+.surface .drawing .whole {
+  width: 100%; height: auto; max-width: 100%;
+}
+.surface .dateline { margin: 5px 0 0; min-height: 0; padding: 5px 4px; font-size: 12px; }
+.surface .dateline:empty { display: none; }
+.surface .text .dateline { display: block; padding-inline: 0; }
+.surface .foot {
+  width: 100%; margin: auto 0 0; padding: clamp(14px, 3vh, 28px) 4px 10px;
+  border: 0; color: var(--soft);
+}
+.foot .footnote { margin: 0; font-size: 12px; }
+.reader-rail { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.reader-rail .paging {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  min-height: 49px; padding: 0 max(4px, .3vw); border-top: 1px solid var(--rule);
+}
+.reader-rail .paging > * { width: 100%; min-width: 44px; justify-content: center; min-height: 48px; font-size: clamp(18px, 1.8vw, 21px); white-space: nowrap; }
+.reader-rail .paging > :first-child { justify-content: flex-start; }
+.reader-rail .paging > :last-child { justify-content: flex-end; }
+.reader-rail .paging > :only-child { grid-column: 1/-1; justify-content: flex-start; }
+@media (max-width: 650px) {
+  .surface .drawing .enlarge { width: 100%; }
+  .surface .reading.text { padding: 8px 6px 0; }
+}
+@media (max-width: 354px) {
+  .steady-reader { --edge: 0px; }
+  .reader-head .head, .reader-rail .paging { padding-inline: 10px; }
+  .surface .reading.text, .surface .foot { padding-inline: 12px; }
+}
+@media (max-height: 480px) {
+  .reader-head .head { min-height: 44px; padding-block: 0; }
+  .reader-head .name { font-size: 34px; }
+  .reader-rail .paging { min-height: 44px; }
+  .reader-rail .paging > * { min-height: 44px; }
+}
+
+@media (min-width: 651px) and (any-hover: hover), (min-width: 1024px) {
+  body[data-slug="austen-at-work"] .surface.paper {
+    container: austen-sheet / size;
+  }
+
+  @container austen-sheet (min-aspect-ratio: 1 / 1) and (min-height: 12em) {
+    /* Give the caption and date their natural heights before fitting the art. */
+    .reading.art {
+      display: grid;
+      grid-template-rows: minmax(8rem, 1fr) auto auto;
+      min-height: calc(100cqh - .75rem);
+    }
+
+    .drawing {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      width: 100%;
+    }
+
+    .surface .drawing .enlarge {
+      contain: size;
+      min-height: 0;
+      height: 100%;
+      max-height: calc(100cqw / var(--ratio));
+      width: auto;
+      aspect-ratio: var(--ratio);
+    }
+  }
+}
+
+/* Keep the Austen caption visible even when the sheet is narrower than it is tall. */
+[data-slug="austen-at-work"] .surface .drawing .enlarge {
+  max-width: min(100%, calc((100dvh - 200px) * var(--ratio)));
+}

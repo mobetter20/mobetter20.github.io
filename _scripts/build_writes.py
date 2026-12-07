@@ -66,6 +66,8 @@ def main() -> None:
     # essay is listed in the unified archive.
     import build_sections
     build_sections.build()
+    import build_browse
+    build_browse.build()
     import build_root
     build_root.build(root_only=True)
     build_root.check_home()

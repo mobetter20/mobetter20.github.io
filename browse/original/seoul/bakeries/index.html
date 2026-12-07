@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><base href="/browse/original/seoul/bakeries/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paris Baguettes in Seoul — Seoul Crushing</title>
+  <meta name="description" content="A map of every Paris Baguette in Seoul. By the time the baguette lands, the change is already done. A sub-section of seoulcrushing.com.">
+  <meta name="author" content="ajin.im">
+  <link rel="canonical" href="https://seoulcrushing.com/bakeries/">
+
+  <!-- Open Graph / Twitter share metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seoul Crushing">
+  <meta property="og:url" content="https://seoulcrushing.com/bakeries/">
+  <meta property="og:title" content="Paris Baguettes in Seoul — Seoul Crushing">
+  <meta property="og:description" content="A map of every Paris Baguette in Seoul — franchise saturation read as a street-level signal of where a neighborhood's change is already done.">
+  <meta property="og:image" content="https://seoulcrushing.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seoul Crushing — a factual indicator feed about Korea.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paris Baguettes in Seoul — Seoul Crushing">
+  <meta name="twitter:description" content="620 stores across 193 neighborhoods — what chain-bakery saturation looks like on the ground.">
+  <meta name="twitter:image" content="https://seoulcrushing.com/og-image.png">
+
+  <link rel="preload" as="font" type="font/woff2" href="/browse/original/seoul/fonts/bagel-fat-one/bagel-fat-one-400-091.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/browse/original/seoul/fonts/source-sans-3/source-sans-3-400-006.woff2" crossorigin>
+  <link rel="icon" href="/browse/original/seoul/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/browse/original/seoul/styles.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bakeries-page">
+  <header class="house">
+    <a class="house-brand" href="/browse/original/seoul/">Seoul Crushing<span class="hb-dot">.</span></a>
+  </header>
+  <article id="page">
+    <header>
+      <h1>Paris Baguettes in Seoul</h1>
+      <p class="dek">620 stores across 193 neighborhoods. Click a label to read what chain-bakery saturation looks like on the ground.</p>
+    </header>
+
+    <section id="map-section">
+      <div id="map">Loading map…</div>
+      <div id="zone-panel" class="zone-panel zone-panel--hidden">
+        <button id="zone-panel-close" class="zp-close" aria-label="Close panel">×</button>
+        <div id="zone-panel-inner"></div>
+      </div>
+    </section>
+
+    <section class="methodology">
+      <h3 class="meth-label">How to read this map</h3>
+      <p>Paris Baguette is useful because it is boring. It is ordinary, standardized, and everywhere — which makes it a good street-level signal for where chain retail has become part of the neighborhood's default texture. Korean commercial-gentrification research does not identify Paris Baguette specifically, but it does treat franchise penetration and chain-store composition as signs of later-stage neighborhood change (<a href="https://www.codil.or.kr/filebank/original/RK/OTKCRK190755/OTKCRK190755.pdf" target="_blank" rel="noopener noreferrer">KRIHS 2019</a>; <a href="https://www.mdpi.com/2071-1050/10/7/2440" target="_blank" rel="noopener noreferrer">Lee/Lim/Lee 2018</a>).</p>
+      <p>This map combines PB store locations, 자치구-level land-price tiers, and 법정동-level commerce mix. Click a label for the local read. Treat the dots as saturation, not destiny.</p>
+
+      <h3 class="meth-label">Sources</h3>
+      <dl class="meth-list">
+        <dt>PB</dt>
+        <dd><a href="https://www.paris.co.kr/store/" target="_blank" rel="noopener noreferrer">paris.co.kr</a> · 620 stores · scraped 2026-05-10</dd>
+        <dt>PC</dt>
+        <dd><a href="https://www.pariscroissant.co.kr/board/findstore/list.html?board_no=1002" target="_blank" rel="noopener noreferrer">pariscroissant.co.kr</a> · 18 stores · SPC's premium retail brand (not the corporate parent)</dd>
+        <dt>land</dt>
+        <dd><a href="https://data.seoul.go.kr/dataList/OA-1180/F/1/datasetView.do" target="_blank" rel="noopener noreferrer">서울 개별공시지가 2024</a> (officially disclosed land price) · median ₩/m² per 자치구 · quintile-binned · 2014/2023/2024 for YoY + 10-yr trajectory</dd>
+        <dt>street</dt>
+        <dd><a href="https://www.data.go.kr/data/15083033/fileData.do" target="_blank" rel="noopener noreferrer">소상공인 상가정보 2026-Q1</a> · 업종 shares · heuristic 상권 tag (v2 splits 디자인 + 산업 from 기타)</dd>
+      </dl>
+    </section>
+
+    <footer class="spoke-foot">
+      <a class="hf-brand hub-link" href="/browse/original/seoul/">Seoul Crushing<span class="hb-dot">.</span></a><span class="hf-mk"> · made by <a href="https://ajin.im" target="_blank" rel="noopener">ajin.im</a></span>
+    </footer>
+  </article>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data/pb_stores.js"></script>
+  <script src="data/gu_atlas.js"></script>
+  <script src="data/jiga.js"></script>
+  <script src="data/commerce.js"></script>
+  <script src="data/paris_croissant.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

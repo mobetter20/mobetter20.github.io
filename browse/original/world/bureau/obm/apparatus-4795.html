@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apparatus 4795 · Observatory of Behavioral Mechanics</title>
+<meta name="description" content="Why doesn't an apology undo it? An interactive apparatus from the Observatory of Behavioral Mechanics: the failure of a strained bond to recover its prior state, treated as a hysteresis system.">
+<meta name="theme-color" content="#0B1322">
+<!-- TODO: replace with an OBM mark; reuses BIC favicon for now -->
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="obm.css">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; form-action &apos;none&apos;"><link rel="stylesheet" href="/browse/original/world/ui/world-arrival.css"><script defer src="/browse/original/world/ui/world-arrival.js"></script></head>
+<body>
+<main class="obm-page">
+
+  <header class="obm-masthead">
+    <span>observatory of behavioral mechanics</span>
+    <span class="sep">·</span>
+    <span>apparatus 4795 · loading and return</span>
+  </header>
+
+  <h1 class="obm-question">Why doesn't an apology undo it?</h1>
+  <p class="obm-designation">What a strained bond keeps after the strain is lifted.</p>
+
+  <p class="obm-framing">We expect a bond to recover once the strain is lifted. After an apology, we expect it to go back to the way it was. Below, a single bond is held bent under a load. Remove the load and watch whether it returns to where it began.</p>
+
+  <figure class="obm-figure" data-apparatus aria-label="Interactive apparatus 4795: a bond held bent under a load, beside a plot of its loading and return">
+    <script type="application/json" class="obm-config">
+    {
+      "type": "hysteresis",
+      "member": { "label": "the bond", "rgb": "77,169,255" },
+      "residual": { "label": "what remains", "rgb": "242,180,90" },
+      "physics": { "E": 2.5, "yield": 0.35, "H": 0.85, "loadDefault": 1.0, "loadMin": 0.1, "loadMax": 1.0 },
+      "loadLabel": "applied load",
+      "button": "remove the load",
+      "method": "the load comes off on its own. watch whether it springs all the way back.",
+      "initialTrans": "The bond is held bent under the load. Remove it and watch it return.",
+      "translations": {
+        "heldElastic": "The bond is held under a light strain. Remove it and watch it return.",
+        "removing": "The load is coming off. The bond is springing back.",
+        "residual": "<b>The load is gone, but the bond did not come all the way back.</b> The gap that is left is what the strain set.",
+        "recovered": "<b>The bond has recovered completely.</b> Within this range, the strain leaves no trace."
+      },
+      "axisX": "deformation",
+      "axisY": "load",
+      "canvasBg": "#0A1322",
+      "canvasAria": "A bond is held bent under a load, shown beside a plot of load against deformation. When the load is removed the bond springs back toward where it began but, past a certain load, stops short, leaving a residual gap. Below that load it returns completely and nothing remains."
+    }
+    </script>
+  </figure>
+
+  <section>
+    <div class="obm-slab">finding</div>
+    <p class="obm-finding">A small strain fades, and the bond goes back to what it was. A larger one moves it past the point it can come back from, and that part stays. An apology lifts the strain, but it cannot reach what has already set. When the argument is over the bond is still there. It just holds a slightly different shape than before.</p>
+  </section>
+
+  <section>
+    <div class="obm-slab">limitations</div>
+    <p class="obm-limit">One observation falls outside the apparatus. Subjects shown the residual set accepted the measurement, then asked whether what remains is damage or simply the new shape of the thing. The apparatus can measure how large the set is. Whether it is damage or a new shape is not something it can weigh, and that question is reserved for future work.</p>
+  </section>
+
+  <details class="obm-filing">
+    <summary>complete findings · method · field data (n = 284) · discussion</summary>
+    <div class="body">
+      <h3>abstract</h3>
+      <p>A bond subjected to strain is commonly expected to return to its prior condition once the strain is withdrawn. Measurement of 284 reconciliations following a contested event indicates that, above a threshold load, the post-reconciliation state does not coincide with the pre-strain state. The residual offset, not the magnitude of the strain itself, predicts the bond's later behavior.</p>
+
+      <h3>method</h3>
+      <p>Each bond was measured at three points: at rest (pre-strain), at peak (under load), and at recovery (after the strain was fully removed). Load was operationalized as the magnitude of the contested event; deformation, as the change in baseline conduct: warmth, openness, and the default assumption of good faith.</p>
+
+      <h3>results</h3>
+      <p>Below a threshold load, recovery coincided with rest: full elastic return, no residual. Above the threshold, recovery settled at a stable offset from rest; the offset persisted across the observation window, and its magnitude scaled with the load applied beyond the limit. In all such cases, the path from peak back to recovery did not retrace the path from rest to peak.</p>
+
+      <h3>discussion</h3>
+      <p>The bond is path-dependent. Reconciliation removes the load; it cannot remove the set. The familiar report that things &ldquo;returned to normal&rdquo; describes the removal of the load, not the recovery of the state. What is experienced afterward as residual tension is, mechanically, a real and stable change in the bond's resting configuration.</p>
+
+      <h3>limitations</h3>
+      <p>The apparatus measures the magnitude and persistence of the set. It does not measure whether the set is injury or adaptation. That question is reserved for future work.</p>
+    </div>
+  </details>
+
+  <footer class="obm-foot">
+    <span>fig. 1 · interactive</span>
+    <span>observatory of behavioral mechanics · apparatus 4795</span>
+  </footer>
+
+</main>
+<script src="apparatus.js"></script>
+</body>
+</html>

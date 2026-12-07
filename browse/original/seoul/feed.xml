@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>seoulcrushing</title>
+<subtitle>Korea, made legible to outsiders, with bite. New pieces as they ship.</subtitle>
+<link rel="alternate" href="https://seoulcrushing.com/"/>
+<link rel="self" href="https://seoulcrushing.com/feed.xml"/>
+<id>https://seoulcrushing.com/</id>
+<updated>2026-10-19T00:00:00Z</updated>
+<author><name>seoulcrushing</name></author>
+<entry>
+<id>https://seoulcrushing.com/unmanned/</id>
+<link rel="alternate" href="https://seoulcrushing.com/unmanned/"/>
+<title>Seoul, Unmanned</title>
+<updated>2026-10-19T00:00:00Z</updated>
+<published>2026-10-19T00:00:00Z</published>
+<summary type="text">Explore 4,251 unmanned-shop survey records across Seoul’s 25 districts.</summary>
+</entry>
+<entry>
+<id>https://seoulcrushing.com/every-few-years</id>
+<link rel="alternate" href="https://seoulcrushing.com/every-few-years"/>
+<title>Every Few Years</title>
+<updated>2026-06-08T00:00:00Z</updated>
+<published>2026-06-08T00:00:00Z</published>
+<summary type="text">PC bangs, cafés, jjimjilbang and running, traced through charts and a personal essay.</summary>
+</entry>
+<entry>
+<id>https://seoulcrushing.com/motion</id>
+<link rel="alternate" href="https://seoulcrushing.com/motion"/>
+<title>Korea, in Motion</title>
+<updated>2026-06-08T00:00:00Z</updated>
+<published>2026-06-08T00:00:00Z</published>
+<summary type="text">Explore population change across Korea’s 17 regions.</summary>
+</entry>
+<entry>
+<id>https://seoulcrushing.com/feed</id>
+<link rel="alternate" href="https://seoulcrushing.com/feed"/>
+<title>The Indicator Feed</title>
+<updated>2026-06-04T00:00:00Z</updated>
+<published>2026-06-04T00:00:00Z</published>
+<summary type="text">Economic, social and environmental indicators, shown side by side.</summary>
+</entry>
+<entry>
+<id>https://start.seoulcrushing.com/</id>
+<link rel="alternate" href="https://start.seoulcrushing.com/"/>
+<title>Start</title>
+<updated>2026-05-24T00:00:00Z</updated>
+<published>2026-05-24T00:00:00Z</published>
+<summary type="text">Browse programs open to foreign founders and check their requirements.</summary>
+</entry>
+<entry>
+<id>https://seoulcrushing.com/decode</id>
+<link rel="alternate" href="https://seoulcrushing.com/decode"/>
+<title>Decode the Korean Web</title>
+<updated>2026-05-24T00:00:00Z</updated>
+<published>2026-05-24T00:00:00Z</published>
+<summary type="text">Understand the ID, SIM and name checks that can block access to Korean sites.</summary>
+</entry>
+<entry>
+<id>https://seoulcrushing.com/bakeries</id>
+<link rel="alternate" href="https://seoulcrushing.com/bakeries"/>
+<title>Paris Baguettes in Seoul</title>
+<updated>2026-05-10T00:00:00Z</updated>
+<published>2026-05-10T00:00:00Z</published>
+<summary type="text">See where the chain’s stores cluster, with neighborhood context.</summary>
+</entry>
+</feed>

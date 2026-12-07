@@ -6,6 +6,8 @@ on:
       - "content/**"
       - "templates/**"
       - "assets/paper/**"
+      - "assets/browse/**"
+      - "browse/**"
       - "assets/entrances/reader-return.js"
       - "analytics.js"
       - "writes.css"
@@ -51,7 +53,8 @@ jobs:
           python3 _scripts/build_wrote.py
           python3 _scripts/build_root.py
           python3 _scripts/build_root.py --check-home
-          git diff --exit-code -- index.html is/running/index.html is/reading/index.html is/learning/index.html is/building/index.html is/writing wrote writes
+          python3 _scripts/build_browse.py --check
+          git diff --exit-code -- browse index.html is/running/index.html is/reading/index.html is/learning/index.html is/building/index.html is/writing wrote writes
       - name: Check internal links
         run: python3 _scripts/check_links.py
       - name: Verify the audited Bird to Bird release

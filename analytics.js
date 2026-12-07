@@ -43,6 +43,9 @@
     return;
   }
 
+  // The D wrapper reports the visit for its embedded document.
+  if (window.frameElement && window.frameElement.hasAttribute('data-browse-embed')) return;
+
   var measurementId = 'G-60PV5XGMSX';
 
   if (!measurementId) {
