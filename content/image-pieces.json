@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "management-material",
+      "title": "Management Material",
+      "published_date": "2026-12-07",
+      "image": "/assets/paper/pieces/management-material.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "A villain with a pointer briefs four seated henchmen beside a world map covered in arrows and a rocket drawing. A white cat sits on a podium. One henchman whispers to another, “I find his leadership reassuring.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "the-other-bird",
       "title": "The Other Bird",
       "published_date": "2026-11-24",
