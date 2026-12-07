@@ -1,12 +1,10 @@
 /* Additions to Essential D's paper, EB Garamond and Space Grotesk. */
-.writing-label { color:var(--soft); font:italic 19px/1.25 var(--type); margin:0 0 .45em; }
 .excerpt .prose { margin-top:clamp(16px,2.2vw,24px); }
 .excerpt .prose h4 { font:600 1em/1.3 var(--type); }
 .continue, .back-link, .original { display:inline-flex; align-items:center; min-height:44px; }
 .continue { margin-top:9px; font:500 19px/1.3 var(--type); text-underline-offset:.2em; }
 .source-line, .original { color:var(--soft); font:13px/1.45 var(--labels); }
 .source-line { margin:9px 0 0; }
-.classified .writing-label { margin-top:0; }
 .classified .classified-kicker { margin-bottom:.2em; }
 .foot { display:block; }
 .foot-links { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 18px; }
