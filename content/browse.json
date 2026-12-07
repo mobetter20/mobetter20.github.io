@@ -35,6 +35,7 @@
     "a-gifted-child",
     "step-on-me-please",
     "childrens-museum",
+    "running-to-the-moon",
     "just-checking-the-weather",
     "going-to-the-market",
     "cest-la-vie",
@@ -1388,6 +1389,14 @@
       "day": "",
       "url": "https://propagandaformyself.xyz/obm/apparatus-4796.html",
       "frame": "/browse/original/world/bureau/obm/apparatus-4796.html"
+    },
+    "running-to-the-moon": {
+      "title": "Running to the Moon",
+      "group": "Personal",
+      "kind": "Personal",
+      "day": "",
+      "url": "/is/running/",
+      "frame": "/is/running/"
     }
   }
 }
