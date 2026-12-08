@@ -6,6 +6,7 @@ Start here for routine additions and edits. [MAINTENANCE.md](MAINTENANCE.md) map
 |---|---|---|
 | Publish an essay or comedy prose | Put an approved Markdown release in `~/Documents/Ajin-Publishing/` | Its reader, Browse all and the prose feed |
 | Publish a cartoon | Open `~/Applications/Publish Cartoon.app` | Its reader, Home viewer, Browse all and cartoon collection/slides |
+| Publish an interactive cartoon, game or tool | Preview the standalone and viewer versions using the [interactive release path](#interactive-pieces) | Its own URL and approved placements; no change to the automatic publishers |
 | Change the Writing selection | Name the piece and the slot to replace | Only the requested curated placement |
 | Edit or withdraw existing work | Use the source/retraction guidance below | The existing piece; keep its URL for normal edits |
 
@@ -47,7 +48,7 @@ The app launcher points to that checkout's script, so ordinary source updates ta
 
 ## What gets featured
 
-Adding work updates the Writing archive and D’s Archive, ordered by publication date. The Home viewer opens on the newest published cartoon. Other cartoons follow publication order in the existing mixed-format viewer, with extra cartoons still reachable. Previous and Next are consistent until the next release; Random is for discovery. The order of essays and interactive work relative to each other, the homepage share card, and the hand-picked Writing selection are separate.
+Routine prose and still-cartoon releases update the Writing archive and the main Archive, ordered by publication date. Other work appears where it is explicitly listed. The Home viewer opens on the newest cataloged still cartoon. Other cartoons follow publication order in the existing mixed-format viewer, with extra cartoons still reachable. Previous and Next are consistent until the next release; Random is for discovery. The order of essays and interactive work relative to each other, the homepage share card, and the hand-picked Writing selection are separate.
 
 Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The mixed-format viewer slots are set in `content/browse.json`; routine releases do not edit them.
 
@@ -57,7 +58,7 @@ A plain request such as “Replace the top essay with Dear Seoul; keep Randall F
 
 - **Writing published from the release folder:** edit the same release file, keeping its `slug` and publication date. It republishes after the stability wait. Editing only a private draft does not update the site. If no explicit `slug` is present, add the current URL slug before changing its title.
 - **Older writing or a hand-edited site source:** ask for the exact correction. The agent identifies its owning source; the automatic publisher deliberately refuses to overwrite independent edits.
-- **Cartoon changes:** request the replacement image, title or description for the existing piece. The app is for new cartoons and identical retries; it refuses to overwrite different published content under the same title.
+- **Cartoon changes:** request the replacement image, title or description for the existing piece. The app is for new cartoons and identical retries; it refuses to overwrite different published content under the same title. For an artwork-only revision, keep the existing title, URL, publication date and surrounding metadata. Use a new asset filename and regenerate its displays and readers; see the [Domestic Archeology revision](https://github.com/mobetter20/mobetter20.github.io/pull/280).
 - **Removal:** say whether to remove only the listing or also retire the direct URL. Deleting a local release file or setting `publish: false` does not remove an existing public page. Retraction includes stopping its automatic source from republishing it and checking links, feed and sitemap. Never delete only generated HTML.
 
 ## If publishing gets stuck
@@ -84,6 +85,14 @@ python3 _scripts/cartoon_publisher.py --image '/path/to/approved.png' \
 
 Share the canonical live link only when the command confirms the deployment and the public image. If it fails, check whether the PR has already merged and inspect saved progress; resume with exactly the same approved inputs, rather than starting a second release. This command publishes: do not run it for a preview. Social posting is separate and never automatic.
 
+## Interactive pieces
+
+Choose the permanent home by what the reader does, not by whether the page contains code. An interactive cartoon whose main job is to tell a joke or story belongs in **Writing** ([A Life in Seasons](https://github.com/mobetter20/mobetter20.github.io/pull/273)). A game or tool whose main job is to be played or used belongs in **Building** ([Shelf Life](https://github.com/mobetter20/mobetter20.github.io/pull/274)). Archive filters describe the work; they are not a second home. Confirm placement if it isn't clear. A URL under Writing does not by itself add a piece to the Writing section index or the still-cartoon collection.
+
+Preview the canonical page and any requested viewer placement together. For a viewer placement, add the piece to the existing browsing sequence in `content/browse.json`; don't add interactive work to the still-image catalog just to make it show up. The viewer supplies the masthead and navigation, so hide duplicate site branding inside the embed while retaining the standalone page's own discreet way home. Prefer a still fallback when a cartoon needs interaction to reveal its full artwork.
+
+Use the [maintainer checks for interactive work](MAINTENANCE.md#interactive-release-checks) and the [manual release steps](#manual-exception-path) after approval. Do not run the cartoon app or drop anything into the prose release folder to test this path.
+
 ## Fixed defaults for images
 
 - New cartoons get their own reader and a newest-first Writing entry. Date defaults to today in Asia/Seoul; confirm it if a preview spans days. Future publication dates are rejected.
@@ -99,14 +108,14 @@ Share the canonical live link only when the command confirms the deployment and 
 Use this for local previews, custom presentation, batch releases, edits, or an investigated publisher limitation. For previews stop before committing, pushing, or publishing.
 
 1. Check Git status. Reuse the review worktree on a fresh feature branch from current `origin/master`; leave the canonical checkout available for the essay publisher. Inspect the supplied art, use Ajin’s approved title for publication, and prepare its accessible description and any explicit presentation options.
-2. Run `add` or `illustrate` below for each image. Identical retries do nothing; conflicts stop without overwriting published content. Batch additions before checking.
+2. For an image addition, run `add` or `illustrate` below for each image. Identical retries do nothing; conflicts stop without overwriting published content. Batch additions before checking.
 3. Run `check` **once per batch**, then `node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js` when cartoon navigation changes. The batch check rebuilds pages and sitemap, runs the test suite, checks generated output and internal links, and prints a short result. Inspect each changed reader on a phone and desktop. Use 375, 768 and 1280px for any new layout or stylesheet change. Confirm the joke is readable and complete; use the native enlargement link for fine detail.
 4. Commit only this batch, push and create its PR. Run the existing PR checks. When publication is authorized, merge with the checked head SHA and wait for the latest Pages deployment, including any generated-root commit. Do not treat green tests or a pushed commit as a live release.
-5. Update the review checkout to deployed `origin/master`, run `verify-live` for the changed readers, and inspect the public result. Record the release and checks in the PR. Restore a clean canonical `master`, remove the merged feature branch, and give Ajin the live links.
+5. Update the review checkout to deployed `origin/master`, run `verify-live` for the changed readers, and inspect the public result. Record the release and checks in the PR. Clean up the release worktree and give Ajin the live links. Leave the canonical checkout alone during an isolated release. If it needs synchronization, follow the separate [maintenance procedure](MAINTENANCE.md#publishing-and-routine-maintenance).
 
 For every agent browser review, install the origin-scoped `_notrack` init script and block Google Analytics / Google Tag Manager requests at the context level before the first live navigation. Verify zero attempted analytics requests; new tabs must inherit the guard. Local previews and webdriver browsers are also excluded by `analytics.js`. See [MAINTENANCE.md](MAINTENANCE.md#analytics-and-test-traffic) for the positive and negative controls required when changing that loader. The HTTP-only live verifier does not execute tracking code.
 
-This is the routine path, not an exception to approval or Git safety. Changes to the schema, layout, publishing behavior or homepage selection need the usual broader review. Publication authorization persists within the agreed task; do not repeatedly ask for the same approval.
+This path is not an exception to approval or Git safety. Changes to the schema, layout, publishing behavior or homepage selection need the usual broader review. Publication authorization persists within the agreed task; do not repeatedly ask for the same approval.
 
 ## Commands
 
