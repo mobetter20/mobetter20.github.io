@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "a-brief-employment-history",
+      "title": "A Brief Employment History",
+      "published_date": "2026-12-08",
+      "image": "/assets/paper/pieces/a-brief-employment-history.webp",
+      "width": 1520,
+      "height": 1544,
+      "alt": "A shampoo bottle serves as a timeline for one job. From top to bottom: “Got the job,” “Passed probation,” “Started looking elsewhere,” “Handed in my notice,” and “Farewell drinks.” The shampoo has only gone down to the last mark, and there is still plenty left.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "domestic-archeology",
       "title": "Domestic Archeology",
       "published_date": "2026-12-08",
