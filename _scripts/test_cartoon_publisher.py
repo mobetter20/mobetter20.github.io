@@ -108,7 +108,7 @@ class CartoonPublisherTest(unittest.TestCase):
                               *base['pieces']]}
         old_writing = '<ol></ol>'
         writing = '<ol><li data-kind="image"><a href="/is/writing/new/" target="_self">New</a></li></ol>'
-        allowed = ['index.html', 'browse/archive.html', 'browse/cartoons.html',
+        allowed = ['index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html',
                    'browse/opener.html', 'browse/essay.html', 'browse/new.html']
         args = (base, catalog, old_writing, writing)
         publisher.validate_changes(*args, allowed, 'new', title, alt, ['opener', 'essay'])

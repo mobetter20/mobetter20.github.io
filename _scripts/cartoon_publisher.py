@@ -77,7 +77,7 @@ def cartoon_paths(catalog, slug, curated=()):
     # A new cartoon rewrites pager links throughout the generated viewing ring.
     # Keep this list exact: never include the browse/ directory wholesale.
     if curated:
-        paths.update({'index.html', 'browse/archive.html', 'browse/cartoons.html'})
+        paths.update({'index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html'})
         sequences = {*curated, slug, *(p['slug'] for p in catalog['pieces'])}
         paths.update(f'browse/{item}.html' for item in sequences)
     return paths

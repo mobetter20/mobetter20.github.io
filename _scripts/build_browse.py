@@ -102,12 +102,13 @@ def shell(title, body, classes="", canonical="", hidden=False, image=""):
 """
 
 
-def header(skip="main", archive=False):
+def header(skip="main", archive=False, about=False, show_about=False):
     active = ' aria-current="page"' if archive else ""
+    intro = link("/about/", "About", ' aria-current="page"' if about else "") if about or show_about else ""
     return (f'<a class="skip" href="#{skip}">Skip to content</a><header class="frame head">'
             + link("/", '<span class="name">ajin<span class="dot">.</span>im</span>', ' class="mast" aria-label="ajin.im, home"')
             + '<nav class="main-nav" aria-label="Main">'
-            + link(BASE + "archive.html", "Archive", active) + '</nav></header>')
+            + link(BASE + "archive.html", "Archive", active) + intro + '</nav></header>')
 
 
 def pager(slug, sequence, entries):
@@ -164,12 +165,34 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
         surface = (f'<main id="main" class="surface paper" tabindex="-1" aria-label="{title}">'
                    f'<div class="page-contents"><article class="reading {"art" if art else "text"}">'
                    f'{content}</article>{footer}</div></main>')
-    body = ('<div class="reader-head">' + header("piece" if native else "main") + '</div>'
+    body = ('<div class="reader-head">' + header("piece" if native else "main", show_about=home) + '</div>'
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
     return shell("ajin.im" if home else item["title"] + " · ajin.im", body,
                  f' class="steady-reader" data-slug="{h(slug)}"',
                  "https://ajin.im/" if home else "", not home,
                  share_image if home else "")
+
+
+def about_page(sequence, entries):
+    previous = sequence[-1]
+    prev = link(route(previous), "← Previous",
+                f' rel="prev" aria-label="Previous, {h(entries[previous]["title"])}"')
+    random = link(route(sequence[0]), "Random", f' data-random="{h(",".join(sequence))}"')
+    nxt = link("/", "Next →", ' rel="next" aria-label="Next, homepage viewer"')
+    intro = (
+        f'<p>is {link("/is/running/", "running to the Moon")} since 2009.</p>'
+        f'<p>is {link("/is/writing/", "writing")} for humans, occasionally on behalf of '
+        f'{link("https://www.reddit.com/user/propagandaformyself/", "birds", " rel=\"noreferrer\"")}.</p>'
+        f"<p>is {link('/is/building/', 'building')} things that didn't particularly need to exist.</p>"
+    )
+    body = (
+        '<div class="reader-head">' + header(about=True) + '</div>'
+        '<main id="main" class="surface paper" tabindex="-1" aria-label="About">'
+        '<div class="reading text"><div class="prose site-intro">' + intro + '</div></div></main>'
+        '<div class="reader-rail"><nav class="paging" id="browse" aria-label="Browse">'
+        + prev + random + nxt + '</nav></div>'
+    )
+    return shell("About · ajin.im", body, ' class="steady-reader"', "https://ajin.im/about/")
 
 
 def full_reader(slug, item):
@@ -267,6 +290,7 @@ def home():
 def build(check=False, output_root=ROOT):
     sequence, entries = catalogue()
     outputs = {route(slug): article(slug, entries[slug], sequence, entries) for slug in sequence}
+    outputs["/about/index.html"] = about_page(sequence, entries)
     for slug in sequence:
         item = entries[slug]
         if "Continue reading" in item.get("opening", ""):
