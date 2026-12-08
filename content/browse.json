@@ -3,6 +3,7 @@
   "sequence": [
     "the-other-bird",
     "negative-id",
+    "a-life-in-seasons",
     "kenbaiki",
     "i-cant-watch-tv-without-doing-math",
     "instrument-questions",
@@ -79,6 +80,14 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "a-life-in-seasons": {
+      "title": "A Life in Seasons",
+      "group": "Cartoons",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-08",
+      "url": "/is/writing/a-life-in-seasons/",
+      "frame": "/is/writing/a-life-in-seasons/"
+    },
     "the-other-bird": {
       "title": "The Other Bird",
       "group": "Cartoons",
