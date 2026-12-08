@@ -116,3 +116,9 @@ html { height: 100%; }
 [data-slug="austen-at-work"] .surface .drawing .enlarge {
   max-width: min(100%, calc((100dvh - 200px) * var(--ratio)));
 }
+
+/* The introduction shares the reading measure, not the article furniture. */
+.surface .site-intro { padding-block: clamp(20px, 6vh, 56px); }
+.site-intro p { margin: 0 0 1em; }
+.site-intro p:last-child { margin-bottom: 0; }
+.site-intro a { text-decoration: underline; text-underline-offset: .16em; }
