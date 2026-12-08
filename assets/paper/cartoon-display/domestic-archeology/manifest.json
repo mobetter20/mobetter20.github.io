@@ -1,0 +1,10 @@
+{
+  "recipe": "webp-screen-v1-q88-lanczos",
+  "source_sha256": "a6ffd60ce19e69d502c6c5ec8f6e0a3edb93c10a4f2557895407ca25d4e91031",
+  "variants": {
+    "480": "71f05e909fde9812a4c5cfcadf74ac466b773e360ddd06362aefc878229e8d97",
+    "640": "fad877350468b1fdb7fe03c5b5f223e27e8c377da2b210c9082cc3b63f980a18",
+    "960": "78731f67fe649a54ed297ef8d333f73e1856cfd3a617a012e3bfc0f3d94b8379",
+    "1280": "b7e64f48e9398da5f48d102d81147ead6e092427e1f8d05cd97de6b28ac9462d"
+  }
+}
