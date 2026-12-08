@@ -58,6 +58,14 @@
       "night": false
     },
     {
+      "title": "Shelf Life",
+      "href": "/is/building/shelf-life/",
+      "status": "7 comparisons",
+      "description": "Which lasts longer: a hand warmer or a job? Compare the shelf lives of things with the lengths of milestones in our lives.",
+      "collection": false,
+      "night": false
+    },
+    {
       "title": "Metro Match",
       "href": "/is/building/metro-match/",
       "status": "live",
