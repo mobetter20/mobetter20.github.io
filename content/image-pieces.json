@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "how-i-feel-about-the-future",
+      "title": "How I Feel About the Future",
+      "published_date": "2026-12-08",
+      "image": "/assets/paper/pieces/how-i-feel-about-the-future.webp",
+      "width": 1241,
+      "height": 1268,
+      "alt": "How I Feel About the Future, measured in how much soap I’m willing to buy at once. A 10-pack is moderately confident; a 3-pack is cautiously optimistic; a single bar is uncertain; a tiny bar is profoundly uncertain.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "management-material",
       "title": "Evil but Effective",
       "published_date": "2026-12-07",
