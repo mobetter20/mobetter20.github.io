@@ -16,8 +16,8 @@ function deferred() {
 }
 const failure = name => Object.assign(new Error(name), { name });
 
-function harness({ share, canShare, writeText, data = FIRST } = {}) {
-  const h = { shares: [], copies: [], capabilities: [], timers: new Map(), groups: [], inputs: [], focus: [] };
+function harness({ share, canShare, writeText, data = FIRST, icon = false } = {}) {
+  const h = { actions: [], shares: [], copies: [], capabilities: [], timers: new Map(), groups: [], inputs: [], focus: [] };
   let timerID = 0, mutationCallback;
   const handlers = new Map();
   class Node {
@@ -29,6 +29,8 @@ function harness({ share, canShare, writeText, data = FIRST } = {}) {
       this.textContent = '';
     }
     get isConnected() { return !!this.group?.connected; }
+    hasAttribute(name) { return Object.hasOwn(this.attrs, name); }
+    dispatchEvent(event) { h.actions.push(event.detail); }
     getAttribute(name) { return this.attrs[name] ?? null; }
     setAttribute(name, value) { this.attrs[name] = String(value); }
     removeAttribute(name) { delete this.attrs[name]; }
@@ -51,7 +53,8 @@ function harness({ share, canShare, writeText, data = FIRST } = {}) {
       this.button = new Node('share-button', this);
       this.button.hidden = true;
       this.button.disabled = false;
-      this.button.textContent = 'Share';
+      this.button.textContent = icon ? 'icon' : 'Share';
+      if (icon) this.button.setAttribute('data-share-icon', '');
       this.button.setAttribute('data-share-title', piece.title);
       this.button.setAttribute('data-share-url', piece.url);
       this.status = new Node('share-status', this);
@@ -74,7 +77,7 @@ function harness({ share, canShare, writeText, data = FIRST } = {}) {
     createElement: name => { assert.equal(name, 'input'); const field = new Node(); h.inputs.push(field); return field; },
   };
   vm.runInNewContext(SOURCE, {
-    document, navigator, URL,
+    document, navigator, URL, CustomEvent: class { constructor(name, options) { this.detail = options.detail; } },
     MutationObserver: class {
       constructor(callback) { mutationCallback = callback; }
       observe(target, options) {
@@ -301,4 +304,23 @@ test('invalid or off-origin URLs cannot reach any sharing or clipboard API', asy
   await h.click();
   assert.deepEqual(h.shares, []);
   assert.deepEqual(h.copies, []);
+});
+
+test('icon share preserves icon and records native request but not clipboard on cancellation', async () => {
+  const h = harness({ icon: true, share: async () => { throw failure('AbortError'); } });
+  assert.equal(h.group.button.textContent, 'icon');
+  assert.equal(h.group.button.getAttribute('aria-label'), 'Share');
+  await h.click();
+  assert.deepEqual(h.actions, ['piece_share_request']);
+  assert.deepEqual(h.copies, []);
+});
+
+test('icon only records a clipboard event when the write succeeds', async () => {
+  const h = harness({ icon: true, writeText: async () => {} });
+  assert.equal(h.group.button.getAttribute('aria-label'), 'Copy link');
+  await h.click();
+  assert.deepEqual(h.actions, ['piece_copy_link']);
+  const denied = harness({ icon: true, writeText: async () => { throw failure('NotAllowedError'); } });
+  await denied.click();
+  assert.deepEqual(denied.actions, []);
 });

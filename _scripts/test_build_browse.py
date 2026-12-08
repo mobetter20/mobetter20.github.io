@@ -36,7 +36,7 @@ class ViewingSequenceTest(unittest.TestCase):
         pager = browse.pager(sequence[0], sequence, entries)
         self.assertIn(f'href="{browse.route(sequence[1])}" target="_self" rel="next"', pager)
         self.assertIn(f'data-random="{",".join(sequence[1:])}"', pager)
-        self.assertIn(f'rel="prev" aria-label="Previous, {browse.h(entries[sequence[-1]]["title"])}"', pager)
+        self.assertIn(f'rel="prev" data-piece-action="piece_previous" aria-label="Previous, {browse.h(entries[sequence[-1]]["title"])}"', pager)
 
     def test_synthetic_future_cartoon_is_reachable_without_editing_curated_source(self):
         sequence, entries = browse.catalogue()
@@ -73,3 +73,28 @@ class ViewingSequenceTest(unittest.TestCase):
         self.assertIn(f'href="{browse.route(sequence[-1])}" target="_self" rel="prev"', page)
         self.assertIn('href="/" target="_self" rel="next"', page)
         self.assertIn(f'data-random="{",".join(sequence)}"', page)
+
+
+class EngagementPlacementTest(unittest.TestCase):
+    def test_home_and_tall_cartoon_footer_keep_the_canonical_piece(self):
+        sequence, entries = browse.catalogue()
+        for slug, page in ((sequence[0], browse.home()),
+                           ("when-you-grow-up-poor", browse.article("when-you-grow-up-poor", entries["when-you-grow-up-poor"], sequence, entries))):
+            with self.subTest(slug=slug):
+                self.assertIn(f'data-piece-id="{slug}"', page)
+                self.assertIn(f'data-share-url="https://ajin.im/is/writing/{slug}/"', page)
+                self.assertLess(page.index('</article>'), page.index('piece-share piece-engagement'))
+                self.assertLess(page.index('piece-share piece-engagement'), page.index('frame foot'))
+                self.assertLess(page.index('src="/analytics.js"'), page.index('src="/assets/paper/engagement.js?'))
+                self.assertNotIn('data-share-url="https://ajin.im/"', page)
+
+    def test_interactive_share_uses_stable_wrapper_and_the_existing_frame(self):
+        sequence, entries = browse.catalogue()
+        for slug in browse.IN_CONTENT:
+            with self.subTest(slug=slug):
+                page = browse.article(slug, entries[slug], sequence, entries)
+                self.assertIn('data-browse-embed', page)
+                self.assertIn('allow="web-share; clipboard-write"', page)
+                self.assertNotIn('piece-share piece-engagement', page)
+                self.assertIn(f'content="https://ajin.im/browse/{slug}.html"', page)
+                self.assertIn(f'content="https://ajin.im/assets/paper/share-cards/{slug}.png"', page)

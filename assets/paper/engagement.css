@@ -1,0 +1,27 @@
+.piece-engagement[hidden], .piece-engagement .share-button[hidden] { display: none; }
+.piece-engagement {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  min-height: 44px; max-width: 100%; box-sizing: border-box;
+  color: #625b55; padding-inline: 4px; flex: none;
+}
+.piece-engagement button,.piece-engagement .share-button {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  box-sizing: border-box; display: inline-grid; place-items: center;
+  appearance: none; color: inherit; background: transparent; border: 0;
+  border-radius: 4px; padding: 0; cursor: pointer; font: inherit;
+}
+.piece-engagement button:focus-visible,.piece-engagement .share-url:focus-visible {
+  outline: 2px solid currentColor; outline-offset: -3px;
+}
+.piece-engagement svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
+}
+.piece-engagement [aria-pressed=true] { color: #834d4a; }
+.piece-engagement [aria-pressed=true] svg { fill: currentColor; }
+.piece-engagement .share-status { font: 13px/1.2 system-ui,sans-serif; }
+.piece-engagement .share-url { width: min(235px, 100%); min-width: 0; box-sizing: border-box; font: 13px system-ui,sans-serif; }
+.piece-engagement:has(.share-url) { flex-wrap: wrap; }
+@media (prefers-color-scheme: dark) {
+  .piece-engagement { color: var(--engagement-ink, #625b55); }
+}

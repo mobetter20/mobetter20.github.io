@@ -43,7 +43,7 @@
     return;
   }
 
-  // The D wrapper reports the visit for its embedded document.
+  // The top-level viewer owns the piece view and embedded actions.
   if (window.frameElement && window.frameElement.hasAttribute('data-browse-embed')) return;
 
   var measurementId = 'G-60PV5XGMSX';
@@ -61,6 +61,28 @@
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
   tag.async = true;
   document.head.appendChild(tag);
+
+  // Keep the normal page_view stream unchanged. The separate piece view
+  // gives actions an apples-to-apples denominator without double page views.
+  if (window.self === window.top) {
+    var allowed = new Set(['piece_view', 'piece_like', 'piece_unlike',
+      'piece_share_request', 'piece_copy_link', 'piece_previous', 'piece_random',
+      'piece_next', 'piece_continue_reading']);
+    window.ajinPieceEvent = function (name, expectedId) {
+      if (!allowed.has(name)) return;
+      try { if (localStorage.getItem('_notrack')) return; } catch (_) { return; }
+      var piece = document.querySelector('[data-piece-id]');
+      if (!piece) return;
+      var p = piece.dataset;
+      if (expectedId && expectedId !== p.pieceId) return;
+      if (![p.pieceId, p.pieceFormat, p.pieceSurface]
+          .every(function (value) { return /^[a-z0-9][a-z0-9-]{0,99}$/.test(value || ''); })) return;
+      window.gtag('event', name, {
+        piece_id: p.pieceId, piece_format: p.pieceFormat, piece_surface: p.pieceSurface,
+        transport_type: 'beacon'
+      });
+    };
+  }
 
   window.gtag('js', new Date());
   window.gtag('config', measurementId, {

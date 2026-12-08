@@ -9,6 +9,7 @@ import build_essays
 import build_writes
 import build_wrote
 import writes_common
+import engagement
 
 
 class WritingRouteTest(unittest.TestCase):
@@ -29,15 +30,17 @@ class WritingRouteTest(unittest.TestCase):
         self.assertIn('href="/is/writing/#all" target="_self"', page)
         self.assertIn('rel="alternate" type="application/atom+xml"', page)
         self.assertIn('href="https://ajin.im/writes/a-piece/"', page)
-        self.assertIn('class="site-foot piece-actions"', page)
+        self.assertIn('class="site-foot"', page)
+        self.assertLess(page.index('</article>'), page.index('class="piece-share piece-engagement"'))
+        self.assertLess(page.index('class="piece-share piece-engagement"'), page.index('class="site-foot"'))
         self.assertEqual(page.count('data-share-url="https://ajin.im/writes/a-piece/"'), 1)
         self.assertIn('data-share-title="A piece"', page)
-        self.assertIn('class="piece-share" hidden', page)
-        self.assertIn('hidden>Share</button>', page)
+        self.assertIn('aria-label="Respond to this piece" hidden', page)
+        self.assertIn('data-like="a-piece" aria-label="Like" aria-pressed="false"', page)
         self.assertIn('/assets/paper/share.js?v=', page)
 
     def test_share_payload_escapes_title_and_canonical_attributes(self):
-        control = writes_common.share_control('A "piece" <&>', 'https://ajin.im/writes/piece/')
+        control = engagement.control('piece', 'A "piece" <&>', 'https://ajin.im/writes/piece/')
         self.assertIn('data-share-title="A &quot;piece&quot; &lt;&amp;&gt;"', control)
         self.assertIn('data-share-url="https://ajin.im/writes/piece/"', control)
 

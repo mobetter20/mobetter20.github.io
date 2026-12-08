@@ -81,7 +81,7 @@ class CartoonCollectionTest(unittest.TestCase):
             self.assertEqual(page.count('data-share-url='), 1)
             self.assertIn(f'data-share-url="https://ajin.im{piece["href"]}"', page)
             self.assertIn(f'data-share-title="{escape(piece["title"], quote=True)}"', page)
-            self.assertIn('class="piece-share" hidden', page)
+            self.assertIn('aria-label="Respond to this piece" hidden', page)
             self.assertLess(page.index('/share.js?'), page.index('/cartoons.js?'))
         overview = cartoon_collection.overview_page(pieces)
         self.assertNotIn('data-share-url=', overview)
