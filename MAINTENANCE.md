@@ -8,7 +8,7 @@ The writing release-folder contract is tracked at [_scripts/writes_publisher/REL
 
 **Deployment evidence:** The release PR records the approved diff, build checks and public-page verification. A local preview, a branch push and a successful build are not proof of a live release. Historical checkpoints below describe the state at that time.
 
-The current image inventory is [content/image-pieces.json](content/image-pieces.json), which generates the public Writing list and cartoon collection. Home opens on the newest published cartoon; the mixed-format viewer generates cartoon order from the same catalog. Credits sit at the bottom of the overview, slides and readers, not in entrance pages or a generic Writing footer.
+The current image inventory is [content/image-pieces.json](content/image-pieces.json), which generates the public Writing list and cartoon collection. Home opens on the newest cataloged still cartoon; the mixed-format viewer generates cartoon order from the same catalog. Credits sit at the bottom of the overview, slides and readers, not in entrance pages or a generic Writing footer.
 
 Preview ordinary pages with a loopback-only static server from a worktree. A localhost preview is temporary; visitors use <https://ajin.im/> and <https://ajin.im/is/writing/#all>.
 
@@ -16,7 +16,7 @@ Preview ordinary pages with a loopback-only static server from a worktree. A loc
 
 Use **Publish Cartoon.app** for a finished cartoon, or the approved Markdown release folder for prose. [PUBLISHING.md](PUBLISHING.md) gives the short steps, examples, editing rules and troubleshooting. Neither requires an agent session. Images do not publish by being put in the Markdown release folder.
 
-An agent can still handle a batch, add an illustration to existing prose, or prepare a local preview. “Publish these in Writing” authorizes release; “Preview first” keeps it local. Use the existing helper and fixed defaults, and retain Austen on Home.
+An agent can still handle a batch, add an illustration to existing prose, or prepare a local preview. “Publish these in Writing” authorizes release; “Preview first” keeps it local. Use the existing helper and fixed defaults. Preview and publish bespoke interactions through the separate [interactive release path](PUBLISHING.md#interactive-pieces).
 
 ### Choosing what appears on Writing
 
@@ -39,11 +39,11 @@ The `add` command implements steps 2 through 4 below, including lossless convers
    | `image`, `width`, `height` | Root-relative asset path and its actual pixel dimensions. The build validates them. |
    | `alt` | Describe the relevant scene and include the words needed to understand the joke. |
    | `caption` | Separate caption text, or an empty string when the caption is already in the artwork. |
-   | `featured` | Set new pieces to `false`. Austen stays on Home until Ajin asks to change it. |
+   | `featured` | Set new pieces to `false`; this field is not the Home opener selector. |
    | `show_title` | Optional boolean, default `false`. Set to `true` only when Ajin explicitly requests a visible external title on readers, slides and the overview. A supplied title or useful context is not permission to show it. |
    | `mobile_panels` | Optional integer `2`, only for a deliberately composed 2:1 image containing two equal square panels. See the mobile guidance below. |
 
-4. Keep `fallback_slug` set to `austen-at-work`. New pieces appear in Writing automatically. Sorting is by publication date, newest first; equal-date image entries retain their catalog order. Prepending a new same-day batch keeps that batch first without alphabetizing it. Undated work follows dated work.
+4. Leave the catalog’s `fallback_slug` and its `featured` record unchanged during routine releases. The viewer opener is computed separately from catalog date/order. New still pieces appear in Writing automatically. Sorting is by publication date, newest first; equal-date image entries retain their catalog order. Prepending a new same-day batch keeps that batch first without alphabetizing it. Undated work follows dated work.
    Before leaving a previously published piece undated, check the asset/source history and its release PR. Verify its actual archive position as well as whether its link exists. Austen first appeared in the published newspaper release (PR #220, 2026-11-09), so its date is known.
 5. Run `_scripts/piece.py check` before staging. This generates the versioned screen WebPs in `assets/paper/cartoon-display/<slug>/` and then builds and checks the pages. A source or encoder-recipe change invalidates the copies, and removing a catalog cartoon also removes its generated copies. Stage the affected derived assets with the source (the Mac cartoon publisher does this automatically). The original remains the native enlargement link and social image. Ordinary prose and Running builds do not encode images. Use `verify-live` to check the full-size link and every published responsive candidate; the Mac app scopes its image check to its newly released cartoon. The generated image URL is `/is/writing/<slug>/`. Do not hand-edit that reader or the generated Writing page.
 6. Review the new readers and their Writing links. Save the completed work locally while preview-only. Record routine content changes and verification in the release PR; update this guide only when behavior changes. Publishing requires the release steps below.
@@ -72,7 +72,7 @@ The shared renderer in `_scripts/writes_common.py` supplies the escaped payload 
 
 | Area | Owning source | Generated output or presentation |
 |---|---|---|
-| Home C | `templates/root.html`, `_scripts/paper_site.py`, image catalog and stats | `_scripts/build_root.py` writes `index.html`; Austen is static, Kenbaiki is the actual-machine preview, and Running is the smaller strip below. |
+| Home viewer and archive | `content/browse.json`, image catalog, `_scripts/build_browse.py` | `_scripts/build_root.py` calls the viewer build for Home. The newest cataloged still cartoon opens Home; the mixed sequence supplies the pager and archive links. Home’s share image is separate. |
 | Writing selection and Browse all | `templates/writing.html`, `_scripts/paper_site.py`, image/comedy catalogs and essay sources | `_scripts/build_sections.py` writes `is/writing/index.html`. |
 | Cartoon collection and slides | `content/image-pieces.json`, `_scripts/cartoon_collection.py`, `assets/paper/cartoons.css`, `assets/paper/cartoons.js` | `_scripts/build_sections.py` writes overview and native slide routes. |
 | Image readers | `content/image-pieces.json`, `_scripts/image_pieces.py` | `_scripts/build_sections.py` writes `is/writing/<slug>/index.html`; `assets/paper/image-pieces.css` and `writes.css` style it. |
@@ -110,7 +110,7 @@ git status --short
 
 For changes spanning prose or the full site, use the complete build sequence in [AGENTS.md](AGENTS.md). The CI checks in [.github/workflows/check-paper.yml](.github/workflows/check-paper.yml) verify generated files and publishing contracts. Normal builds must work without private exports.
 
-For content-only additions using established layouts, visually check phone and desktop readers. Any new layout or stylesheet requires all three widths: 375, 768 and 1280px. Confirm complete artwork, readable captions or a working enlargement path, correct credit and accessible description, and no broken images or overflow. Follow the native links. For cartoon slides, run the Node gesture and async-navigation regressions. Check decoded-image swaps, rapid requests, Back/Forward, native enlargement and the no-JavaScript/error fallbacks. `assets/paper/cartoons.js` reuses the generated HTML without executing its scripts. It caches the displayed slide and its immediate neighbours, skips speculation on data-saving/2G connections and cancels obsolete work or departures. The entry alias shares the first slide cache via the generated `data-first-slide` attribute. The existing GA4 history-change measurement handles real slide views; prefetches execute no analytics, and no manual page-view events are added. The live verifier checks readers, collection scripts/assets, Home and Writing against deployed source. Home C additionally needs its static Austen fallback, Kenbaiki destination, and stats-derived Running strip checked.
+For content-only additions using established layouts, visually check phone and desktop readers. Any new layout or stylesheet requires all three widths: 375, 768 and 1280px. Confirm complete artwork, readable captions or a working enlargement path, correct credit and accessible description, and no broken images or overflow. Follow the native links. For cartoon slides, run the Node gesture and async-navigation regressions. Check decoded-image swaps, rapid requests, Back/Forward, native enlargement and the no-JavaScript/error fallbacks. `assets/paper/cartoons.js` reuses the generated HTML without executing its scripts. It caches the displayed slide and its immediate neighbours, skips speculation on data-saving/2G connections and cancels obsolete work or departures. The entry alias shares the first slide cache via the generated `data-first-slide` attribute. The existing GA4 history-change measurement handles real slide views; prefetches execute no analytics, and no manual page-view events are added. The live verifier checks readers, collection scripts/assets, Home and Writing against deployed source. For changes to Home or the viewer, recheck the intended opener, Previous/Random/Next and affected archive links.
 
 For a simple local preview without the optional review controls:
 
@@ -119,6 +119,13 @@ python3 -m http.server 8745 --bind 127.0.0.1
 ```
 
 Then open `http://127.0.0.1:8745/is/writing/`. Use an available port and stop the server when that preview is no longer needed.
+
+### Interactive release checks
+
+- Keep the standalone implementation and its assets at one canonical route. For a viewer placement, set the entry's canonical `url` and embed `frame` and put its slug in `sequence` in `content/browse.json`. `group` selects the archive filter; `kind` labels the entry. For approved Building placement also add the cabinet entry in `content/building.json`. Use [A Life in Seasons](https://github.com/mobetter20/mobetter20.github.io/pull/273) and [Shelf Life](https://github.com/mobetter20/mobetter20.github.io/pull/274) as source examples, not templates to copy wholesale.
+- Run `python3 _scripts/piece.py check` on the isolated feature branch. It rebuilds sections, viewer and sitemap and runs tests and link checks; it does not publish. Review generated changes, including any pager links. Check Home still opens the newest still cartoon and unrelated curated selections are unchanged.
+- In a browser, exercise the primary interaction on phone and desktop, both standalone and in the viewer. Check keyboard and touch as applicable, assets and no-JavaScript behavior, and that the outer pager is distinct from controls inside the work. Confirm the intended archive and section links. Don't move or duplicate the masthead to fix an embed; see the [standalone footer and embed example](https://github.com/mobetter20/mobetter20.github.io/pull/281).
+- Use the usual PR and Pages verification after approval. Recheck both public entry points and the assets the interaction actually uses. The read-only byte verifier does not follow every iframe or inspect assets loaded by game scripts; list the canonical and viewer routes explicitly and use a browser to catch what the byte check cannot.
 
 ## Analytics and test traffic
 
@@ -137,7 +144,7 @@ The GA4 property combines ajin.im, BIC and historical local previews. Restrict i
 1. Confirm which concrete preview Ajin approved for publication. Check publication dates and the final diff, run the required builds and visual checks, and commit only the intended work.
 2. After publication approval, push the feature branch and open its PR. Follow the repository checks and approved merge workflow. Do not run the essay publisher or `publish.sh` to publish a preview branch.
 3. Wait for Pages deployment and inspect the live changed pages, images and links before calling the release live. A pushed commit or green unit test is not deployment proof.
-4. Restore the canonical checkout to a clean, synchronized `master` without disturbing concurrent work. Update the release status and change record with the verified result. Keep or remove the preview worktree according to whether it is still needed for review.
+4. Record the verified result in the release PR and clean up only the release worktree when no longer needed. An isolated release does not require editing the canonical checkout. If synchronization is needed, first inspect canonical Git status and coordinate with the publishers; only fast-forward a safe checkout. Do not reset, stash or discard unrelated work to make it clean.
 
 The essay publisher has its own maintenance gate and can publish approved Markdown independently. Read its README before altering it or manually editing its managed sources. Its production `--dry-run` can fetch, rebase and push; it is not a harmless offline test.
 
@@ -205,7 +212,7 @@ PR #220 (`bd123db`, followed by generated-root commit `0fed583`) brought Home, W
 
 ### 2026-11-09: image release approved
 
-Ajin approved publishing the reviewed cartoon batch after the previews, including the two external titles. Keep Austen as the homepage lead. The earlier preview-only entries above are historical checkpoints, not a continuing hold on publication. Record the completed build, deployment and live-page checks in the release PR; inspect the actual public pages before reporting the release live.
+Ajin approved publishing the reviewed cartoon batch after the previews, including the two external titles. At that checkpoint Austen remained the homepage lead. The earlier preview-only entries above are historical checkpoints, not a continuing hold on publication. Record the completed build, deployment and live-page checks in the release PR; inspect the actual public pages before reporting the release live.
 
 ### 2026-11-09: approved Home C and cartoon collection release
 
