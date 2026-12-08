@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" id="browse-view">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A dual-face watch for actual and felt time. Choose a circumstance and watch the two clocks diverge.">
+  <title>Felt Time</title>
+  <link rel="canonical" href="https://ajin.im/is/building/felt-time/">
+  <style>
+    /* Standalone page shell. The instrument styles below are self-contained. */
+    html{color-scheme:light dark}
+    body{margin:0;background:#f8f7f4;color:#30342e;padding:24px 12px;font-family:Arial,sans-serif}
+    @media(prefers-color-scheme:dark){body{background:#171918;color:#e0e0da}}
+    #ft6{max-width:580px;margin:auto;padding:6px 4px 18px;font-family:Arial,sans-serif}
+    #ft6 *{box-sizing:border-box}
+    #ft6 .mode-label{font-size:9px;letter-spacing:2.3px;text-align:center;opacity:.65;margin:12px 0 8px}
+    #ft6 .selector{width:94%;max-width:420px;margin:auto;border:1px solid #646c5d;border-radius:4px;background:#b9c2aa;box-shadow:inset 1px 1px 3px #78816e,0 2px 3px #0002;overflow:hidden}
+    #ft6 button{font-family:"Courier New",monospace;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    #ft6 .trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px;background:transparent;border:0;color:#232d21;text-align:left;font-size:13px;font-weight:600;line-height:1.4}
+    #ft6 .arrow{width:0;height:0;flex-shrink:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #46503f;transition:transform .15s}
+    #ft6 .trigger[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+    #ft6 .options{border-top:1px solid #87917c;background:#c5ceb8;padding:3px 0}
+    #ft6 .options[hidden]{display:none}
+    #ft6 .option{display:block;width:100%;border:0;border-bottom:1px solid #aab49d;background:transparent;color:#232d21;padding:9px 12px;text-align:left;line-height:1.4;font-size:13px;font-weight:500}
+    #ft6 .option:last-child{border-bottom:0}
+    #ft6 .option:hover,#ft6 .option:focus-visible{background:#d7dfca;outline:none}
+    #ft6 .option[aria-pressed="true"]{background:#a1af93;font-weight:bold}
+    #ft6 .trigger:focus-visible,#ft6 .option:focus-visible{outline:2px solid #46503f;outline-offset:-3px}
+    .maker{margin:0 auto;max-width:580px;text-align:center;font:11px/1.5 Arial,sans-serif;opacity:.7}
+    .maker a{color:inherit}
+    #browse-view:target .maker{display:none}
+  </style>
+</head>
+<body>
+<main id="ft6" aria-label="Felt Time">
+<svg viewBox="0 0 440 245" style="display:block;width:100%;margin:auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-face wristwatch measuring actual and felt elapsed time">
+<defs>
+<linearGradient id="ft6-steel" x2=".3" y2="1"><stop stop-color="#d6d6d0"/><stop offset=".48" stop-color="#898e8c"/><stop offset=".51" stop-color="#a3a7a4"/><stop offset="1" stop-color="#676c69"/></linearGradient>
+<radialGradient id="ft6-face"><stop stop-color="#faf7ee"/><stop offset="1" stop-color="#e8e5d9"/></radialGradient>
+<linearGradient id="ft6-strap"><stop stop-color="#292c2c"/><stop offset=".5" stop-color="#454747"/><stop offset="1" stop-color="#292c2c"/></linearGradient>
+</defs>
+<rect x="155" width="130" height="245" rx="4" fill="url(#ft6-strap)"/>
+<path d="M163 0V245M277 0V245" stroke="#777872" stroke-dasharray="3 4" fill="none"/>
+<rect x="10" y="15" width="420" height="215" rx="38" fill="url(#ft6-steel)" stroke="#565b59" stroke-width="1.5"/>
+<rect x="17" y="22" width="406" height="201" rx="32" fill="#b7b9b1" stroke="#e0e0d8"/>
+<rect x="430" y="102" width="7" height="27" rx="2" fill="#898c86" stroke="#525650"/>
+<text x="220" y="41" text-anchor="middle" fill="#41453f" font-size="9" font-weight="bold" letter-spacing="4" font-family="Arial">FELT TIME</text>
+<circle cx="120" cy="124" r="81" fill="#5f645e"/>
+<circle cx="320" cy="124" r="81" fill="#5f645e"/>
+<circle cx="120" cy="124" r="76" fill="url(#ft6-face)" stroke="#d5d2c6"/>
+<circle cx="320" cy="124" r="76" fill="url(#ft6-face)" stroke="#d5d2c6"/>
+<g id="ft6-ticks" stroke="#41443e"></g>
+<g fill="#484941" text-anchor="middle" font-size="11" font-family="Georgia,serif">
+<text x="120" y="70">0</text><text x="178" y="128">15</text><text x="120" y="187">30</text><text x="62" y="128">45</text>
+<text x="320" y="70">0</text><text x="378" y="128">15</text><text x="320" y="187">30</text><text x="262" y="128">45</text>
+</g>
+<g font-family="Arial,sans-serif" fill="#3e4039" text-anchor="middle" font-size="10" font-weight="bold" letter-spacing="2">
+<text x="120" y="96">ACTUAL</text><text x="320" y="96">FELT</text>
+</g>
+<rect x="91" y="148" width="58" height="20" rx="3" fill="#c4c9b7" stroke="#94998b"/>
+<rect x="291" y="148" width="58" height="20" rx="3" fill="#c4c9b7" stroke="#94998b"/>
+<g font-family="monospace" font-size="14" font-weight="bold" fill="#303d31" text-anchor="middle">
+<text id="ft6-actualDigits" x="120" y="163">00:00</text>
+<text id="ft6-feltDigits" x="320" y="163">00:00</text>
+</g>
+<g id="ft6-actualHand"><path d="M120 139L118 118L120 62L122 118Z" fill="#353a34"/></g>
+<g id="ft6-feltHand"><path d="M320 139L318 118L320 62L322 118Z" fill="#353a34"/></g>
+<circle cx="120" cy="124" r="4.5" fill="#343832"/><circle cx="320" cy="124" r="4.5" fill="#343832"/>
+<circle cx="120" cy="124" r="1.8" fill="#b4b4aa"/><circle cx="320" cy="124" r="1.8" fill="#b4b4aa"/>
+<text x="220" y="215" text-anchor="middle" fill="#434740" font-family="Arial" font-size="7" letter-spacing="2.5">DUAL ELAPSED TIME</text>
+</svg>
+<div class="mode-label">SELECT CIRCUMSTANCE</div>
+<div class="selector">
+<button type="button" class="trigger" aria-expanded="false" aria-controls="ft6-options"><span id="ft6-selected">Choose a circumstance</span><span class="arrow" aria-hidden="true"></span></button>
+<div id="ft6-options" class="options" hidden>
+<!-- The rates are fictional, deliberately exaggerated for comic effect. -->
+<button type="button" class="option" data-rate="3" aria-pressed="false">Waiting for the kettle</button>
+<button type="button" class="option" data-rate="12" aria-pressed="false">Silence after telling a joke</button>
+<button type="button" class="option" data-rate="0.15" aria-pressed="false">Five more minutes in bed</button>
+<button type="button" class="option" data-rate="6" aria-pressed="false">Being sung Happy Birthday</button>
+<button type="button" class="option" data-rate="0.2" aria-pressed="false">Reading a good book</button>
+<button type="button" class="option" data-rate="8" aria-pressed="false">Waiting for a payment confirmation</button>
+<button type="button" class="option" data-rate="0.3" aria-pressed="false">The last hour of a holiday</button>
+<button type="button" class="option" data-rate="7" aria-pressed="false">Waiting for someone to finish showing you a video</button>
+</div>
+</div>
+<noscript><p style="text-align:center;font-size:13px">Enable JavaScript to run the watches.</p></noscript>
+</main>
+<footer class="maker">made by <a href="/" target="_self">ajin.im</a></footer>
+<script>
+(()=>{
+const root=document.getElementById('ft6');
+const ticks=root.querySelector('#ft6-ticks');
+for(const cx of [120,320]){
+  for(let i=0;i<60;i++){
+    const a=i*Math.PI/30,r=i%5===0?68:72;
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',cx+Math.sin(a)*r);
+    line.setAttribute('y1',124-Math.cos(a)*r);
+    line.setAttribute('x2',cx+Math.sin(a)*75);
+    line.setAttribute('y2',124-Math.cos(a)*75);
+    line.setAttribute('stroke-width',i%5===0?'1.5':'.65');
+    ticks.appendChild(line);
+  }
+}
+const trigger=root.querySelector('.trigger'),panel=root.querySelector('.options'),options=[...root.querySelectorAll('.option')];
+const selector=root.querySelector('.selector'),selected=root.querySelector('#ft6-selected');
+function expand(open){
+  panel.hidden=!open;
+  trigger.setAttribute('aria-expanded',String(open));
+}
+trigger.addEventListener('click',()=>expand(panel.hidden));
+root.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!panel.hidden){expand(false);trigger.focus();}
+});
+document.addEventListener('pointerdown',e=>{
+  if(!selector.contains(e.target))expand(false);
+});
+let start=null,rate=1,raf=null;
+const dials={actual:{hand:root.querySelector('#ft6-actualHand'),digits:root.querySelector('#ft6-actualDigits'),last:-1,cx:120},felt:{hand:root.querySelector('#ft6-feltHand'),digits:root.querySelector('#ft6-feltDigits'),last:-1,cx:320}};
+function display(id,seconds){
+  const t=Math.max(0,Math.floor(seconds)),d=dials[id];
+  if(d.last===t)return;
+  d.last=t;
+  d.hand.setAttribute('transform',`rotate(${(t%60)*6} ${d.cx} 124)`);
+  const value=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  d.digits.textContent=value;
+  // Keep the original display legible even during exceptionally long runs.
+  if(value.length>5){d.digits.setAttribute('textLength','50');d.digits.setAttribute('lengthAdjust','spacingAndGlyphs');}
+  else{d.digits.removeAttribute('textLength');d.digits.removeAttribute('lengthAdjust');}
+}
+function frame(now){
+  if(!root.isConnected)return;
+  const elapsed=Math.max(0,(now-start)/1000);
+  display('actual',elapsed);display('felt',elapsed*rate);
+  raf=requestAnimationFrame(frame);
+}
+options.forEach(option=>option.addEventListener('click',()=>{
+  options.forEach(o=>o.setAttribute('aria-pressed',String(o===option)));
+  selected.textContent=option.textContent;
+  expand(false);
+  trigger.focus({preventScroll:true});
+  if(raf!==null)cancelAnimationFrame(raf);
+  rate=Number(option.dataset.rate);
+  display('actual',0);display('felt',0);
+  start=performance.now();
+  raf=requestAnimationFrame(frame);
+}));
+})();
+</script>
+</body>
+</html>

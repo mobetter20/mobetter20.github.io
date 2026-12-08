@@ -66,6 +66,14 @@
       "night": false
     },
     {
+      "title": "Felt Time",
+      "href": "/is/building/felt-time/",
+      "status": "8 circumstances",
+      "description": "A two-faced watch for how much time passes and how long it feels.",
+      "collection": false,
+      "night": false
+    },
+    {
       "title": "Metro Match",
       "href": "/is/building/metro-match/",
       "status": "live",
