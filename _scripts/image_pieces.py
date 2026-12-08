@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 import writes_common
+import engagement
 import cartoon_displays
 
 
@@ -189,11 +190,13 @@ def render_piece(piece: dict) -> str:
         # image is constrained by viewport height on larger screens.
         ratio = piece['width'] / piece['height']
         body_attributes = f'class="read-page image-piece piece-with-title" style="--piece-ratio: {ratio:.8f}"'
+    attrs = engagement.attributes(piece["slug"], "Cartoon", "original")
+    actions = engagement.control(piece["slug"], piece["title"], canonical)
     return f'''<!doctype html>
 {GENERATOR_MARKER}
 <html lang="en">
 {document_head}
-  <body {body_attributes}>
+  <body {body_attributes}{attrs}>
     <main class="shell">
       <nav class="piece-nav" aria-label="Cartoon navigation"><a class="back" href="/is/writing/cartoons/#{piece['slug']}" target="_self">All cartoons</a></nav>
       <h1 class="piece-title">{title}</h1>
@@ -202,9 +205,10 @@ def render_piece(piece: dict) -> str:
           {art}
         </a>
 {caption}      </figure>
+      {actions}
       <p class="piece-credit">{CREDIT}</p>
     </main>
-    <footer class="site-foot piece-actions"><a class="back" href="/is/writing/#all" target="_self">← Back to writing</a>{writes_common.share_control(piece["title"], canonical)}</footer>
+    <footer class="site-foot piece-actions"><a class="back" href="/is/writing/#all" target="_self">← Back to writing</a></footer>
   </body>
 </html>
 '''

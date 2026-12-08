@@ -26,11 +26,12 @@ function storage(seed = {}, throws = false) {
   };
 }
 
-function run({ frameElement, origin = 'https://ajin.im', search = '', webdriver = false, store, links = [] } = {}) {
+function run({ frameElement, origin = 'https://ajin.im', search = '', webdriver = false, store, links = [], piece, embedded = false } = {}) {
   const appended = [];
   const listeners = new Map();
   const document = {
     readyState: 'complete',
+    querySelector: () => piece ? {dataset:piece} : null,
     querySelectorAll: selector => {
       assert.equal(selector, 'a[href]');
       return links;
@@ -40,6 +41,7 @@ function run({ frameElement, origin = 'https://ajin.im', search = '', webdriver 
     head: { appendChild: node => appended.push(node) },
   };
   const window = { location: { origin, search }, frameElement };
+  window.self = window; window.top = embedded ? {} : window;
   const context = {
     window, document, navigator: { webdriver }, localStorage: store || storage(),
     URLSearchParams, Date, encodeURIComponent,
@@ -108,4 +110,21 @@ test('the browse wrapper counts only one page view per arrival', () => {
   const child = run({ frameElement: host });
   assert.equal(child.appended.length, 0);
   assert.equal(run({ frameElement: { hasAttribute: () => false } }).appended.length, 1);
+});
+
+test('piece events are allowlisted and keyed consistently, not extra page views', () => {
+  const piece = {pieceId:'dear-seoul', pieceFormat:'essay', pieceSurface:'preview'};
+  const r = run({piece});
+  r.window.ajinPieceEvent('page_view', 'dear-seoul');
+  r.window.ajinPieceEvent('piece_like', 'wrong-piece');
+  r.window.ajinPieceEvent('piece_continue_reading', 'dear-seoul');
+  const events = Array.from(r.window.dataLayer).slice(2).map(call => Array.from(call));
+  assert.equal(events.length, 1);
+  assert.equal(events[0][1], 'piece_continue_reading');
+  assert.deepEqual({...events[0][2]}, {piece_id:'dear-seoul',piece_format:'essay',piece_surface:'preview',transport_type:'beacon'});
+  r.store.setItem('_notrack','1');
+  r.window.ajinPieceEvent('piece_like','dear-seoul');
+  assert.equal(r.window.dataLayer.length,3);
+  assert.equal(run({piece, webdriver:true}).window.ajinPieceEvent,undefined);
+  assert.equal(run({piece, embedded:true, frameElement:{hasAttribute:()=>true}}).window.ajinPieceEvent,undefined);
 });

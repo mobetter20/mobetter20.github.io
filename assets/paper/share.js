@@ -43,7 +43,13 @@
       button.disabled = !data;
       button.hidden = !data;
       group.hidden = !data;
-      if (data) button.textContent = canShare(data) ? 'Share' : 'Copy link';
+      if (data) {
+        const label = canShare(data) ? 'Share' : 'Copy link';
+        if (button.hasAttribute('data-share-icon')) {
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        } else button.textContent = label;
+      }
     }
   }
 
@@ -58,6 +64,12 @@
     state.status.textContent = 'Copy this link:';
     field.focus();
     field.select();
+  }
+
+  function report(button, action) {
+    if (button.hasAttribute('data-share-icon')) {
+      button.dispatchEvent(new CustomEvent('ajin:share-action', { bubbles: true, detail: action }));
+    }
   }
 
   async function onShareClick(event) {
@@ -79,7 +91,9 @@
     try {
       if (canShare(data)) {
         try {
-          await navigator.share(data);
+          const request = navigator.share(data);
+          report(button, 'piece_share_request');
+          await request;
           return; // Resolving the share sheet does not prove that anything was sent.
         } catch (error) {
           if (error?.name === 'AbortError') return;
@@ -90,6 +104,7 @@
         if (typeof navigator.clipboard?.writeText !== 'function') throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(data.url);
         if (!current()) return;
+        report(button, 'piece_copy_link');
         state.status.textContent = 'Copied';
         state.timer = setTimeout(() => { if (current()) state.status.textContent = ''; }, 2000);
       } catch (_) {

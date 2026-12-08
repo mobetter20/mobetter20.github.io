@@ -122,3 +122,15 @@ html { height: 100%; }
 .site-intro p { margin: 0 0 1em; }
 .site-intro p:last-child { margin-bottom: 0; }
 .site-intro a { text-decoration: underline; text-underline-offset: .16em; }
+
+
+/* C: the footer is part of the work, outside the fixed rail.
+   Keep non-adapted frames at their original height; the outer surface can scroll. */
+.surface .piece-engagement { width: 100%; margin-inline: auto; }
+.surface .reading.text + .piece-engagement { max-width: 640px; }
+.surface.interactive-with-footer { display: block; overflow: auto; }
+.surface.interactive-with-footer > iframe { height: 100%; }
+.surface.interactive-with-footer:focus-visible { outline: 2px solid var(--oxide); outline-offset: -2px; }
+@media (max-width: 354px) {
+  .surface .piece-engagement { padding-inline: 12px; }
+}

@@ -100,6 +100,8 @@
       "frame": "/is/building/shelf-life/#browse-view"
     },
     "the-department-store": {
+      "share_description": "Ride the elevator through six departments stocked for different phases of life.",
+      "share_image": "/assets/paper/share-cards/the-department-store.png",
       "title": "The Department Store",
       "group": "Cartoons",
       "kind": "Interactive cartoon",
@@ -1193,6 +1195,8 @@
       "frame": "/is/building/metro-match/#daily"
     },
     "living-in-the-future-tense": {
+      "share_description": "One rented apartment, four years, and a bookshelf that can wait.",
+      "share_image": "/assets/paper/share-cards/living-in-the-future-tense.png",
       "title": "Living in the Future Tense",
       "group": "Interactive",
       "kind": "Interactive cartoon",

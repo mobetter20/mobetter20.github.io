@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+import engagement
+
 import build_writes
 import image_pieces
 import paper_site
@@ -77,7 +79,7 @@ def route(slug):
     return BASE + slug + ".html"
 
 
-def shell(title, body, classes="", canonical="", hidden=False, image=""):
+def shell(title, body, classes="", canonical="", hidden=False, image="", social="", engagement_enabled=False):
     head = '<meta name="robots" content="noindex">' if hidden else ""
     if canonical:
         head += f'<link rel="canonical" href="{h(canonical)}">'
@@ -87,6 +89,8 @@ def shell(title, body, classes="", canonical="", hidden=False, image=""):
                  '<meta property="og:url" content="https://ajin.im/">'
                  f'<meta property="og:image" content="https://ajin.im{h(image)}">'
                  '<meta name="twitter:card" content="summary_large_image">')
+    head += social
+    actions_assets = engagement.assets() if engagement_enabled else ""
     css = "".join(f'<link rel="stylesheet" href="/assets/browse/{name}.css">'
                   for name in ("style", "refinement", "editorial", "reader"))
     embedded_navigation = ""
@@ -97,7 +101,7 @@ def shell(title, body, classes="", canonical="", hidden=False, image=""):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{h(title)}</title>{head}<link rel="icon" href="/img/a1.png">{css}
-<script defer src="/analytics.js"></script><script defer src="/assets/browse/random.js"></script>{embedded_navigation}
+<script defer src="/analytics.js"></script>{actions_assets}<script defer src="/assets/browse/random.js"></script>{embedded_navigation}
 </head><body{classes}>{body}</body></html>
 """
 
@@ -115,9 +119,9 @@ def pager(slug, sequence, entries):
     index = sequence.index(slug)
     previous, after = sequence[index-1], sequence[(index+1) % len(sequence)]
     choices = ",".join(item for item in sequence if item != slug)
-    prev = link(route(previous), "← Previous", f' rel="prev" aria-label="Previous, {h(entries[previous]["title"])}"')
-    nxt = link(route(after), "Next →", f' rel="next" aria-label="Next, {h(entries[after]["title"])}"')
-    random = link(route(sequence[(index+2) % len(sequence)]), "Random", f' data-random="{h(choices)}"')
+    prev = link(route(previous), "← Previous", f' rel="prev" data-piece-action="piece_previous" aria-label="Previous, {h(entries[previous]["title"])}"')
+    nxt = link(route(after), "Next →", f' rel="next" data-piece-action="piece_next" aria-label="Next, {h(entries[after]["title"])}"')
+    random = link(route(sequence[(index+2) % len(sequence)]), "Random", f' data-piece-action="piece_random" data-random="{h(choices)}"')
     return f'<nav class="paging" id="browse" aria-label="Browse">{prev}{random}{nxt}</nav>'
 
 
@@ -144,33 +148,59 @@ def cartoon(p):
             + caption + '</figure>')
 
 
+# These originals have explicit in-content slots, tested on phone. Other
+# embeds get an outer in-flow footer without shrinking the iframe viewport.
+IN_CONTENT = {"living-in-the-future-tense", "the-department-store"}
+
+def wrapper_social(slug, item):
+    title = h(item["title"], quote=True)
+    description = h(item.get("share_description") or f'{item["kind"]} by Ajin on ajin.im.', quote=True)
+    url = engagement.ORIGIN + route(slug)
+    image = item.get("share_image")
+    card = "summary_large_image" if image else "summary"
+    if image and (not image.startswith("/assets/") or not local_exists(image)):
+        raise ValueError(f"{slug}: missing local share image")
+    return (f'<meta name="description" content="{description}">'
+            f'<meta property="og:site_name" content="ajin.im"><meta property="og:type" content="website">'
+            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">'
+            f'<meta property="og:url" content="{h(url)}"><meta name="twitter:card" content="{card}">'
+            + (f'<meta property="og:image" content="{engagement.ORIGIN}{h(image)}">' if image else ""))
+
 def article(slug, item, sequence, entries, home=False, share_image=""):
     title = h(item["title"])
     native = item.get("frame")
     if item.get("clipping"):
         native = BASE + "clippings/" + slug + ".html"
+    share_path = route(slug) if native and not home else item["url"]
+    actions = engagement.control(slug, item["title"], engagement.ORIGIN + share_path)
     if native:
         # Keep scripts for the original interactions. Networking remains within
         # their own applications, and users can always open the original separately.
         fallback = '<noscript>' + link(item["url"], "Open the original") + '</noscript>'
-        surface = (f'<main class="surface interactive" aria-label="{title}">'
+        inline_footer = slug in IN_CONTENT
+        extra = '' if inline_footer else ' interactive-with-footer'
+        focus = '' if inline_footer else ' tabindex="0"'
+        end = '' if inline_footer else actions
+        surface = (f'<main class="surface interactive{extra}"{focus} aria-label="{title}">'
                    f'<iframe id="piece" name="original" data-browse-embed title="{title}" src="{h(native)}" '
-                   f'referrerpolicy="no-referrer"></iframe>{fallback}</main>')
+                   f'referrerpolicy="no-referrer" allow="web-share; clipboard-write"></iframe>{fallback}{end}</main>')
     else:
         art = item.get("art")
         content = cartoon(art) if art else re.sub(
             r'href="[^"]+" target="_blank" rel="noopener"(?= class="continue")',
-            f'href="{BASE}read/{slug}.html" target="_self"', item["opening"])
+            f'href="{BASE}read/{slug}.html" target="_self" data-piece-action="piece_continue_reading"', item["opening"])
         footer = f'<footer class="frame foot"><small class="footnote">{CREDIT}</small></footer>' if art else ""
         surface = (f'<main id="main" class="surface paper" tabindex="-1" aria-label="{title}">'
                    f'<div class="page-contents"><article class="reading {"art" if art else "text"}">'
-                   f'{content}</article>{footer}</div></main>')
+                   f'{content}</article>{actions}{footer}</div></main>')
     body = ('<div class="reader-head">' + header("piece" if native else "main", show_about=home) + '</div>'
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
+    surface_name = "home" if home else ("preview" if "Continue reading" in item.get("opening", "") else "viewer")
+    attrs = engagement.attributes(slug, item["kind"], surface_name)
     return shell("ajin.im" if home else item["title"] + " · ajin.im", body,
-                 f' class="steady-reader" data-slug="{h(slug)}"',
-                 "https://ajin.im/" if home else "", not home,
-                 share_image if home else "")
+                 f' class="steady-reader" data-slug="{h(slug)}"{attrs}',
+                 "https://ajin.im/" if home else "", not home, share_image if home else "",
+                 wrapper_social(slug, item) if native and not home else "", engagement_enabled=True)
 
 
 def about_page(sequence, entries):
@@ -201,9 +231,11 @@ def full_reader(slug, item):
     original = item["url"]
     nav = link(route(slug), "← Back to browsing", ' class="back-link"')
     body = ('<header class="reader-head"><div class="frame head">' + nav + '</div></header>'
-            f'<main class="surface interactive"><iframe data-browse-embed title="{title}" src="{h(original)}"></iframe></main>'
+            f'<main class="surface interactive"><iframe data-browse-embed title="{title}" src="{h(original)}" allow="web-share; clipboard-write"></iframe></main>'
             '<div class="reader-rail"></div>')
-    return shell(item["title"] + " · ajin.im", body, ' class="steady-reader"', hidden=True)
+    return shell(item["title"] + " · ajin.im", body,
+                 ' class="steady-reader"' + engagement.attributes(slug, item["kind"], "reader"),
+                 hidden=True, engagement_enabled=True)
 
 
 def local_exists(url):

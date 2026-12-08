@@ -7,9 +7,11 @@ unified archive.
 
 from __future__ import annotations
 
-import hashlib
 import html
 from pathlib import Path
+from urllib.parse import urlsplit
+
+import engagement
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,29 +25,9 @@ FONTS = (
 )
 
 
-def share_assets() -> str:
-    """Version the small, local reader enhancement independently of page styles."""
-    def asset(name: str) -> str:
-        path = f"assets/paper/{name}"
-        version = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
-        return f"/{path}?v={version}"
-
-    return (f'<link rel="stylesheet" href="{asset("share.css")}" />\n'
-            f'    <script src="{asset("share.js")}" defer></script>')
-
-
-def share_control(title: str, canonical: str) -> str:
-    """Keep the payload on the piece itself, including after a slide swap."""
-    return (f'<div class="piece-share" hidden><button class="share-button" type="button" '
-            f'data-share-title="{html.escape(title, quote=True)}" '
-            f'data-share-url="{html.escape(canonical, quote=True)}" hidden>Share</button>'
-            '<span class="share-status" role="status" aria-live="polite" '
-            'aria-atomic="true"></span></div>')
-
-
 def head(
     title: str, description: str, canonical: str, *, og_type: str = "website", feed_url: str = "",
-    sharing: bool = False,
+    sharing: bool = False, share_image: str = "",
 ) -> str:
     """The shared <head> block. `title` and `description` are escaped here.
 
@@ -60,6 +42,8 @@ def head(
         if feed_url
         else ""
     )
+    image_meta = f'<meta property="og:image" content="{engagement.ORIGIN}{html.escape(share_image, quote=True)}" />\n    ' if share_image else ""
+    card = "summary_large_image" if share_image else "summary"
     return f"""  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -73,13 +57,13 @@ def head(
     <meta property="og:description" content="{d}" />
     <meta property="og:type" content="{og_type}" />
     <meta property="og:url" content="{canonical}" />
-    <meta name="twitter:card" content="summary" />
+    {image_meta}<meta name="twitter:card" content="{card}" />
     <meta name="twitter:title" content="{t}" />
     <meta name="twitter:description" content="{d}" />
     {FONTS}
     <link rel="stylesheet" href="/writes.css?v=paper-r12" />
     <script src="/analytics.js" defer></script>
-    {share_assets() if sharing else ""}
+    {engagement.assets() if sharing else ""}
   </head>"""
 
 
@@ -104,10 +88,15 @@ def reading_page(
         f'      <p class="post-subtitle">{html.escape(subtitle)}</p>\n' if subtitle else ""
     )
     note_block = f"      {note_html}\n" if note_html else ""
+    parts = urlsplit(canonical).path.strip("/").split("/")
+    kind = "Essay" if parts[0] == "writes" else "Comedy"
+    attrs = engagement.attributes(parts[-1], kind, "original")
+    actions = engagement.control(parts[-1], title, canonical)
+    image = "/assets/paper/share-cards/dear-seoul.png" if parts == ["writes", "dear-seoul"] else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
-{head(title, description, canonical, og_type="article", feed_url=feed_url, sharing=True)}
-  <body class="read-page">
+{head(title, description, canonical, og_type="article", feed_url=feed_url, sharing=True, share_image=image)}
+  <body class="read-page"{attrs}>
     <main class="shell">
       <a class="back" href="{back_href}" target="_self">{html.escape(back_label)}</a>
       <p class="kick">{html.escape(kicker)}</p>
@@ -115,8 +104,9 @@ def reading_page(
 {subtitle_html}{note_block}      <article class="body">
 {body_html}
       </article>
+      {actions}
     </main>
-    <footer class="site-foot piece-actions"><a href="mailto:hi@ajin.im">hi@ajin.im</a>{share_control(title, canonical)}</footer>
+    {FOOTER}
   </body>
 </html>
 """
