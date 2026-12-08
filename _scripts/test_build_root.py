@@ -183,7 +183,7 @@ class HomeBuildTest(unittest.TestCase):
     def test_building_curation_preserves_unlisted_route(self):
         output = paper_site.render_building()
         titles = [c.title for c in paper_site.load_building()]
-        self.assertEqual(len(titles),11)
+        self.assertEqual(len(titles),12)
         self.assertIn('href="/is/building/shelf-life/"', output)
         self.assertEqual(titles[:5],['Bureau of Interior Conditions','Seoul Crushing','Instrument Bus','Bird to Bird','omen.ops'])
         self.assertLess(output.index('omen.ops/'),output.index('kenbaiki'))
@@ -192,6 +192,18 @@ class HomeBuildTest(unittest.TestCase):
         self.assertNotIn('machine-routes',output)
         footer = output.split('<footer')[1]
         self.assertNotIn('href="/"',footer)
+
+    def test_felt_time_uses_building_and_interactive_viewer(self):
+        seq, entries = build_browse.catalogue()
+        piece = entries['felt-time']
+        self.assertEqual(piece['group'], 'Interactive')
+        self.assertNotIn('art', piece)
+        self.assertEqual(piece['frame'], '/is/building/felt-time/#browse-view')
+        cabinet = [c.title for c in paper_site.load_building()]
+        self.assertEqual(cabinet[cabinet.index('Shelf Life') + 1], 'Felt Time')
+        self.assertEqual(seq[seq.index('shelf-life') + 1], 'felt-time')
+        self.assertIn('id="item-felt-time"', build_browse.archive(seq, entries, 'Interactive'))
+        self.assertNotIn('id="item-felt-time"', build_browse.archive(seq, entries, 'Cartoons'))
 
     def test_writing_publisher_refreshes_root(self):
         essays = build_writes.collect_items()

@@ -5,6 +5,7 @@
     "negative-id",
     "a-life-in-seasons",
     "shelf-life",
+    "felt-time",
     "kenbaiki",
     "i-cant-watch-tv-without-doing-math",
     "instrument-questions",
@@ -81,6 +82,14 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "felt-time": {
+      "title": "Felt Time",
+      "group": "Interactive",
+      "kind": "Instrument",
+      "day": "2026-12-08",
+      "url": "/is/building/felt-time/",
+      "frame": "/is/building/felt-time/#browse-view"
+    },
     "shelf-life": {
       "title": "Shelf Life",
       "group": "Interactive",
