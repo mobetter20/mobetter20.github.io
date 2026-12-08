@@ -23,12 +23,17 @@ class HomeBuildTest(unittest.TestCase):
     def test_essay_add_remove_and_rejections(self):
         original = build_essays.load_posts()
         baseline = build_root.expected_root()
-        fixture = SimpleNamespace(slug="fixture-essay", title="A <new> essay", body_md="some words")
+        fixture = SimpleNamespace(slug="fixture-essay", title="A <new> essay", body_md="some words",
+                                  order=100, date="2026-12-08", excerpt="A thought.")
         with patch.object(build_essays, "load_posts", return_value=original + [fixture]):
             added = build_root.expected_root()
         self.assertEqual(added, baseline)
         with patch.object(build_essays, "load_posts", return_value=[]):
-            self.assertEqual(build_root.expected_root(), baseline)
+            without_essays = build_root.expected_root()
+        self.assertEqual(without_essays.split('<div class="reader-rail">')[0],
+                         baseline.split('<div class="reader-rail">')[0])
+        self.assertIn('dear-seoul', baseline)
+        self.assertNotIn('dear-seoul', without_essays)
         self.assertEqual(home_catalog.essay_choices([]), [])   # essays may all be retracted
         for invalid in [[fixture, fixture], [SimpleNamespace(slug="bad/slug", title="bad")]]:
             with self.assertRaises(home_catalog.CatalogError):
@@ -71,7 +76,8 @@ class HomeBuildTest(unittest.TestCase):
         self.assertIn('class="steady-reader"', output)
         self.assertIn('data-slug="the-other-bird"', output)
         self.assertIn('href="/browse/archive.html" target="_self"', output)
-        self.assertIn('href="/browse/negative-id.html" target="_self" rel="next"', output)
+        sequence, _ = build_browse.catalogue()
+        self.assertIn(f'href="{build_browse.route(sequence[1])}" target="_self" rel="next"', output)
         self.assertIn('Illustrations generated with AI.', output)
         self.assertNotIn('/is/running/', output)
         self.assertNotIn('content="noindex', output)
