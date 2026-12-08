@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="running-blue">
+<html id="browse-view" lang="en" class="running-blue">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -205,6 +205,9 @@
     .trail .endpoint { font-size: 1.2rem; }
     .trail .runner { font-size: 1rem; }
   }
+  .browse-title,
+  #browse-view:target .standalone-title { display: none; }
+  #browse-view:target .browse-title { display: inline; }
 </style>
 <link rel="stylesheet" href="/assets/paper/running-options.css?v=1">
 </head>
@@ -213,7 +216,8 @@
 <main>
 
   <h1 class="title">
-    <span class="prefix"><a href="/" target="_self">ajin.im</a> is</span> <span class="verb">running to the Moon</span>
+    <span class="standalone-title"><span class="prefix"><a href="/" target="_self">ajin.im</a> is</span> <span class="verb">running to the Moon</span></span>
+    <span class="browse-title"><span class="prefix">is</span> <span class="verb">running to the Moon</span></span>
   </h1>
 
   <div class="stats">
