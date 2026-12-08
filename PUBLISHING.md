@@ -5,7 +5,7 @@ Start here for routine additions and edits. [MAINTENANCE.md](MAINTENANCE.md) map
 | What you want to do | Simplest route | What changes |
 |---|---|---|
 | Publish an essay or comedy prose | Put an approved Markdown release in `~/Documents/Ajin-Publishing/` | Its reader, Browse all and the prose feed |
-| Publish a cartoon | Open `~/Applications/Publish Cartoon.app` | Its reader, Browse all and the cartoon collection/slides |
+| Publish a cartoon | Open `~/Applications/Publish Cartoon.app` | Its reader, Home viewer, Browse all and cartoon collection/slides |
 | Change the Writing selection | Name the piece and the slot to replace | Only the requested curated placement |
 | Edit or withdraw existing work | Use the source/retraction guidance below | The existing piece; keep its URL for normal edits |
 
@@ -47,9 +47,9 @@ The app launcher points to that checkout's script, so ordinary source updates ta
 
 ## What gets featured
 
-Adding work updates the Writing archive and D’s Archive, ordered by publication date. Cartoons not already in the hand-picked sequence also join the main viewer immediately after the opener, newest first. Publishing does not change the opener, reorder curated entries, or alter the hand-picked Writing selection.
+Adding work updates the Writing archive and D’s Archive, ordered by publication date. The Home viewer opens on the newest published cartoon. Other cartoons follow publication order in the existing mixed-format viewer, with extra cartoons still reachable. Previous and Next are consistent until the next release; Random is for discovery. The order of essays and interactive work relative to each other, the homepage share card, and the hand-picked Writing selection are separate.
 
-Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The Home browsing sequence is set in `content/browse.json`.
+Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The mixed-format viewer slots are set in `content/browse.json`; routine releases do not edit them.
 
 A plain request such as “Replace the top essay with Dear Seoul; keep Randall Flagg below” is enough. No code instructions are needed. [The source map](MAINTENANCE.md#where-to-make-changes) identifies the exact controls for another session.
 
@@ -75,22 +75,30 @@ Neither workflow uses AI or needs Codex tokens when run directly. An agent remai
 
 ## Publishing with an agent
 
-Ajin can attach images and say **“Publish these”**, or **“Add this illustration to [article]”**. Preferred titles are optional. “Preview first” keeps the work local. The agent still supplies an accurate accessible description and checks the artwork; the commands do the bookkeeping. No AI API or background uploader is involved. Publishing to the site is separate from social posting; the workflow does not cross-post.
+Ajin can attach a finished cartoon and ask to publish. Use her chosen title or get her approval once before publishing; provide the accessible description and use the supplied image unchanged. For an ordinary single cartoon release, use the **same publisher as the Mac app**, from the current checkout on the Mac with its installed Python:
+
+```sh
+python3 _scripts/cartoon_publisher.py --image '/path/to/approved.png' \
+  --title 'Approved title' --alt 'Describe the scene and its relevant words.'
+```
+
+Share the canonical live link only when the command confirms the deployment and the public image. If it fails, check whether the PR has already merged and inspect saved progress; resume with exactly the same approved inputs, rather than starting a second release. This command publishes: do not run it for a preview. Social posting is separate and never automatic.
 
 ## Fixed defaults for images
 
 - New cartoons get their own reader and a newest-first Writing entry. Date defaults to today in Asia/Seoul; confirm it if a preview spans days. Future publication dates are rejected.
-- New images enter the archives. The Home sequence is curated separately.
-- Home opens the first entry in the selected sequence. Edit `content/browse.json` to change the order and run `python3 _scripts/build_writes.py` to regenerate Home and Archive.
+- New cartoons enter the archives and the Home viewer automatically. Same-date releases use catalog order (new additions first); undated cartoons come after dated work within the cartoon ordering.
 - Every catalog cartoon is surfaced through Writing, the overview and native slides. The viewer swaps prepared slides in place and warms only neighbouring artwork. Swipe is an optional touch enhancement; native arrows must remain sufficient without JavaScript or when enhanced loading fails.
 - Preserve the complete image in lossless WebP with a clean filename, actual dimensions and pixel verification. The same batch check generates smaller screen copies automatically. Opening the art full size still uses the lossless original. Publish the intended artwork as supplied; the workflow does not add a byline to an unsigned image.
 - Hide external titles on readers, slides and the cartoon overview by default, even when a title adds context. Use `--show-title` only when Ajin explicitly requests a visible heading. Supplying a title alone does not opt in. Keep titles in Writing, URLs, sharing metadata and accessible headings; preserve separate captions. Never infer panel divisions from aspect ratio.
 - An illustration belongs to its existing article. Keep that article's title, text, publication date, URL and archive position.
 - Existing credits and reader styles apply. Routine additions do not require new design options or a review of the whole site.
 
-## Agent recipe
+## Manual exception path
 
-1. Check Git status. Reuse the review worktree on a fresh feature branch from current `origin/master`; leave the canonical checkout available for the essay publisher. Inspect the supplied art and choose its title/description and any explicit presentation options.
+Use this for local previews, custom presentation, batch releases, edits, or an investigated publisher limitation. For previews stop before committing, pushing, or publishing.
+
+1. Check Git status. Reuse the review worktree on a fresh feature branch from current `origin/master`; leave the canonical checkout available for the essay publisher. Inspect the supplied art, use Ajin’s approved title for publication, and prepare its accessible description and any explicit presentation options.
 2. Run `add` or `illustrate` below for each image. Identical retries do nothing; conflicts stop without overwriting published content. Batch additions before checking.
 3. Run `check` **once per batch**, then `node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js` when cartoon navigation changes. The batch check rebuilds pages and sitemap, runs the test suite, checks generated output and internal links, and prints a short result. Inspect each changed reader on a phone and desktop. Use 375, 768 and 1280px for any new layout or stylesheet change. Confirm the joke is readable and complete; use the native enlargement link for fine detail.
 4. Commit only this batch, push and create its PR. Run the existing PR checks. When publication is authorized, merge with the checked head SHA and wait for the latest Pages deployment, including any generated-root commit. Do not treat green tests or a pushed commit as a live release.
