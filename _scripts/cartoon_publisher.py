@@ -385,7 +385,7 @@ class Publisher:
                 self.git('push', '-u', 'origin', self.branch, work=True)
                 if not pr:
                     body = self.directory / 'pr.md'
-                    body.write_text(f'Publish the approved cartoon “{self.title}”. Complete artwork, hidden external title and newest-first archive entry. The homepage opener and curated Writing are unchanged.\n\nValidated with the existing batch check. The local publisher will verify public pages and artwork after deployment.\n')
+                    body.write_text(f'Publish the approved cartoon “{self.title}”. Complete artwork, hidden external title and newest-first archive entry. The homepage and viewer are regenerated; the curated Writing selection is unchanged.\n\nValidated with the existing batch check. The local publisher will verify public pages and artwork after deployment.\n')
                     self.gh('pr', 'create', '--base', 'master', '--head', self.branch,
                             '--title', 'Publish cartoon: ' + self.title, '--body-file', str(body))
                     pr = self.find_pr()

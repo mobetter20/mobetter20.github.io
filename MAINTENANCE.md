@@ -8,7 +8,7 @@ The writing release-folder contract is tracked at [_scripts/writes_publisher/REL
 
 **Deployment evidence:** The release PR records the approved diff, build checks and public-page verification. A local preview, a branch push and a successful build are not proof of a live release. Historical checkpoints below describe the state at that time.
 
-The current image inventory is [content/image-pieces.json](content/image-pieces.json), which generates the public Writing list and cartoon collection. Home statically shows Austen, rather than rotating catalog candidates. Credits sit at the bottom of the overview, slides and readers, not in entrance pages or a generic Writing footer.
+The current image inventory is [content/image-pieces.json](content/image-pieces.json), which generates the public Writing list and cartoon collection. Home opens on the newest published cartoon; the mixed-format viewer generates cartoon order from the same catalog. Credits sit at the bottom of the overview, slides and readers, not in entrance pages or a generic Writing footer.
 
 Preview ordinary pages with a loopback-only static server from a worktree. A localhost preview is temporary; visitors use <https://ajin.im/> and <https://ajin.im/is/writing/#all>.
 
@@ -22,7 +22,7 @@ An agent can still handle a batch, add an illustration to existing prose, or pre
 
 Publishing and featuring are separate. New essays get a reader, a feed entry and a newest-first entry in Browse all. They do not replace or add to the newspaper selection. A request naming the replacement and its slot is sufficient; the agent maps it to the owning source.
 
-The top essay slot above Scientist is “An Open Letter to Jensen Huang From His Leather Jacket” (`WRITING_TOP_ESSAY_SLUG` in `_scripts/paper_site.py`). The separate lower brief slot is “A good time to be Randall Flagg.”, replacing Dear Seoul (`WRITING_BRIEF_ESSAY_SLUG`). Dear Seoul remains in Browse all. These are independent placements, not a page-wide limit of one essay. To change one, identify the position and its replacement; keep the other choice. Source excerpts supply the introductions. A missing selection in a nonempty essay registry fails with the slot name; retracting all essays omits both. There is no automatic latest-essay fallback. Other published work remains in Browse all, and Home keeps its own fixed selection.
+The top essay slot above Scientist is “An Open Letter to Jensen Huang From His Leather Jacket” (`WRITING_TOP_ESSAY_SLUG` in `_scripts/paper_site.py`). The separate lower brief slot is “A good time to be Randall Flagg.”, replacing Dear Seoul (`WRITING_BRIEF_ESSAY_SLUG`). Dear Seoul remains in Browse all. These are independent placements, not a page-wide limit of one essay. To change one, identify the position and its replacement; keep the other choice. Source excerpts supply the introductions. A missing selection in a nonempty essay registry fails with the slot name; retracting all essays omits both. There is no automatic latest-essay fallback. Other published work remains in Browse all, and Home keeps a separate mix of formats.
 
 ## Adding an image: maintainer procedure
 
@@ -143,7 +143,7 @@ The essay publisher has its own maintenance gate and can publish approved Markdo
 
 | Path | Owner action and source | Outputs and proof | Recovery / boundary |
 |---|---|---|---|
-| Cartoons | Select image, title and alt in the app; catalog owns metadata | Reader, Writing archive, collection/slides, sitemap; checked PR, successful Pages SHA and matching public bytes | Identical retry resumes; different existing content refuses. No Home/curation changes or canonical working-file writes. |
+| Cartoons | Select image, title and alt in the app, or use its same publisher command with an approved title; catalog owns metadata | Home viewer, reader, Writing archive, collection/slides, sitemap; checked PR, successful Pages SHA and matching public bytes | Identical retry resumes; different existing content refuses. No Writing curation or canonical working-file writes. |
 | Prose releases | Approved top-level Markdown with `publish: true`; managed essay source | Reader, archive and Atom feed; source/reader/archive proven at fetched remote tip | Status means pushed, not live-verified. Same-file edits keep URL; collisions/hand edits refuse. Canonical checkout must stay free of manual work. |
 | Legacy comedy and curation | Explicit source edit or named slot swap | Regenerated readers/selection; PR checks and public verification | Preserve withdrawals and other pins. Medium import is explicit, never part of routine builds. |
 | Shared deployment and analytics | Reviewed generator, template or loader change | Deterministic builds, link checks, Pages deployment and selected live bytes | Bot-generated root commits can follow a merge. Local/agent traffic stays excluded; no test GA events or extra analytics dashboard. |

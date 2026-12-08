@@ -71,12 +71,13 @@ class HomeBuildTest(unittest.TestCase):
                 with self.assertRaises(build_root.StatsError):
                     build_root.check_home()
 
-    def test_home_opens_with_the_saved_cartoon(self):
+    def test_home_opens_with_the_latest_cartoon(self):
         output = build_root.expected_root()
         self.assertIn('class="steady-reader"', output)
-        self.assertIn('data-slug="the-other-bird"', output)
+        sequence, entries = build_browse.catalogue()
+        self.assertIn(f'data-slug="{sequence[0]}"', output)
+        self.assertEqual(entries[sequence[0]]["day"], max(e["day"] or "" for e in entries.values() if e.get("art")))
         self.assertIn('href="/browse/archive.html" target="_self"', output)
-        sequence, _ = build_browse.catalogue()
         self.assertIn(f'href="{build_browse.route(sequence[1])}" target="_self" rel="next"', output)
         self.assertIn('Illustrations generated with AI.', output)
         self.assertNotIn('/is/running/', output)
