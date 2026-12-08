@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "domestic-archeology",
+      "title": "Domestic Archeology",
+      "published_date": "2026-12-08",
+      "image": "/assets/paper/pieces/domestic-archeology.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Black-and-white cartoon headed “Domestic Archaeology” that labels everyday objects like archaeological finds. A coin jar is “Pre-contactless era”; a stack of CD-Rs is “Pre-streaming era”; guest soap is “Post-pandemic”; a box of staples is “2008 financial crisis”; a packet of rubber bands is “Pre-apocalyptic (provisional)”; and a tangle of cables is “Origin and purpose unknown”.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "how-i-feel-about-the-future",
       "title": "How I Feel About the Future",
       "published_date": "2026-12-08",
