@@ -179,10 +179,11 @@ def about_page(sequence, entries):
                 f' rel="prev" aria-label="Previous, {h(entries[previous]["title"])}"')
     random = link(route(sequence[0]), "Random", f' data-random="{h(",".join(sequence))}"')
     nxt = link("/", "Next →", ' rel="next" aria-label="Next, homepage viewer"')
+    birds = link("https://www.reddit.com/user/propagandaformyself/", "birds", ' rel="noreferrer"')
     intro = (
         f'<p>is {link("/is/running/", "running to the Moon")} since 2009.</p>'
         f'<p>is {link("/is/writing/", "writing")} for humans, occasionally on behalf of '
-        f'{link("https://www.reddit.com/user/propagandaformyself/", "birds", " rel=\"noreferrer\"")}.</p>'
+        f'{birds}.</p>'
         f"<p>is {link('/is/building/', 'building')} things that didn't particularly need to exist.</p>"
     )
     body = (
