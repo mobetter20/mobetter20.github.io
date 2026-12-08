@@ -68,16 +68,22 @@ def checked_ci(pr, expected_sha):
     return bool(required) and all(c.get('status') == 'COMPLETED' and c.get('conclusion') == 'SUCCESS' for c in required)
 
 
-def cartoon_paths(catalog, slug):
+def cartoon_paths(catalog, slug, curated=()):
     paths = {'content/image-pieces.json', f'assets/paper/pieces/{slug}.webp',
              f'is/writing/{slug}/index.html', 'is/writing/index.html',
              'is/writing/cartoons/index.html', 'is/writing/cartoons/slides/index.html', 'sitemap.xml',
              f'is/writing/cartoons/slides/{slug}/index.html'}
     paths.update(f'is/writing/cartoons/slides/{p["slug"]}/index.html' for p in catalog['pieces'])
+    # A new cartoon rewrites pager links throughout the generated viewing ring.
+    # Keep this list exact: never include the browse/ directory wholesale.
+    if curated:
+        paths.update({'index.html', 'browse/archive.html', 'browse/cartoons.html'})
+        sequences = {*curated, slug, *(p['slug'] for p in catalog['pieces'])}
+        paths.update(f'browse/{item}.html' for item in sequences)
     return paths
 
 
-def validate_changes(base_catalog, catalog, old_writing, writing, paths, slug, title, alt):
+def validate_changes(base_catalog, catalog, old_writing, writing, paths, slug, title, alt, curated=()):
     """Only one new cartoon and its generated discovery pages may be released."""
     expected = [p for p in catalog['pieces'] if p['slug'] == slug]
     if len(expected) != 1:
@@ -92,7 +98,7 @@ def validate_changes(base_catalog, catalog, old_writing, writing, paths, slug, t
     entry = f'<li data-kind="image"><a href="/is/writing/{slug}/" target="_self">{escape(title)}</a></li>'
     if writing.count(entry) != 1 or writing.replace(entry, '', 1) != old_writing:
         raise PublishError('The Writing selection changed beyond the new archive entry.')
-    allowed = cartoon_paths(catalog, slug)
+    allowed = cartoon_paths(catalog, slug, curated)
     if "width" in record:
         allowed.update(cartoon_displays.asset_paths(record))
     unexpected = set(paths) - allowed
@@ -176,6 +182,10 @@ class Publisher:
         else:
             self.git('worktree', 'add', '-b', self.branch, str(self.worktree), 'origin/master')
 
+    def curated_at(self, revision):
+        browse = self.git('show', revision + ':content/browse.json', work=True)
+        return json.loads(browse.stdout)['sequence']
+
     def restore_owned_changes(self):
         """Rebuild an interrupted attempt from its immutable upload, never from edits."""
         lock = self.worktree / 'content/.piece.lock'
@@ -197,7 +207,7 @@ class Publisher:
         allowed = set()
         for revision in ('HEAD', 'origin/master'):
             catalog = json.loads(self.git('show', revision + ':content/image-pieces.json', work=True).stdout)
-            allowed.update(cartoon_paths(catalog, self.slug))
+            allowed.update(cartoon_paths(catalog, self.slug, self.curated_at(revision)))
 
         def dirty_paths():
             tracked = set(filter(None, self.git('diff', '--name-only', '-z', 'HEAD', work=True).stdout.split('\0')))
@@ -249,7 +259,7 @@ class Publisher:
         paths = sorted(set(filter(None, paths)))
         validate_changes(base_catalog, catalog, self.git('show', base + ':is/writing/index.html').stdout,
                          (self.worktree / 'is/writing/index.html').read_text(), paths,
-                         self.slug, self.title, self.alt)
+                         self.slug, self.title, self.alt, self.curated_at(base))
         self.git('diff', '--check', work=True)
         if paths:
             self.git('add', '--', *paths, work=True)
@@ -272,7 +282,7 @@ class Publisher:
         if merge.returncode and not conflicts and self.git('rev-parse', '--verify', 'MERGE_HEAD', work=True, allow_failure=True).returncode:
             raise PublishError('The saved release could not be refreshed: ' + merge.stderr.strip()[-400:])
         catalog = json.loads(self.git('show', base + ':content/image-pieces.json').stdout)
-        regenerated = cartoon_paths(catalog, self.slug)
+        regenerated = cartoon_paths(catalog, self.slug, self.curated_at(base))
         if any(p not in regenerated and not cartoon_displays.belongs_to_slug(p, self.slug) for p in conflicts):
             self.git('merge', '--abort', work=True)
             raise PublishError('Another release conflicts with this cartoon. Nothing was merged online.')
@@ -332,6 +342,7 @@ class Publisher:
                             raise PublishError('The deployed artwork differs from this upload.')
                     proof = self.helper('verify-live', self.route, '/is/writing/cartoons/',
                                         '/is/writing/cartoons/slides/', f'/is/writing/cartoons/slides/{self.slug}/',
+                                        f'/browse/{self.slug}.html', '/browse/cartoons.html',
                                         '--cartoon-slug', self.slug, timeout=180)
                     self.save('live-verified', deployed_sha=deployed, proof=proof.strip())
                     return
@@ -374,7 +385,7 @@ class Publisher:
                 self.git('push', '-u', 'origin', self.branch, work=True)
                 if not pr:
                     body = self.directory / 'pr.md'
-                    body.write_text(f'Publish the approved cartoon “{self.title}”. Complete artwork, hidden external title and newest-first archive entry. Home and curated Writing are unchanged.\n\nValidated with the existing batch check. The local publisher will verify public pages and artwork after deployment.\n')
+                    body.write_text(f'Publish the approved cartoon “{self.title}”. Complete artwork, hidden external title and newest-first archive entry. The homepage opener and curated Writing are unchanged.\n\nValidated with the existing batch check. The local publisher will verify public pages and artwork after deployment.\n')
                     self.gh('pr', 'create', '--base', 'master', '--head', self.branch,
                             '--title', 'Publish cartoon: ' + self.title, '--body-file', str(body))
                     pr = self.find_pr()

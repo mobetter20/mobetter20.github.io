@@ -101,6 +101,23 @@ class CartoonPublisherTest(unittest.TestCase):
         with self.assertRaisesRegex(publisher.PublishError, 'Writing selection'):
             publisher.validate_changes(*bad)
 
+    def test_viewer_release_covers_generated_pages_not_curated_source_or_other_assets(self):
+        base = {'pieces': [{'slug': 'opener'}]}
+        title, alt = 'New', 'A scene'
+        catalog = {'pieces': [dict(slug='new', title=title, alt=alt, featured=False, caption=''),
+                              *base['pieces']]}
+        old_writing = '<ol></ol>'
+        writing = '<ol><li data-kind="image"><a href="/is/writing/new/" target="_self">New</a></li></ol>'
+        allowed = ['index.html', 'browse/archive.html', 'browse/cartoons.html',
+                   'browse/opener.html', 'browse/essay.html', 'browse/new.html']
+        args = (base, catalog, old_writing, writing)
+        publisher.validate_changes(*args, allowed, 'new', title, alt, ['opener', 'essay'])
+        for file in ('content/browse.json', 'browse/other.html', 'browse/writing.html',
+                     'assets/browse/random.js', 'browse/clippings/essay.html'):
+            with self.assertRaisesRegex(publisher.PublishError, 'Unexpected file'):
+                publisher.validate_changes(*args, [*allowed, file], 'new', title, alt,
+                                           ['opener', 'essay'])
+
     def test_helper_executes_only_in_the_job_worktree_with_literal_arguments(self):
         runner = self.runner()
         with patch.object(runner, 'call', return_value=result('READY')) as call:
@@ -246,6 +263,7 @@ class CartoonPublisherGitTest(unittest.TestCase):
                  image='/assets/paper/fallback.png', width=8, height=8, alt='A square',
                  caption='', featured=True)
         ]), indent=2) + '\n')
+        (self.root / 'content/browse.json').write_text(json.dumps({'sequence': ['fallback']}))
         (self.root / 'index.html').write_text('Preserve the curated home.\n')
         (self.root / 'editorial.txt').write_text('Private unrelated work.\n')
         self.render(self.root)

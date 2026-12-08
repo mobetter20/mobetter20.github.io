@@ -47,7 +47,7 @@ The app launcher points to that checkout's script, so ordinary source updates ta
 
 ## What gets featured
 
-Adding work updates the Writing archive and D’s Archive, ordered by publication date. The hand-picked Writing selection and the Home browsing sequence are edited separately.
+Adding work updates the Writing archive and D’s Archive, ordered by publication date. Cartoons not already in the hand-picked sequence also join the main viewer immediately after the opener, newest first. Publishing does not change the opener, reorder curated entries, or alter the hand-picked Writing selection.
 
 Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The Home browsing sequence is set in `content/browse.json`.
 
