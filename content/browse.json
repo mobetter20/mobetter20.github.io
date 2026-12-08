@@ -4,6 +4,7 @@
     "the-other-bird",
     "negative-id",
     "a-life-in-seasons",
+    "shelf-life",
     "kenbaiki",
     "i-cant-watch-tv-without-doing-math",
     "instrument-questions",
@@ -80,6 +81,14 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "shelf-life": {
+      "title": "Shelf Life",
+      "group": "Interactive",
+      "kind": "Game",
+      "day": "2026-12-08",
+      "url": "/is/building/shelf-life/",
+      "frame": "/is/building/shelf-life/"
+    },
     "a-life-in-seasons": {
       "title": "A Life in Seasons",
       "group": "Cartoons",
