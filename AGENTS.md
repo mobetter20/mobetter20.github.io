@@ -12,7 +12,7 @@ For a routine single cartoon, agents and the on-demand **Publish Cartoon** Mac a
 
 ## Design System — typographic tiers
 
-Keep the ajin.im masthead and shared navigation unchanged. Give each piece room for its own presentation. Keep the original “is…” phrasing where it belongs in the piece, including “is writing” and “is running to the Moon.” Do not add universal format indicators or force a gerund onto every format. Add a short introduction within a piece only when readers otherwise lack the context to understand or use it. Favor immediate comprehension, minimalism, and enjoyable surprise.
+Keep the ajin.im masthead and shared navigation unchanged. In embeds, let the viewer masthead provide the site identity and Home link; do not repeat them inside the piece. Keep the standalone Home link. Give each piece room for its own presentation. Keep the original “is…” phrasing where it belongs in the piece, including “is writing” and “is running to the Moon.” Do not add universal format indicators or force a gerund onto every format. Add a short introduction within a piece only when readers otherwise lack the context to understand or use it. Favor immediate comprehension, minimalism, and enjoyable surprise.
 
 **Tier test — does the visitor *dwell* in the page, or *scan past* it?**
 
