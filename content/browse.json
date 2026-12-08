@@ -4,6 +4,7 @@
     "the-other-bird",
     "negative-id",
     "a-life-in-seasons",
+    "the-department-store",
     "shelf-life",
     "felt-time",
     "kenbaiki",
@@ -97,6 +98,14 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "the-department-store": {
+      "title": "The Department Store",
+      "group": "Cartoons",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-09",
+      "url": "/is/writing/the-department-store/",
+      "frame": "/is/writing/the-department-store/"
     },
     "a-life-in-seasons": {
       "title": "A Life in Seasons",
