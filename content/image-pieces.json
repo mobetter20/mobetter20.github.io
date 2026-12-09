@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "frequent-flyer",
+      "title": "Frequent Flyer",
+      "published_date": "2026-12-09",
+      "image": "/assets/paper/pieces/frequent-flyer.webp",
+      "width": 1374,
+      "height": 1145,
+      "alt": "In a spacious seat with a crown on its headrest, a little green passenger looks at a phone instead of the Earth outside the spacecraft window. A drink sits on the side table. Caption: Frequent Flyer.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "everything-you-ve-ever-spilled",
       "title": "Everything You’ve Ever Spilled",
       "published_date": "2026-12-09",
