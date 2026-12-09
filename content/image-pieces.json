@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "everything-you-ve-ever-spilled",
+      "title": "Everything You’ve Ever Spilled",
+      "published_date": "2026-12-09",
+      "image": "/assets/paper/pieces/everything-you-ve-ever-spilled.webp",
+      "width": 1234,
+      "height": 1275,
+      "alt": "A small green figure looks up at a huge tank of brown liquid labeled “Everything You’ve Ever Spilled.” The label reads: Contains water, coffee, shampoo, salad dressing, soup and traces of other liquids.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "a-brief-employment-history",
       "title": "A Brief Employment History",
       "published_date": "2026-12-08",
