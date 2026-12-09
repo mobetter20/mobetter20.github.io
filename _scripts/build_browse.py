@@ -107,12 +107,13 @@ def shell(title, body, classes="", canonical="", hidden=False, image="", social=
 
 
 def header(skip="main", archive=False, about=False, show_about=False):
-    active = ' aria-current="page"' if archive else ""
+    archive_label = ('<span class="archive-current" aria-current="page">Archive</span>'
+                     if archive else link(BASE + "archive.html", "Archive"))
     intro = link("/about/", "About", ' aria-current="page"' if about else "") if about or show_about else ""
     return (f'<a class="skip" href="#{skip}">Skip to content</a><header class="frame head">'
             + link("/", '<span class="name">ajin<span class="dot">.</span>im</span>', ' class="mast" aria-label="ajin.im, home"')
             + '<nav class="main-nav" aria-label="Main">'
-            + link(BASE + "archive.html", "Archive", active) + intro + '</nav></header>')
+            + archive_label + intro + '</nav></header>')
 
 
 def pager(slug, sequence, entries):
@@ -306,7 +307,10 @@ def archive(sequence, entries, view):
         for name, group in worlds.items()
     )
     extras = f'<p class="feed-link">{link("/writes/feed.xml", "Essay RSS")}</p>' if view == "Writing" else ""
-    body = (header(archive=True) + f'<main id="main" class="index" tabindex="-1"><h1>{"Archive" if view=="All" else view}</h1>'
+    full_archive = view == "All"
+    index_class = "index archive-all" if full_archive else "index"
+    heading = '<h1 class="sr">Archive</h1>' if full_archive else f'<h1>{view}</h1>'
+    body = (header(archive=full_archive) + f'<main id="main" class="{index_class}" tabindex="-1">{heading}'
             f'<nav class="forms" aria-label="Archive by format">{tabs}</nav>'
             + sections + collections + extras + '</main>')
     return shell(("Archive" if view == "All" else view) + " · ajin.im", body, hidden=view != "All")

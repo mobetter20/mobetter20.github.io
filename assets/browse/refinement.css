@@ -38,3 +38,12 @@
 
 .browse-world { border-top: 1px solid var(--rule); }
 .browse-world summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
+
+/* The full Archive is named in the masthead; let its filters lead the list. */
+.index.archive-all { margin-top: 12px; }
+.archive-all > .forms { margin-top: 0; }
+.main-nav .archive-current {
+  display: inline-flex; align-items: center; justify-content: flex-end;
+  min-width: 44px; min-height: 44px;
+  font: 600 14px/1.2 var(--labels); color: var(--oxide); text-decoration: none;
+}
