@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" id="browse-view">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c4c1b5">
+<meta name="description" content="An activity monitor for simply existing. Watch the invisible activity of an ordinary minute accumulate.">
+<title>Idle Mode — Ajin</title>
+<style>
+:root{color-scheme:light;--ink:#263721;--muted:#46513f;--rule:#7d896f;--casing:#c4c1b5;--screen:#b8c3a1}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#f7f6f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{min-height:100svh;display:flex;justify-content:center;align-items:flex-start;padding:12px 10px 18px}
+main{width:100%;max-width:520px;margin:auto}
+.device{background:linear-gradient(145deg,#cac7bb,#b8b5aa);border:2px solid #9c9a90;border-radius:15px;padding:17px 12px 12px;box-shadow:inset 0 2px 1px #ffffff65,inset 0 -3px 1px #00000015}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 3px 17px}
+h1{font-weight:800;font-size:clamp(17px,4.7vw,22px);letter-spacing:1.8px;line-height:1;margin:0;color:#343b30;white-space:nowrap}
+.status{font-weight:700;font-size:10px;letter-spacing:.6px;line-height:1.3;white-space:nowrap;display:flex;align-items:center;gap:6px;color:#343b30}
+.light{flex:none;width:7px;height:7px;border-radius:50%;background:#526a41;box-shadow:0 0 0 2px #526a4120}
+.screen{background:var(--screen);border:4px solid #696f60;border-radius:4px;padding:15px 12px 12px;box-shadow:inset 0 2px 9px #34432428}
+.label{font-size:10px;font-weight:700;letter-spacing:1px;line-height:1.4;color:var(--muted)}
+.value{font:normal 34px/1.2 monospace;color:var(--ink);white-space:nowrap;margin:8px 0 2px;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:baseline;gap:5px;min-width:0}
+.digits{height:1em;width:auto;max-width:100%;display:block;flex-shrink:1;min-width:0;overflow:hidden}
+[data-reading]{min-width:0;display:inline-block;max-width:100%;flex:0 1 auto}
+.unit{font:12px Arial,sans-serif;color:var(--muted);flex:none}
+.elapsed{text-align:center;padding:6px 0 16px}
+.elapsed .value{font-size:44px}
+.distance{text-align:center;border-top:1px solid var(--rule);padding:15px 0}
+.distance .value{font-size:clamp(43px,13.4vw,60px)}
+.sub{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.3}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.stat{text-align:center;min-width:0;padding:13px 6px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;min-height:95px}
+.stat:nth-child(odd){border-right:1px solid var(--rule)}
+.stat .value{font-size:30px}
+.offline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+.offline .value{font-size:22px;margin:0;max-width:54%}
+.offline .sub{margin-top:4px}
+.foot{font-size:11px;color:#444b40;line-height:1.5;margin:12px 0 0;text-align:center}
+.signature{text-align:right;font:italic 11px Georgia,serif;color:#51564b;margin:9px 2px 0}
+.dim{opacity:.065}
+.sources{font-size:12px;line-height:1.55;margin:10px 2px 0;color:#53574d}
+.sources summary{cursor:pointer;font-size:11px;color:#53574d;width:max-content;margin:auto;text-decoration:underline;text-underline-offset:3px}
+.sources summary:focus-visible,.sources a:focus-visible{outline:2px solid #526a41;outline-offset:3px}
+.sources p{margin:10px 0}
+.sources ul{padding-left:18px;margin:8px 0}
+.sources li{margin:6px 0}
+.sources a{color:inherit;text-underline-offset:2px}
+@media(max-width:370px){body{padding:8px 6px 12px}.device{padding:14px 9px 10px}.heading{margin-bottom:13px}.screen{padding:13px 9px 10px}.status{font-size:9px;letter-spacing:.25px}h1{letter-spacing:1.3px}.stat .value{font-size:27px}.label{font-size:9px;letter-spacing:.65px}.stat{min-height:86px}.elapsed .value{font-size:39px}.unit{font-size:11px}}
+@media(max-height:650px) and (min-width:600px){body{padding-top:8px;padding-bottom:8px}.device{padding-top:12px}.heading{margin-bottom:10px}.screen{padding-top:8px}.elapsed{padding-bottom:10px}.distance{padding:10px 0}.stat{min-height:78px;padding:8px 6px}.offline{margin-top:10px}}
+#browse-view:target .signature{display:none}
+</style>
+</head>
+<body>
+<main aria-label="Idle Mode, an activity monitor for existing">
+<section class="device" aria-label="Live estimated activity monitor">
+<header class="heading"><h1>IDLE MODE</h1><div class="status"><span class="light" aria-hidden="true"></span>ACTIVITY: EXISTING</div></header>
+<div class="screen">
+<section class="elapsed" aria-label="Elapsed time"><div class="label">ELAPSED TIME</div><div class="value"><span data-reading="time">00:00:00</span></div></section>
+<section class="distance" aria-label="Distance travelled around the Sun"><div class="label">DISTANCE TRAVELLED</div><div class="value"><span data-reading="distance">0</span><span class="unit">km</span></div><div class="sub">Around the Sun</div></section>
+<div class="stats">
+<section class="stat" aria-label="Heartbeats"><div class="label">HEARTBEATS</div><div class="value"><span data-reading="heart">0</span></div></section>
+<section class="stat" aria-label="Blood pumped"><div class="label">BLOOD PUMPED</div><div class="value"><span data-reading="blood">0.0</span><span class="unit">L</span></div></section>
+<section class="stat" aria-label="Red blood cells produced"><div class="label">RED BLOOD CELLS<br>PRODUCED</div><div class="value"><span data-reading="cells">0</span><span class="unit">million</span></div></section>
+<section class="stat" aria-label="Air breathed"><div class="label">AIR BREATHED</div><div class="value"><span data-reading="air">0.0</span><span class="unit">L</span></div></section>
+</div>
+<section class="offline" aria-label="Time offline, time spent blinking"><div><div class="label">TIME OFFLINE</div><div class="sub">Time spent blinking</div></div><div class="value"><span data-reading="blink">0.0</span><span class="unit">sec</span></div></section>
+</div>
+<p class="foot">Running estimates based on average rates.</p>
+<div class="signature">ajin.im</div>
+</section>
+<details class="sources"><summary>About the readings</summary>
+<p>The clock measures time since this piece opened. All other readings are modeled estimates, not sensor readings or medical measurements. They accumulate continuously at fixed reference rates; actual biological rates and Earth's orbital speed vary.</p>
+<ul>
+<li>Distance: Earth's mean orbital speed, 29.78 km/s. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener noreferrer">NASA Earth Fact Sheet</a>.</li>
+<li>Heartbeats: 72/min, a representative resting adult rate. Blood pumped: 5 L/min, cardiac output through one ventricle. <a href="https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology" target="_blank" rel="noopener noreferrer">OpenStax, Cardiac Physiology</a>; <a href="https://www.ncbi.nlm.nih.gov/books/NBK470455/" target="_blank" rel="noopener noreferrer">NCBI, Physiology, Cardiac Output</a>.</li>
+<li>Red blood cells: approximately 2 million produced per second. <a href="https://medlineplus.gov/ency/anatomyvideos/000104.htm" target="_blank" rel="noopener noreferrer">MedlinePlus</a>.</li>
+<li>Air breathed: 6 L/min, a representative resting ventilation rate (12 breaths of 0.5 L). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8672270/" target="_blank" rel="noopener noreferrer">The physics of human breathing</a>.</li>
+<li>Time offline: an illustrative 10 blinks/min × 0.25 seconds per blink, or 2.5 seconds/min. Counts the full blink movement, not necessarily time with eyelids fully closed. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8913463/" target="_blank" rel="noopener noreferrer">Blinking kinematics during digital display use</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/36763349/" target="_blank" rel="noopener noreferrer">Blink rate during reading</a>.</li>
+</ul>
+<p>Nothing is tracked or transmitted by this standalone piece. The counters restart when it is reopened.</p>
+</details>
+<noscript><p>Enable JavaScript to see the live counters.</p></noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+const start=performance.now();
+const rates=Object.freeze({distance:29.78,heart:72/60,blood:5/60,cells:2,air:6/60,blink:2.5/60});
+const readings=Object.fromEntries([...document.querySelectorAll('[data-reading]')].map(e=>[e.dataset.reading,e]));
+const segments=['4,2 18,2 21,5 18,8 4,8 1,5','19,9 22,6 25,9 25,23 22,26 19,23','19,31 22,28 25,31 25,45 22,48 19,45','4,46 18,46 21,49 18,52 4,52 1,49','0,31 3,28 6,31 6,45 3,48 0,45','0,9 3,6 6,9 6,23 3,26 0,23','4,24 18,24 21,27 18,30 4,30 1,27'];
+const map={'0':[0,1,2,3,4,5],'1':[1,2],'2':[0,1,6,4,3],'3':[0,1,6,2,3],'4':[5,6,1,2],'5':[0,5,6,2,3],'6':[0,5,6,4,2,3],'7':[0,1,2],'8':[0,1,2,3,4,5,6],'9':[0,1,2,3,5,6]};
+const num=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const decimal=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pad=n=>String(n).padStart(2,'0');
+function show(key,val){
+ const el=readings[key];if(el.dataset.last===val)return;el.dataset.last=val;
+ let x=0,parts='';
+ for(const ch of val){
+  if(map[ch]){parts+=`<g transform="translate(${x} 0)">${segments.map((seg,i)=>`<polygon points="${seg}"${map[ch].includes(i)?'':' class="dim"'}/>`).join('')}</g>`;x+=30;}
+  else if(ch===':'){parts+=`<rect x="${x+2}" y="17" width="5" height="5"/><rect x="${x+2}" y="32" width="5" height="5"/>`;x+=12;}
+  else if(ch==='.'){parts+=`<rect x="${x}" y="47" width="5" height="5"/>`;x+=9;}
+  else if(ch===','){parts+=`<path d="M${x} 47h5v5l-3 5h-3l2-5h-1Z"/>`;x+=9;}
+ }
+ // Keep the familiar segmented display, shrinking only as the reading grows.
+ const width=Math.max(1,x-3);
+ el.innerHTML=`<svg class="digits" viewBox="0 0 ${width} 56" width="${width}" height="56" style="width:${width/56}em;max-width:100%;height:auto;max-height:1em;" fill="currentColor" role="img" aria-label="${val}">${parts}</svg>`;
+}
+function whole(n){return num.format(Math.floor(n+1e-7));}
+function update(){
+ const s=Math.max(0,(performance.now()-start)/1000),seconds=Math.floor(s);
+ show('time',pad(Math.floor(seconds/3600))+':'+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60));
+ show('distance',whole(s*rates.distance));
+ show('heart',whole(s*rates.heart));
+ show('blood',decimal.format(s*rates.blood));
+ show('cells',whole(s*rates.cells));
+ show('air',decimal.format(s*rates.air));
+ show('blink',decimal.format(s*rates.blink));
+}
+update();
+let timer=setInterval(update,200);
+// Avoid unnecessary rendering in a hidden tab. The elapsed-time clock catches up on return.
+document.addEventListener('visibilitychange',()=>{
+ clearInterval(timer);
+ if(!document.hidden){update();timer=setInterval(update,200);}
+});
+window.addEventListener('pageshow',update);
+})();
+</script>
+</body>
+</html>

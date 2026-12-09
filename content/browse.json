@@ -8,6 +8,7 @@
     "shelf-life",
     "felt-time",
     "little-moon",
+    "idle-mode",
     "kenbaiki",
     "i-cant-watch-tv-without-doing-math",
     "instrument-questions",
@@ -84,6 +85,16 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "idle-mode": {
+      "title": "Idle Mode",
+      "group": "Interactive",
+      "kind": "Instrument",
+      "day": "2026-12-09",
+      "url": "/browse/original/build/idle-mode/",
+      "frame": "/browse/original/build/idle-mode/#browse-view",
+      "share_description": "An activity monitor for simply existing. Watch the invisible activity of an ordinary minute accumulate.",
+      "share_image": "/assets/paper/share-cards/idle-mode.png"
+    },
     "little-moon": {
       "title": "Little Moon",
       "group": "Interactive",
