@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="browse-view">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,12 @@
 :root{color-scheme:light;--paper:#fcfaf5;--ink:#393a35;--muted:#74756e;--line:#d5d0c6}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;min-height:100svh;display:grid;place-items:center;padding:clamp(14px,5vw,44px)}main{width:min(100%,700px)}h1{font-size:14px;letter-spacing:.015em;font-weight:500;margin:0 0 20px;color:var(--muted)}figure{margin:0}.scene-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}#year{font-size:clamp(27px,6vw,39px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-weight:650}.scene-head small{font-size:12px;color:var(--muted)}svg{display:block;width:100%;height:auto;border:1px solid #d8d1c4}figcaption{font-family:Georgia,serif;font-size:clamp(19px,4.5vw,28px);line-height:1.35;min-height:3.2em;display:grid;place-items:center;text-align:center;margin:6px 4px 8px;text-wrap:balance}.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);position:relative}button{position:relative;background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;min-height:48px;padding:12px 0 2px;touch-action:manipulation;font-variant-numeric:tabular-nums;font-size:15px}button::before{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;border-radius:50%;background:#b7b3aa;transform:translateX(-50%)}button[aria-pressed=true]{font-weight:650;color:var(--ink)}button[aria-pressed=true]::before{background:var(--ink);width:9px;height:9px;top:-5px}button:focus-visible{outline:2px solid #728881;outline-offset:2px;border-radius:3px}[hidden]{display:none!important}.credit{margin-top:12px;font-size:11px;color:var(--muted);text-align:right;letter-spacing:.02em}
 @media(max-width:480px){h1{margin-bottom:15px}figcaption{min-height:3.5em}.scene-head small{font-size:11px}}
+
+@media(min-width:550px){
+ #browse-view:target main{max-width:clamp(410px,calc((100svh - 260px) * 1.62),700px)}
+ #browse-view:target body{padding-block:18px}
+}
+
 </style>
 <script src="/analytics.js" defer></script><link rel="stylesheet" href="/assets/paper/engagement.css?v=9528c1e03d"><script src="/assets/paper/share.js?v=a5b3b4ca36" defer></script><script src="/assets/paper/engagement.js?v=48d7e37156" defer></script></head>
 <body data-piece-id="living-in-the-future-tense" data-piece-format="interactive-cartoon" data-piece-surface="original">
