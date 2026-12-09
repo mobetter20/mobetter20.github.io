@@ -7,6 +7,7 @@
     "the-department-store",
     "shelf-life",
     "felt-time",
+    "little-moon",
     "kenbaiki",
     "i-cant-watch-tv-without-doing-math",
     "instrument-questions",
@@ -83,6 +84,16 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "little-moon": {
+      "title": "Little Moon",
+      "group": "Interactive",
+      "kind": "Instrument",
+      "day": "2026-12-09",
+      "url": "/browse/original/build/little-moon/",
+      "frame": "/browse/original/build/little-moon/#browse-view",
+      "share_description": "Watch two tiny changes unfold together: fingernail growth and the Moon’s gradual retreat from Earth.",
+      "share_image": "/assets/paper/share-cards/little-moon.png"
+    },
     "felt-time": {
       "title": "Felt Time",
       "group": "Interactive",
