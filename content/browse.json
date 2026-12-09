@@ -9,6 +9,7 @@
     "felt-time",
     "little-moon",
     "idle-mode",
+    "take-a-breath",
     "kenbaiki",
     "i-cant-watch-tv-without-doing-math",
     "instrument-questions",
@@ -85,6 +86,16 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "take-a-breath": {
+      "title": "Take a Breath",
+      "group": "Interactive",
+      "kind": "Interactive",
+      "day": "2026-12-09",
+      "url": "/browse/original/build/take-a-breath/",
+      "frame": "/browse/original/build/take-a-breath/",
+      "share_description": "An ordinary breath, shared across centuries. A tiny interactive about the air we breathe.",
+      "share_image": "/assets/paper/share-cards/take-a-breath.png"
+    },
     "idle-mode": {
       "title": "Idle Mode",
       "group": "Interactive",
