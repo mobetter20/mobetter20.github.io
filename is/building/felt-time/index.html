@@ -13,8 +13,7 @@
     @media(prefers-color-scheme:dark){body{background:#171918;color:#e0e0da}}
     #ft6{max-width:580px;margin:auto;padding:6px 4px 18px;font-family:Arial,sans-serif}
     #ft6 *{box-sizing:border-box}
-    #ft6 .mode-label{font-size:9px;letter-spacing:2.3px;text-align:center;opacity:.65;margin:12px 0 8px}
-    #ft6 .selector{width:94%;max-width:420px;margin:auto;border:1px solid #646c5d;border-radius:4px;background:#b9c2aa;box-shadow:inset 1px 1px 3px #78816e,0 2px 3px #0002;overflow:hidden}
+    #ft6 .selector{width:94%;max-width:420px;margin:12px auto 0;border:1px solid #646c5d;border-radius:4px;background:#b9c2aa;box-shadow:inset 1px 1px 3px #78816e,0 2px 3px #0002;overflow:hidden}
     #ft6 button{font-family:"Courier New",monospace;cursor:pointer;-webkit-tap-highlight-color:transparent}
     #ft6 .trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px;background:transparent;border:0;color:#232d21;text-align:left;font-size:13px;font-weight:600;line-height:1.4}
     #ft6 .arrow{width:0;height:0;flex-shrink:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #46503f;transition:transform .15s}
@@ -69,9 +68,9 @@
 <circle cx="120" cy="124" r="1.8" fill="#b4b4aa"/><circle cx="320" cy="124" r="1.8" fill="#b4b4aa"/>
 <text x="220" y="215" text-anchor="middle" fill="#434740" font-family="Arial" font-size="7" letter-spacing="2.5">DUAL ELAPSED TIME</text>
 </svg>
-<div class="mode-label">SELECT CIRCUMSTANCE</div>
+<span id="ft6-selector-help" hidden>Open to choose a circumstance.</span>
 <div class="selector">
-<button type="button" class="trigger" aria-expanded="false" aria-controls="ft6-options"><span id="ft6-selected">Choose a circumstance</span><span class="arrow" aria-hidden="true"></span></button>
+<button type="button" class="trigger" aria-expanded="false" aria-controls="ft6-options" aria-describedby="ft6-selector-help"><span id="ft6-selected">Choose a circumstance</span><span class="arrow" aria-hidden="true"></span></button>
 <div id="ft6-options" class="options" hidden>
 <!-- The rates are fictional, deliberately exaggerated for comic effect. -->
 <button type="button" class="option" data-rate="3" aria-pressed="false">Waiting for the kettle</button>
