@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" id="browse-view">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e2521">
+<meta name="description" content="Watch two tiny changes unfold together: fingernail growth and the Moon’s gradual retreat from Earth.">
+<title>Little Moon</title>
+<style>
+:root{color-scheme:dark;--bg:#1e2521;--ink:#cfe4d2;--muted:#adbdaf;--gold:#dbb67b;--rule:#3e4b41}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px 14px}
+main{width:min(100%,620px);padding:12px 4px 4px;text-align:center}
+h1{font:normal clamp(28px,7vw,36px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.4px;margin:0 0 26px}
+.elapsed-label{font-size:11px;letter-spacing:1.8px;color:var(--muted)}
+.elapsed{font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:9px 0 24px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.measure{min-width:0}
+.measure svg{width:100%;max-width:180px;height:auto;display:block;margin:0 auto 16px}
+.reading{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:clamp(23px,6.1vw,43px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}
+.unit{font-size:.56em;font-weight:400;letter-spacing:0}
+.label{font-size:14px;line-height:1.4;color:var(--muted);margin:9px 0 0;min-height:2.8em}
+.caption{margin:24px auto 0;padding:23px 4px 0;border-top:1px solid var(--rule);max-width:470px;font:clamp(18px,4.4vw,22px)/1.5 Georgia,'Times New Roman',serif;color:#d6e2d5}
+.note{font-size:11px;color:#9cafa0;line-height:1.5;margin:18px auto 0;max-width:400px}
+.note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.credit{font:italic 12px Georgia,'Times New Roman',serif;color:#9cafa0;margin-top:22px}
+#browse-view:target .credit{display:none}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:350px){body{padding:20px 9px}.pair{gap:6px}.reading{font-size:22px;gap:3px}.label{font-size:12px}.caption{padding-top:17px;margin-top:20px}}
+@media(max-height:650px){body{align-items:flex-start;padding-top:18px;padding-bottom:18px}h1{margin-bottom:19px}.elapsed{margin-bottom:12px}.measure svg{max-width:154px;margin-bottom:9px}.caption{margin-top:16px;padding-top:16px}.credit{margin-top:15px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Little Moon</h1>
+<div class="elapsed-label">SINCE YOU OPENED THIS</div>
+<div class="elapsed" id="elapsed" role="timer" aria-label="Elapsed time">00:00:00</div>
+<div class="pair">
+<section class="measure" aria-label="Fingernail growth estimate">
+<svg viewBox="0 0 180 156" fill="none" stroke="#cfe4d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="nail-title">
+<title id="nail-title">Fingernail with a pale half-moon, the lunula, at its base</title>
+<path d="M44 145V52C44 5 125 5 125 52V145"/>
+<path d="M56 53C56 18 113 18 113 53V94Q85 114 56 94Z" fill="#718d78" fill-opacity=".12"/>
+<path d="M56 94Q85 114 113 94Q85 78 56 94Z" fill="#cfe4d2" stroke-width="1"/>
+<path d="M57 43Q85 33 112 43" stroke="#dbb67b"/>
+<path d="M146 57V22M138 30l8-8 8 8" stroke="#dbb67b"/>
+</svg>
+<div class="reading"><span id="nail">0.000</span><span class="unit" aria-label="micrometres">μm</span></div>
+<div class="label">Fingernail growth</div>
+</section>
+<section class="measure" aria-label="Lunar recession estimate">
+<svg viewBox="0 0 180 156" fill="none" stroke="#cfe4d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="moon-title">
+<title id="moon-title">Earth and a crescent Moon with an arrow pointing away from Earth</title>
+<circle cx="23" cy="79" r="10" fill="#718d78" fill-opacity=".18"/>
+<path d="M16 72l7 4 3-3 4 8-6 2-3 5" stroke-width="1" opacity=".65"/>
+<path d="M38 79H56" stroke-dasharray="2 5" opacity=".45"/>
+<circle cx="101" cy="79" r="39" fill="#718d78" fill-opacity=".12"/>
+<path d="M101 40A39 39 0 1 0 101 118Q57 79 101 40Z" fill="#cfe4d2" stroke="none"/>
+<circle cx="109" cy="59" r="7" stroke-width="1.1" opacity=".45"/>
+<circle cx="119" cy="91" r="11" stroke-width="1.1" opacity=".45"/>
+<circle cx="94" cy="100" r="4" stroke-width="1.1" opacity=".45"/>
+<path d="M148 79H175m-8-8 8 8-8 8" stroke="#dbb67b"/>
+</svg>
+<div class="reading"><span id="moon">0.000</span><span class="unit" aria-label="micrometres">μm</span></div>
+<div class="label">Moon's average recession</div>
+</section>
+</div>
+<p class="caption">The Moon moves away from Earth about as fast as your fingernails grow.</p>
+<p class="note">Estimates based on average rates, not live measurements. Illustrations not to scale.<br>Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/19744178/" target="_blank" rel="noopener noreferrer" title="Yaemsiri et al., 2010: mean fingernail growth of 3.47 mm per month in 22 healthy young adults">Nail growth study</a> · <a href="https://science.nasa.gov/solar-system/moon/10-things-what-we-learn-about-earth-by-studying-the-moon/" target="_blank" rel="noopener noreferrer" title="NASA: long-term lunar recession of approximately 3.78 cm per year">NASA</a></p>
+<div class="credit">ajin.im</div>
+<noscript><p class="note">Enable JavaScript to see the live estimates.</p></noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+// Rates in micrometres per second, using a mean Julian year and 12 equal mean months.
+const secondsPerYear=365.25*86400;
+const nailRate=3.47*1000*12/secondsPerYear;
+const moonRate=3.78*10000/secondsPerYear;
+const start=performance.now();
+const elapsed=document.getElementById('elapsed');
+const nail=document.getElementById('nail');
+const moon=document.getElementById('moon');
+const pad=n=>String(n).padStart(2,'0');
+function update(){
+ const t=Math.max(0,(performance.now()-start)/1000),s=Math.floor(t);
+ elapsed.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
+ nail.textContent=(t*nailRate).toFixed(3);
+ moon.textContent=(t*moonRate).toFixed(3);
+}
+let interval;
+function resume(){clearInterval(interval);update();if(!document.hidden)interval=setInterval(update,200);}
+document.addEventListener('visibilitychange',resume);
+resume();
+})();
+</script>
+</body>
+</html>
