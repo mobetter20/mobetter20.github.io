@@ -75,6 +75,26 @@ class ViewingSequenceTest(unittest.TestCase):
         self.assertIn(f'data-random="{",".join(sequence)}"', page)
 
 
+class ArchiveNavigationTest(unittest.TestCase):
+    def test_full_archive_uses_a_current_label_and_accessible_heading(self):
+        html = browse.archive(*browse.catalogue(), "All")
+        self.assertIn('<span class="archive-current" aria-current="page">Archive</span>', html)
+        self.assertIn('<main id="main" class="index archive-all" tabindex="-1"><h1 class="sr">Archive</h1>', html)
+        self.assertIn('href="/browse/archive.html" target="_self" aria-current="page">All</a>', html)
+
+    def test_archive_is_a_same_tab_link_from_formats_and_home(self):
+        sequence, entries = browse.catalogue()
+        archive_link = 'href="/browse/archive.html" target="_self">Archive</a>'
+        for view in ("Cartoons", "Writing", "Interactive"):
+            with self.subTest(view=view):
+                html = browse.archive(sequence, entries, view)
+                self.assertIn(archive_link, html)
+                self.assertIn(f'<h1>{view}</h1>', html)
+                self.assertIn(f'aria-current="page">{view}</a>', html)
+                self.assertNotIn('class="archive-current"', html)
+        self.assertIn(archive_link, browse.home())
+
+
 class EngagementPlacementTest(unittest.TestCase):
     def test_home_and_tall_cartoon_footer_keep_the_canonical_piece(self):
         sequence, entries = browse.catalogue()
