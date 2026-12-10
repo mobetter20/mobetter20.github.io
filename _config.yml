@@ -2,7 +2,11 @@
 # Only purpose: stop serving repo-internal docs at public URLs. These are
 # agent/dev instruction files, not site content, and were reachable at
 # ajin.im/CLAUDE.md and ajin.im/AGENTS.md (HTTP 200) before this exclude.
+# PUBLISHING.md, MAINTENANCE.md and publish.sh are the same kind of file.
 # Everything else builds on Jekyll defaults (no Gemfile / vendor in this repo).
 exclude:
   - CLAUDE.md
   - AGENTS.md
+  - PUBLISHING.md
+  - MAINTENANCE.md
+  - publish.sh
