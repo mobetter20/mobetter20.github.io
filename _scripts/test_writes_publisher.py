@@ -17,6 +17,7 @@ from writes_publisher import publish_watcher as watcher
 
 
 WATCHER_PATH = Path(watcher.__file__).resolve()
+REAL_PREFLIGHT = watcher.preflight
 LOCK_HOLDER = r'''
 import importlib.util
 import json
@@ -342,6 +343,126 @@ class WritesPublisherRemoteProofTest(unittest.TestCase):
     def test_unrelated_remote_descendant_still_allows_verified_adoption(self):
         self.write(self.upstream, 'unrelated.txt', 'An unrelated upstream change.\n')
         self.assert_reconciliation(self.publish_upstream(), adopts=True)
+
+    # Other publishers land on origin without moving this checkout. Building on the
+    # stale tree regenerated shared pages from old sources and stranded the commit.
+
+    def stable_release(self, name, text):
+        release = self.drop / name
+        release.write_text(text)
+        old = time.time() - watcher.DEBOUNCE_SECONDS - 60
+        os.utime(release, (old, old))
+        return release
+
+    def seed_pending(self, state, candidate):
+        state.setdefault('pending', {})[candidate.path.name] = {
+            'hash': candidate.content_hash,
+            'first_seen': time.time() - watcher.STABILITY_SECONDS - 60,
+        }
+
+    def test_preflight_fast_forwards_a_clean_checkout_to_the_remote_tip(self):
+        self.write(self.upstream, 'unrelated.txt', 'Another publisher landed this.\n')
+        revision = self.publish_upstream()
+        self.assertIsNone(REAL_PREFLIGHT({}))
+        self.assertEqual(self.git('rev-parse', 'HEAD').stdout.strip(), revision)
+        self.assertEqual(self.git('status', '--porcelain').stdout, '')
+
+    def test_new_release_is_staged_on_the_fast_forwarded_tree(self):
+        self.write(self.upstream, 'unrelated.txt', 'Another publisher landed this.\n')
+        revision = self.publish_upstream()
+        release = self.stable_release('Fresh.md', '---\ntitle: Fresh\nslug: fresh\npublish: true\n'
+                                      '---\n\nNew words.\n')
+        state = {'published': {}, 'pending': {}, 'errors': {}, 'version': 1}
+        self.seed_pending(state, watcher.Candidate(release, 'fresh', 'Fresh', '', '', 'New words.'))
+        watcher.save_state(state)
+        seen = {}
+
+        def stop_before_push(message):
+            seen['head'] = self.git('rev-parse', 'HEAD').stdout.strip()
+            seen['staged'] = (self.src / 'fresh.md').exists()
+            return False, 'sandbox stop before publish.sh'
+
+        self.preflight.side_effect = REAL_PREFLIGHT
+        with patch.object(watcher, 'run_publish', side_effect=stop_before_push):
+            self.assertEqual(watcher.tick(), 1)
+        self.assertEqual(seen, {'head': revision, 'staged': True})
+        self.assertEqual(self.git('status', '--porcelain').stdout, '')
+
+    def test_hand_edit_that_arrives_by_fast_forward_is_not_overwritten(self):
+        edited = self.source_text.replace('Original approved words.', 'Corrected in the site repo.')
+        self.write(self.upstream, 'is/writing/essays/_src/approved.md', edited)
+        revision = self.publish_upstream()
+        release = self.stable_release('Approved.md', '---\ntitle: Approved\nslug: approved\n'
+                                      'publish: true\ndate: 2026-11-20\n---\n\nA new release.\n')
+        candidate = watcher.Candidate(release, 'approved', 'Approved', '2026-11-20', '', 'A new release.')
+        state = {'published': {'approved': {
+            'source': 'Approved.md', 'content_hash': self.candidate.content_hash,
+            'src_hash': watcher.sha(self.source_text), 'url': 'https://ajin.im/writes/approved/',
+            'published_at': 'earlier'}}, 'pending': {}, 'errors': {}, 'version': 1}
+        self.seed_pending(state, candidate)
+        watcher.save_state(state)
+
+        self.preflight.side_effect = REAL_PREFLIGHT
+        self.assertEqual(watcher.tick(), 0)
+        self.assertEqual(self.git('rev-parse', 'HEAD').stdout.strip(), revision)
+        self.assertEqual((self.src / 'approved.md').read_text(), edited)
+        self.assertEqual(self.git('status', '--porcelain').stdout, '')
+        self.assertTrue(any('hand-edited' in str(call) for call in self.notify.call_args_list))
+
+    def test_fast_forward_refuses_to_overwrite_a_locally_ignored_file(self):
+        (self.site / '.git/info/exclude').write_text('publish.sh\n')
+        self.write(self.site, 'publish.sh', 'local push path\n')
+        self.write(self.upstream, 'publish.sh', 'tracked upstream\n')
+        self.publish_upstream()
+        refusal = REAL_PREFLIGHT({})
+        self.assertIn('could not fast-forward', refusal)
+        self.assertEqual((self.site / 'publish.sh').read_text(), 'local push path\n')
+        self.assertEqual(self.git('rev-parse', 'HEAD').stdout.strip(), self.base)
+
+    def test_withdrawn_source_that_arrives_by_fast_forward_is_not_republished(self):
+        self.git('rm', '--', 'is/writing/essays/_src/approved.md', 'writes/approved/index.html',
+                 repo=self.upstream)
+        self.write(self.upstream, 'is/writing/index.html', '<ol id="writing-list"></ol>\n')
+        revision = self.publish_upstream()
+        release = self.stable_release('Approved.md', '---\ntitle: Approved\nslug: approved\n'
+                                      'publish: true\ndate: 2026-11-20\n---\n\nA new release.\n')
+        candidate = watcher.Candidate(release, 'approved', 'Approved', '2026-11-20', '', 'A new release.')
+        state = {'published': {'approved': {
+            'source': 'Approved.md', 'content_hash': self.candidate.content_hash,
+            'src_hash': watcher.sha(self.source_text), 'url': 'https://ajin.im/writes/approved/',
+            'published_at': 'earlier'}}, 'pending': {}, 'errors': {}, 'version': 1}
+        self.seed_pending(state, candidate)
+        watcher.save_state(state)
+
+        self.preflight.side_effect = REAL_PREFLIGHT
+        self.assertEqual(watcher.tick(), 0)
+        self.assertEqual(self.git('rev-parse', 'HEAD').stdout.strip(), revision)
+        self.assertFalse((self.src / 'approved.md').exists())
+        self.assertEqual(self.git('status', '--porcelain').stdout, '')
+        self.assertTrue(any('withdrawn' in str(call) for call in self.notify.call_args_list))
+
+    def test_release_already_on_origin_is_adopted_after_fast_forward_without_a_refusal(self):
+        self.git('rm', '--', 'is/writing/essays/_src/approved.md', 'writes/approved/index.html')
+        self.write(self.site, 'is/writing/index.html', '<ol id="writing-list"></ol>\n')
+        self.git('commit', '-am', 'Local base without the essay')
+        self.git('push', 'origin', 'master')
+        self.git('pull', '--quiet', 'origin', 'master', repo=self.upstream)
+        self.base = self.git('rev-parse', 'HEAD').stdout.strip()
+        self.write(self.upstream, 'is/writing/essays/_src/approved.md', self.source_text)
+        self.write(self.upstream, 'writes/approved/index.html', '<article>Original approved words.</article>\n')
+        self.write(self.upstream, 'is/writing/index.html',
+                   '<ol id="writing-list"><li><a href="/writes/approved/">Approved</a></li></ol>\n')
+        self.publish_upstream()
+        os.utime(self.candidate.path, (time.time() - 3600,) * 2)
+        state = {'published': {}, 'pending': {}, 'errors': {}, 'version': 1}
+        self.seed_pending(state, self.candidate)
+        watcher.save_state(state)
+
+        self.preflight.side_effect = REAL_PREFLIGHT
+        self.assertEqual(watcher.tick(), 0)
+        self.assertEqual(watcher.load_state()['published']['approved']['src_hash'],
+                         watcher.sha(self.source_text))
+        self.notify.assert_not_called()
 
 
 class WritesPublisherLockTest(WritesPublisherFixture):

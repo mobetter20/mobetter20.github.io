@@ -153,7 +153,7 @@ The GA4 property combines ajin.im, BIC and historical local previews. Restrict i
 3. Wait for Pages deployment and inspect the live changed pages, images and links before calling the release live. A pushed commit or green unit test is not deployment proof.
 4. Record the verified result in the release PR and clean up only the release worktree when no longer needed. An isolated release does not require editing the canonical checkout. If synchronization is needed, first inspect canonical Git status and coordinate with the publishers; only fast-forward a safe checkout. Do not reset, stash or discard unrelated work to make it clean.
 
-The essay publisher has its own maintenance gate and can publish approved Markdown independently. Read its README before altering it or manually editing its managed sources. Its production `--dry-run` can fetch, rebase and push; it is not a harmless offline test.
+The essay publisher has its own maintenance gate and can publish approved Markdown independently. Read its README before altering it or manually editing its managed sources. Its production `--dry-run` can fetch, fast-forward the canonical checkout, rebase and push; it is not a harmless offline test.
 
 | Path | Owner action and source | Outputs and proof | Recovery / boundary |
 |---|---|---|---|

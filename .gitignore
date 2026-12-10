@@ -7,6 +7,7 @@ is/writing/_lab/
 .claude/
 .vscode/
 .playwright-mcp/
+.codex-attachments/
 .env
 .env.*
 *.key

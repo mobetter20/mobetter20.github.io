@@ -40,8 +40,10 @@ put the wrong words on the internet or lie to you about having published.
 | branch assert | Repo parked on a topic branch: the push succeeds and the site never changes. |
 | clean-tree assert | `publish.sh` runs `git add -A`, so unrelated work in progress would be committed and pushed. |
 | nothing-unpushed assert | A commit you deliberately kept local would ride out to the public site. |
+| fast-forward first | Cartoon releases, review PRs and bot rebuilds land on GitHub without moving this checkout. Building on the stale tree regenerated Writing, the archive and the sitemap from old sources, and `publish.sh`'s rebase conflicted on them, stranding the release. After fast-forwarding, reconciliation, readiness and hand-edit checks run again on the new sources. A locally ignored file that origin now tracks (such as `publish.sh`) is a refusal, never an overwrite. |
 | post-publish verify | **`publish.sh` exits 0 when it pushed nothing.** Without this the tool banners "it's live" for a page that 404s, and the commit sits local forever. |
 | hand-edit detect | You edited `_src/<slug>.md` in the repo; the next release save would silently discard it. |
+| withdrawn-source hold | A published essay's `_src/<slug>.md` was removed (a withdrawal) but its release file still says `publish: true`; editing that file would otherwise put it back. |
 | slug collision | Two drop files claiming one URL, or overwriting an essay this tool did not publish. |
 | OS file lock | Two publisher processes entering the same tick, including a run that takes longer than 900 seconds. |
 
@@ -81,7 +83,7 @@ the committed source and run the offline checks before resuming the job.
 ```sh
 writes_publish_watcher.py --selftest   # pure logic, offline, no git
 writes_publish_watcher.py --status     # pushed records, held/refused releases and OS lock activity
-writes_publish_watcher.py --dry-run    # scan with live Git guards; can fetch/rebase/push stranded commits
+writes_publish_watcher.py --dry-run    # scan with live Git guards; can fetch, fast-forward and rebase/push stranded commits
 tail -40 ~/.local/share/writes-publisher/publisher.log
 launchctl bootout gui/$(id -u)/com.ajin.writes-publisher    # kill switch
 ```
@@ -162,5 +164,5 @@ old code drained. Check both known watcher entrypoints and their repository chil
 processes as well as launchd and the old PID record before replacing it.
 
 Production `--dry-run` is not a maintenance test: its live Git guards can fetch,
-rebase and push stranded essay commits. Use isolated fixtures with subprocess
+fast-forward the checkout, and rebase and push stranded essay commits. Use isolated fixtures with subprocess
 and network effects prohibited for offline verification.
