@@ -23,6 +23,10 @@ Guards, and the failure each one exists to stop:
   * branch assert        — repo parked on a topic branch: push succeeds, site never updates
   * clean-tree assert    — publish.sh does `git add -A`; would sweep up unrelated WIP
   * nothing-unpushed     — a commit deliberately kept local would ride out to public
+  * fast-forward first   — the cartoon app, review PRs and bot rebuilds land on origin
+                           without touching this checkout; building on a stale tree
+                           regenerates shared pages from old sources and the rebase
+                           in publish.sh conflicts, stranding the commit
   * post-publish verify  — publish.sh exits 0 on "No changes to publish", so exit code
                            alone would banner "it's live" for a page that 404s
   * hand-edit detect     — owner edited _src/<slug>.md directly; don't clobber it
@@ -33,7 +37,8 @@ Operate:
     A marker-check error also blocks all work (exit 75); absence alone permits work.
     publish_watcher.py --selftest    pure logic, offline
     publish_watcher.py --status      pushed records / pending / OS lock activity
-    publish_watcher.py --dry-run     scans + guards; can fetch/rebase/push stranded commits
+    publish_watcher.py --dry-run     scans + guards; can fetch, fast-forward, and rebase/push
+                                     stranded commits
     publish_watcher.py               one real tick (what launchd runs)
 """
 
@@ -68,6 +73,7 @@ MAINTENANCE_PATH = STATE_DIR / "maintenance"
 DEBOUNCE_SECONDS = 180          # file must have been still this long
 STABILITY_SECONDS = 300         # ...and unchanged across ticks this far apart
 _lock_handle = None
+_head_moved = False             # preflight moved HEAD this tick; readiness is re-checked
 LOG_MAX_BYTES = 1_000_000
 PUBLISH_TIMEOUT = 900
 
@@ -436,6 +442,12 @@ def ready_to_publish(state: dict, candidates: list[Candidate]) -> list[Candidate
             continue
 
         src_file = SRC / f"{cand.slug}.md"
+        if record and not src_file.exists():
+            notify_once(state, key, "ajin.im — not published",
+                        f"{cand.slug}.md is no longer in the site repo, so it may have been "
+                        "withdrawn. Remove the release file or set publish: false; restore the "
+                        "source by hand only if it should return.")
+            continue
         if src_file.exists():
             current = src_file.read_text(encoding="utf-8")
             if not record:
@@ -501,6 +513,24 @@ def preflight(state: dict) -> str | None:
     ahead = git("rev-list", "--count", f"origin/{BRANCH}..HEAD").stdout.strip()
     if ahead != "0":
         return resume_or_refuse(int(ahead))
+    return fast_forward()
+
+
+def fast_forward() -> str | None:
+    """Build on the fetched remote tip, never on a stale checkout.
+
+    The tree is clean and nothing is unpushed by the time this runs. Git would
+    still overwrite an ignored or locally excluded file (publish.sh, local agent
+    notes) that origin starts tracking, so that case is a refusal, not a reset."""
+    behind = git("rev-list", "--count", f"HEAD..origin/{BRANCH}").stdout.strip()
+    if behind == "0":
+        return None
+    global _head_moved
+    merged = git("merge", "--ff-only", "--no-overwrite-ignore", f"origin/{BRANCH}", check=False)
+    if merged.returncode != 0:
+        return f"could not fast-forward to origin/{BRANCH}: {merged.stderr.strip()[:160]}"
+    _head_moved = True
+    log(f"fast-forwarded {behind} commit(s) to origin/{BRANCH}")
     return None
 
 
@@ -520,7 +550,9 @@ def resume_or_refuse(ahead: int) -> str | None:
         return (f"site repo has {ahead} unpushed commit(s) that this tool did not make "
                 f"({foreign[0][:60]!r}); publishing would push them to the public site")
 
+    global _head_moved
     log(f"resuming {ahead} stranded publish commit(s) from an earlier tick")
+    _head_moved = True  # the rebase can bring in remote commits even if the push fails
     pulled = git("pull", "--rebase", "origin", BRANCH, check=False)
     if pulled.returncode != 0:
         git("rebase", "--abort", check=False)
@@ -672,7 +704,8 @@ def tick(dry_run: bool = False) -> int:
             save_state(state)
         return 0
 
-    titles = ", ".join(c.title for c in ready)
+    global _head_moved
+    _head_moved = False
     refusal = preflight(state)
     if refusal:
         notify_once(state, "preflight", "ajin.im — publish on hold", refusal)
@@ -681,6 +714,18 @@ def tick(dry_run: bool = False) -> int:
             save_state(state)
         return 1
     clear_error(state, "preflight")
+
+    if _head_moved:
+        # Reconcile and readiness read the old sources. Re-check against the new ones
+        # before staging could overwrite or revive a source changed on origin.
+        reconcile(state, candidates)
+        ready = ready_to_publish(state, candidates)
+        if not ready:
+            log("nothing ready after updating to the remote tip")
+            if not dry_run:
+                save_state(state)
+            return 0
+    titles = ", ".join(c.title for c in ready)
 
     if dry_run:
         log(f"DRY RUN — would publish: {titles}")
@@ -815,7 +860,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true",
-                    help="scan with live Git guards; can fetch/rebase/push stranded commits")
+                    help="scan with live Git guards; can fetch, fast-forward and rebase/push stranded commits")
     ap.add_argument("--status", action="store_true", help="read pushed records, pending releases and lock status")
     ap.add_argument("--selftest", action="store_true", help="pure logic checks, offline")
     args = ap.parse_args()
