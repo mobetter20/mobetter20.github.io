@@ -3,6 +3,28 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "complaint-box",
+      "title": "Complaint Box",
+      "published_date": "2026-12-10",
+      "image": "/assets/paper/pieces/complaint-box.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "A green figure considers a cage propped open by a stick and string. Several glum figures are already inside. The bait is a small pastry and a sign reading: A chance to complain about complainers.",
+      "caption": "",
+      "featured": false
+    },
+    {
+      "slug": "livin-la-vida-local",
+      "title": "Livin’ la Vida Local",
+      "published_date": "2026-12-10",
+      "image": "/assets/paper/pieces/livin-la-vida-local.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "An illustrated travel guide for people who already live there. Eight panels: Budget tips: Eat at home before leaving home. Getting around: For affordable groceries, venture beyond the popular districts. Hidden gems: Benches that don’t belong to a café. When to go: February, when there is little incentive for anyone else to come. Avoiding crowds: Familiarize yourself with the city’s major events so you can avoid them. Authentic local experiences: Buying a replacement light bulb. Responsible tourism: Please don’t tell anyone about the remaining affordable lunch place. Day trips: Visit a neighborhood where people buy things they need.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "frequent-flyer",
       "title": "Frequent Flyer",
       "published_date": "2026-12-09",
