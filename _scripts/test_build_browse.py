@@ -118,3 +118,76 @@ class EngagementPlacementTest(unittest.TestCase):
                 self.assertNotIn('piece-share piece-engagement', page)
                 self.assertIn(f'content="https://ajin.im/browse/{slug}.html"', page)
                 self.assertIn(f'content="https://ajin.im/assets/paper/share-cards/{slug}.png"', page)
+
+
+class LongOpeningTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sequence, cls.entries = browse.catalogue()
+
+    def test_every_long_opening_has_one_destination_and_one_response_row(self):
+        long = {s: self.entries[s] for s in self.sequence if self.entries[s].get("long")}
+        self.assertEqual(set(long), {
+            "kenbaiki", "secondnest", "omen-ops", "passport-stamp-archive", "sky-over-seoul",
+            "seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries",
+            "nest-court-proceedings", "nest-court-proceedings-pigeon", "nest-court-proceedings-starling",
+            "obm-apparatus-4792", "obm-apparatus-4795", "obm-apparatus-4796",
+        })
+        self.assertEqual({s for s, item in long.items() if item.get("entrance_card")}, {"kenbaiki"})
+        self.assertEqual({s for s, item in long.items() if item.get("website_link")},
+                         {"seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries"})
+        for slug, item in long.items():
+            with self.subTest(slug=slug):
+                page = browse.article(slug, item, self.sequence, self.entries)
+                self.assertNotIn("interactive-with-footer", page)
+                self.assertIn('data-piece-surface="preview"', page)
+                self.assertEqual(page.count('data-piece-action="piece_continue_reading"'), 1)
+                self.assertIn(f'data-share-url="https://ajin.im/browse/{slug}.html"', page)
+                self.assertEqual(page.count('class="piece-share piece-engagement"'), 1)
+                if item.get("website_link"):
+                    self.assertIn(f'href="{item["url"]}" target="_blank" rel="noopener noreferrer"', page)
+                    self.assertNotIn(f'/browse/read/{slug}.html', page)
+                else:
+                    self.assertIn(f'href="/browse/read/{slug}.html" target="_self"', page)
+                if item.get("entrance_card"):
+                    self.assertNotIn("<iframe", page)
+                    self.assertIn('href="#main"', page)
+                    for key in ("image", "phone"):
+                        self.assertIn(item["entrance_card"][key], page)
+                else:
+                    self.assertIn(f'src="{browse.h(item["frame"])}"', page)
+
+    def test_invalid_long_piece_sources_fail_the_build(self):
+        slug = "kenbaiki"
+        original = self.entries[slug]
+        for frame in (None, "//another.example/", "https://another.example/", "relative"):
+            with self.subTest(frame=frame), self.assertRaisesRegex(ValueError, "local frame"):
+                browse.article(slug, dict(original, frame=frame), self.sequence, self.entries)
+        with self.assertRaisesRegex(ValueError, "HTTPS destination"):
+            browse.article(slug, dict(original, website_link="Visit"), self.sequence, self.entries)
+        card = dict(original["entrance_card"], phone="/assets/missing.webp")
+        with self.assertRaisesRegex(ValueError, "missing entrance card"):
+            browse.article(slug, dict(original, entrance_card=card), self.sequence, self.entries)
+
+    def test_build_writes_local_long_readers_and_preserves_essay_readers(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            browse.build(output_root=root)
+            for slug in self.sequence:
+                item = self.entries[slug]
+                reader = root / "browse" / "read" / f"{slug}.html"
+                if item.get("long") and not item.get("website_link"):
+                    with self.subTest(slug=slug):
+                        page = reader.read_text()
+                        self.assertIn('class="steady-reader long-reader"', page)
+                        self.assertIn(f'src="{browse.h(item["frame"])}"', page)
+                        self.assertIn(f'href="/browse/{slug}.html" target="_self"', page)
+                elif "Continue reading" in item.get("opening", ""):
+                    page = reader.read_text()
+                    self.assertNotIn("long-reader", page)
+                    self.assertIn(f'src="{browse.h(item["url"])}"', page)
+                else:
+                    self.assertFalse(reader.exists(), slug)

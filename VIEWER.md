@@ -2,7 +2,7 @@
 
 Read this before changing `/browse/` pages, adding an interactive piece, or restyling an embed. [AGENTS.md](AGENTS.md) holds the site-wide design rules, and this file covers only the viewer.
 
-**Status (2026-12-11):** audited, not built. The next step is [Stage 1](#stage-1-preview). Update this line whenever a stage finishes.
+**Status (2026-12-11):** Stage 1 complete. Ajin approved the mix for all 16 pieces. Stage 2 is awaiting live verification. Stage 3 follows that check.
 
 ## How to pick this up
 
@@ -29,6 +29,8 @@ A piece can tell it is in the viewer in two ways. Some use a `#browse-view` hash
 ## What Ajin has already decided
 
 Don't reopen these without asking.
+
+- **Approved release mix.** Kenbaiki uses an entrance card. Five Seoul Crushing entries open live and link straight to their original websites in a new tab. The ten other long pieces open live with one same-tab link to a full-width local reader. Each destination sits left of Like/Share, above the pager.
 
 - **Play on arrival.** A piece should be felt immediately, in its own style. In the December homepage work, text-and-link previews of interactive pieces were turned down, and so was an extra click before a cartoon.
 - **No size jumping.** The frame keeps one size from piece to piece.
@@ -78,7 +80,7 @@ The script refuses any address that isn't local, blocks Google, and fails if a t
 
 ### Stage 1: preview
 
-- [ ] Build the fixes and samples below in a worktree. Give Ajin a link that opens on his phone. **Don't publish.**
+- [x] Built and reviewed the phone comparison and three fixes.
 
 **Fix 1. Hide the second ajin.im link.** In `embedded-navigation.js`, when the frame is the viewer's (`frame.id === "piece"`), hide links that lead to the site's homepage, using the test already in that file. Hide any leftover text around the link, such as "Made by". Leave `/browse/read/` pages and standalone pages alone: they still need a way home. Don't edit the pieces. Metro Match is generated, and Bird to Bird is pinned by checksum.
 
@@ -129,14 +131,14 @@ The 44px row is a deliberate exception to the "take no permanent space from the 
 
 ### Stage 2: roll out
 
-- [ ] After Ajin picks, apply it to all 16 long pieces and publish.
+- [ ] Verify the approved release on ajin.im. Kenbaiki gets the entrance card. The five Seoul Crushing openings each get one direct website link. The remaining ten long pieces open live and offer a local full-page reader.
 
 1. `content/browse.json`: add `"long": true` to the 16 entries.
 2. `article()`: for long pieces, put the new row below the iframe and drop `interactive-with-footer`, so the outer page stops scrolling. Keep Like/Share and the `/browse/<slug>.html` share link. Use the `preview` surface name.
 3. The "Open full page" link uses `target="_self"` and the existing `piece_continue_reading` event. Adding an event would also mean changing `analytics.js` and GA4.
-4. `full_reader()`: for long pieces, embed `item["frame"]`, **not** `item["url"]`. For eight of them `url` is another website (seoulcrushing.com or propagandaformyself.xyz), and embedding it would break Back to browsing and the same-origin scripts.
+4. `full_reader()`: for the 11 pieces with local readers, embed `item["frame"]`, **not** `item["url"]`. For eight of them `url` is another website (seoulcrushing.com or propagandaformyself.xyz), and embedding it would break Back to browsing and the same-origin scripts.
 5. The long-piece full page needs its own body class: full width (`--sheet: 100%`), a 44px top bar, no rim. Don't change the essay reader.
-6. `build()`: also write `/browse/read/<slug>.html` for long pieces.
+6. `build()`: write `/browse/read/<slug>.html` for the ten live-local pieces and Kenbaiki.
 7. Don't disable scrolling inside a piece. Several reveal content further down.
 8. Add tests to `_scripts/test_build_browse.py` for items 2, 4 and 6.
 
@@ -146,9 +148,9 @@ The 44px row is a deliberate exception to the "take no permanent space from the 
 
 ## Done means
 
-- On long pieces, the link to the full page is visible on arrival at 390x844, 768x1024 and 1280x800, and `.surface` doesn't scroll.
-- The full page is as wide as the window. "Back to browsing" and the browser's Back button both return to the same piece.
-- The other 23 embeds, the masthead and the bottom bar measure the same before and after. Run `viewer_audit.js` both times.
+- On long pieces, the destination link is visible on arrival at 390x844, 768x1024 and 1280x800, and `.surface` doesn't scroll.
+- Each of the 11 local full pages is as wide as the window. "Back to browsing" and the browser's Back button both return to the same piece.
+- The other 24 embeds (including The Shape of Us, added since the audit), the masthead and the bottom bar measure the same before and after. Run `viewer_audit.js` both times.
 - No viewer embed shows an ajin.im link. The standalone pages still do.
 - Tried on a real iPhone or the iOS Simulator: scrolling, the machine in Kenbaiki, the maps.
 - The validation list in AGENTS.md passes, and the audit script reports zero tracking requests.

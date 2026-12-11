@@ -17,8 +17,18 @@ const slugs = sequence.filter(s => entries[s] && (entries[s].frame || entries[s]
 // Runs inside the viewer page.
 function measure() {
   const frame = document.querySelector('iframe[data-browse-embed]');
-  if (!frame) return {note: 'no embed'};
   const surface = document.querySelector('.surface');
+  if (!frame) {
+    const still = surface.querySelector('.entrance-card img');
+    if (!still?.complete || !still.naturalWidth) throw new Error('Missing embed or entrance-card image');
+    for (const selector of ['.opening-actions .full-link', '.opening-actions .piece-engagement', '.paging']) {
+      const rect = document.querySelector(selector).getBoundingClientRect();
+      if (!rect.height || rect.top < 0 || rect.bottom > innerHeight || rect.left < 0 || rect.right > innerWidth) {
+        throw new Error('Entrance-card controls outside the viewport: ' + selector);
+      }
+    }
+    return {frame: 'entrance card', outside: surface.scrollHeight - surface.clientHeight};
+  }
   const doc = frame.contentDocument;
   const page = doc.scrollingElement;
   const home = [...doc.querySelectorAll('a[href]')].filter(a => {
@@ -60,6 +70,6 @@ function measure() {
     await context.close();
   }
   await browser.close();
-  console.log(`${slugs.length} embeds, ${errors} errors, ${tracking} tracking requests attempted`);
+  console.log(`${slugs.length} viewer openings, ${errors} errors, ${tracking} tracking requests attempted`);
   process.exit(tracking || errors ? 1 : 0);
 })();
