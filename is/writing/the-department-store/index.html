@@ -19,6 +19,12 @@
  #browse-view:target .art-slot{height:clamp(220px,calc(100svh - 375px),520px)}
  #browse-view:target .art-slot.ground{height:clamp(220px,calc(100svh - 375px),520px)}
 }
+/* Keep the lift the same size on every floor. On shorter desktop frames,
+   compact the directory lettering so all six destinations fit the art slot. */
+@media(min-width:721px) and (max-height:740px){
+ #browse-view:target .ground .entrance-line{font-size:19px}
+ #browse-view:target .ground .directory button{font-size:16px;padding-block:.23em}
+}
 @media(max-height:570px){
  #browse-view:target main{padding-block:8px}
  #browse-view:target .scene{grid-template-rows:minmax(40px,auto) auto minmax(50px,auto)}

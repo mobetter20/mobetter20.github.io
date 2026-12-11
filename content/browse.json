@@ -602,7 +602,9 @@
       "kind": "Interactive",
       "day": "2026-06-08",
       "url": "https://seoulcrushing.com/every-few-years",
-      "frame": "/browse/original/seoul/every-few-years/"
+      "frame": "/browse/original/seoul/every-few-years/",
+      "long": true,
+      "website_link": "Read on Seoul Crushing"
     },
     "seoul-motion": {
       "title": "Korea, in Motion",
@@ -617,7 +619,9 @@
       "kind": "Interactive",
       "day": "2026-06-04",
       "url": "https://seoulcrushing.com/feed",
-      "frame": "/browse/original/seoul/feed/"
+      "frame": "/browse/original/seoul/feed/",
+      "long": true,
+      "website_link": "Open on Seoul Crushing"
     },
     "coo-2026-06-02": {
       "title": "Spring Nesting Season Begins; Contractors Report Surge in Solo Consultations",
@@ -660,7 +664,9 @@
       "kind": "Interactive",
       "day": "2026-05-24",
       "url": "https://seoulcrushing.com/decode",
-      "frame": "/browse/original/seoul/decode/"
+      "frame": "/browse/original/seoul/decode/",
+      "long": true,
+      "website_link": "Open on Seoul Crushing"
     },
     "bic-eth-0104": {
       "title": "Resource notice — anger, household-generated (energy application)",
@@ -724,7 +730,9 @@
       "kind": "Interactive",
       "day": "2026-05-10",
       "url": "https://seoulcrushing.com/bakeries",
-      "frame": "/browse/original/seoul/bakeries/"
+      "frame": "/browse/original/seoul/bakeries/",
+      "long": true,
+      "website_link": "Open on Seoul Crushing"
     },
     "bic-eth-0101": {
       "title": "Language exposure assessment — English comprehension (adverse effects)",
@@ -1227,7 +1235,8 @@
       "kind": "Interactive",
       "day": "",
       "url": "/is/building/omen.ops/",
-      "frame": "/is/building/omen.ops/"
+      "frame": "/is/building/omen.ops/",
+      "long": true
     },
     "metro-match-daily": {
       "title": "Metro Match Daily",
@@ -1260,7 +1269,9 @@
       "kind": "Collection",
       "day": "",
       "url": "https://seoulcrushing.com",
-      "frame": "/browse/original/seoul/"
+      "frame": "/browse/original/seoul/",
+      "long": true,
+      "website_link": "Visit Seoul Crushing"
     },
     "instrument-bus": {
       "title": "Instrument Bus",
@@ -1283,7 +1294,13 @@
       "kind": "Ticket machine",
       "day": "",
       "url": "/is/building/kenbaiki/",
-      "frame": "/is/building/kenbaiki/"
+      "frame": "/is/building/kenbaiki/",
+      "long": true,
+      "entrance_card": {
+        "image": "/assets/browse/stills/kenbaiki.webp",
+        "phone": "/assets/browse/stills/kenbaiki-phone.webp",
+        "line": "Practise ordering at a Japanese ticket machine."
+      }
     },
     "passport-stamp-archive": {
       "title": "Passport Stamp Archive",
@@ -1291,7 +1308,8 @@
       "kind": "Map",
       "day": "",
       "url": "/is/building/stamps/",
-      "frame": "/is/building/stamps/"
+      "frame": "/is/building/stamps/",
+      "long": true
     },
     "lunaronce": {
       "title": "LunarOnce",
@@ -1306,7 +1324,8 @@
       "kind": "Weather diary",
       "day": "",
       "url": "/is/building/sky-over-seoul/",
-      "frame": "/is/building/sky-over-seoul/"
+      "frame": "/is/building/sky-over-seoul/",
+      "long": true
     },
     "instrument-debug-u": {
       "title": "debug::u",
@@ -1395,7 +1414,8 @@
       "kind": "Court proceeding",
       "day": "",
       "url": "/is/writing/nest-court-proceedings/",
-      "frame": "/is/writing/nest-court-proceedings/"
+      "frame": "/is/writing/nest-court-proceedings/",
+      "long": true
     },
     "nest-court-proceedings-pigeon": {
       "title": "District v. Pigeon",
@@ -1403,7 +1423,8 @@
       "kind": "Court proceeding",
       "day": "",
       "url": "/is/writing/nest-court-proceedings-pigeon/",
-      "frame": "/is/writing/nest-court-proceedings-pigeon/"
+      "frame": "/is/writing/nest-court-proceedings-pigeon/",
+      "long": true
     },
     "nest-court-proceedings-starling": {
       "title": "Starling v. Starling",
@@ -1411,7 +1432,8 @@
       "kind": "Court proceeding",
       "day": "",
       "url": "/is/writing/nest-court-proceedings-starling/",
-      "frame": "/is/writing/nest-court-proceedings-starling/"
+      "frame": "/is/writing/nest-court-proceedings-starling/",
+      "long": true
     },
     "bird-coo": {
       "title": "The Municipal Coo",
@@ -1426,7 +1448,8 @@
       "kind": "Fictional world",
       "day": "",
       "url": "/is/writing/secondnest/",
-      "frame": "/is/writing/secondnest/"
+      "frame": "/is/writing/secondnest/",
+      "long": true
     },
     "perch-chat": {
       "title": "The Perch",
@@ -1456,7 +1479,8 @@
       "kind": "Interactive apparatus",
       "day": "",
       "url": "https://propagandaformyself.xyz/obm/apparatus-4795.html",
-      "frame": "/browse/original/world/bureau/obm/apparatus-4795.html"
+      "frame": "/browse/original/world/bureau/obm/apparatus-4795.html",
+      "long": true
     },
     "obm-apparatus-4792": {
       "title": "Why does the same argument never end?",
@@ -1464,7 +1488,8 @@
       "kind": "Interactive apparatus",
       "day": "",
       "url": "https://propagandaformyself.xyz/obm/apparatus-4792.html",
-      "frame": "/browse/original/world/bureau/obm/apparatus-4792.html"
+      "frame": "/browse/original/world/bureau/obm/apparatus-4792.html",
+      "long": true
     },
     "obm-apparatus-4796": {
       "title": "Why do small things from them hit so hard?",
@@ -1472,7 +1497,8 @@
       "kind": "Interactive apparatus",
       "day": "",
       "url": "https://propagandaformyself.xyz/obm/apparatus-4796.html",
-      "frame": "/browse/original/world/bureau/obm/apparatus-4796.html"
+      "frame": "/browse/original/world/bureau/obm/apparatus-4796.html",
+      "long": true
     },
     "running-to-the-moon": {
       "title": "Running to the Moon",

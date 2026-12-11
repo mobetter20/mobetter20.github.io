@@ -167,7 +167,38 @@ def wrapper_social(slug, item):
             f'<meta property="og:url" content="{h(url)}"><meta name="twitter:card" content="{card}">'
             + (f'<meta property="og:image" content="{engagement.ORIGIN}{h(image)}">' if image else ""))
 
+def long_opening(slug, item, frame, actions):
+    title = h(item["title"])
+    card = item.get("entrance_card")
+    if card:
+        for source in (card["image"], card["phone"]):
+            if not source.startswith("/assets/") or not local_exists(source):
+                raise ValueError(f"{slug}: missing entrance card asset {source}")
+        content = (f'<article id="main" class="entrance-card" tabindex="-1"><picture>'
+                   f'<source media="(max-width: 600px)" srcset="{h(card["phone"])}">'
+                   f'<img src="{h(card["image"])}" alt="" width="864" height="608"></picture>'
+                   f'<h1>{title}</h1><p>{h(card["line"])}</p></article>')
+    else:
+        content = frame
+    if item.get("website_link"):
+        destination = (f'<a class="full-link" href="{h(item["url"])}" target="_blank" rel="noopener noreferrer" '
+                       f'data-piece-action="piece_continue_reading">{h(item["website_link"])} ↗</a>')
+    else:
+        destination = link(f"{BASE}read/{slug}.html", "Enter →" if card else "Open full page →",
+                           ' class="full-link" data-piece-action="piece_continue_reading"')
+    return (f'<main class="surface long-opening" aria-label="{title}">{content}'
+            f'<div class="opening-actions">{destination}{actions}</div></main>')
+
+
 def article(slug, item, sequence, entries, home=False, share_image=""):
+    if item.get("long"):
+        frame_url = urlsplit(item.get("frame") or "")
+        if frame_url.scheme or frame_url.netloc or not frame_url.path.startswith("/"):
+            raise ValueError(f"{slug}: long pieces require a local frame")
+        if item.get("website_link"):
+            destination = urlsplit(item["url"])
+            if destination.scheme != "https" or not destination.hostname:
+                raise ValueError(f"{slug}: website link requires an HTTPS destination")
     title = h(item["title"])
     native = item.get("frame")
     if item.get("clipping"):
@@ -175,16 +206,18 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
     share_path = route(slug) if native and not home else item["url"]
     actions = engagement.control(slug, item["title"], engagement.ORIGIN + share_path)
     if native:
-        # Keep scripts for the original interactions. Networking remains within
-        # their own applications, and users can always open the original separately.
-        fallback = '<noscript>' + link(item["url"], "Open the original") + '</noscript>'
-        inline_footer = slug in IN_CONTENT
-        extra = '' if inline_footer else ' interactive-with-footer'
-        focus = '' if inline_footer else ' tabindex="0"'
-        end = '' if inline_footer else actions
-        surface = (f'<main class="surface interactive{extra}"{focus} aria-label="{title}">'
-                   f'<iframe id="piece" name="original" data-browse-embed title="{title}" src="{h(native)}" '
-                   f'referrerpolicy="no-referrer" allow="web-share; clipboard-write"></iframe>{fallback}{end}</main>')
+        frame = (f'<iframe id="piece" name="original" data-browse-embed title="{title}" src="{h(native)}" '
+                 'referrerpolicy="no-referrer" allow="web-share; clipboard-write"></iframe>')
+        if item.get("long"):
+            surface = long_opening(slug, item, frame, actions)
+        else:
+            fallback = '<noscript>' + link(item["url"], "Open the original") + '</noscript>'
+            inline_footer = slug in IN_CONTENT
+            extra = '' if inline_footer else ' interactive-with-footer'
+            focus = '' if inline_footer else ' tabindex="0"'
+            end = '' if inline_footer else actions
+            surface = (f'<main class="surface interactive{extra}"{focus} aria-label="{title}">'
+                       f'{frame}{fallback}{end}</main>')
     else:
         art = item.get("art")
         content = cartoon(art) if art else re.sub(
@@ -194,9 +227,10 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
         surface = (f'<main id="main" class="surface paper" tabindex="-1" aria-label="{title}">'
                    f'<div class="page-contents"><article class="reading {"art" if art else "text"}">'
                    f'{content}</article>{actions}{footer}</div></main>')
-    body = ('<div class="reader-head">' + header("piece" if native else "main", show_about=home) + '</div>'
+    body = ('<div class="reader-head">' + header("piece" if native and not item.get("entrance_card") else "main", show_about=home) + '</div>'
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
-    surface_name = "home" if home else ("preview" if "Continue reading" in item.get("opening", "") else "viewer")
+    preview = item.get("long") or "Continue reading" in item.get("opening", "")
+    surface_name = "home" if home else ("preview" if preview else "viewer")
     attrs = engagement.attributes(slug, item["kind"], surface_name)
     return shell("ajin.im" if home else item["title"] + " · ajin.im", body,
                  f' class="steady-reader" data-slug="{h(slug)}"{attrs}',
@@ -229,13 +263,16 @@ def about_page(sequence, entries):
 
 def full_reader(slug, item):
     title = h(item["title"])
-    original = item["url"]
+    long = item.get("long")
+    original = item["frame"] if long else item["url"]
+    classes = "steady-reader long-reader" if long else "steady-reader"
+    footer = '' if long else '<div class="reader-rail"></div>'
     nav = link(route(slug), "← Back to browsing", ' class="back-link"')
     body = ('<header class="reader-head"><div class="frame head">' + nav + '</div></header>'
             f'<main class="surface interactive"><iframe data-browse-embed title="{title}" src="{h(original)}" allow="web-share; clipboard-write"></iframe></main>'
-            '<div class="reader-rail"></div>')
+            + footer)
     return shell(item["title"] + " · ajin.im", body,
-                 ' class="steady-reader"' + engagement.attributes(slug, item["kind"], "reader"),
+                 f' class="{classes}"' + engagement.attributes(slug, item["kind"], "reader"),
                  hidden=True, engagement_enabled=True)
 
 
@@ -330,7 +367,7 @@ def build(check=False, output_root=ROOT):
     outputs["/about/index.html"] = about_page(sequence, entries)
     for slug in sequence:
         item = entries[slug]
-        if "Continue reading" in item.get("opening", ""):
+        if (item.get("long") and not item.get("website_link")) or "Continue reading" in item.get("opening", ""):
             outputs[f"{BASE}read/{slug}.html"] = full_reader(slug, item)
         if item.get("clipping"):
             outputs[f"{BASE}clippings/{slug}.html"] = clip(item)
