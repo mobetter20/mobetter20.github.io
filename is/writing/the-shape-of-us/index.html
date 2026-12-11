@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" id="browse-view">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shape of Us</title>
+<link rel="canonical" href="https://ajin.im/is/writing/the-shape-of-us/">
+<meta name="description" content="A relationship told in ten graphs.">
+<meta property="og:title" content="The Shape of Us">
+<meta property="og:description" content="A relationship told in ten graphs.">
+<meta property="og:url" content="https://ajin.im/is/writing/the-shape-of-us/">
+<meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}main{width:min(100%,440px);margin:auto;padding:20px 14px 12px}h1{font-size:24px;font-weight:500;text-align:center;margin:0 0 12px}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:currentColor}nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}button{font:inherit;color:inherit;background:white;border:1px solid #777;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.3;cursor:default}button:focus-visible{outline:2px solid #222;outline-offset:3px}.dots{display:flex;align-items:center;gap:5px}.dot{height:5px;width:5px;border-radius:50%;background:#ccc}.dot.active{background:#444;width:7px;height:7px}.count{text-align:center;color:#666;font-size:12px;margin:8px 0 0}.credit{text-align:right;font-size:11px;color:#666;margin:10px 2px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-height:520px){main{padding-top:10px;padding-bottom:6px}h1{margin-bottom:4px}.credit{margin-top:4px}}
+#browse-view:target .credit{display:none}.credit a{color:inherit}</style>
+</head>
+<body><main>
+<h1>The Shape of Us</h1>
+<svg viewBox="0 0 350 300" role="img" aria-labelledby="graph-description">
+<title id="graph-description">Interest in your anecdotes increases with how well our first date is going.</title>
+<path d="M61 20 V250 H330" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<path d="M68 241 C128 241 169 224 207 162 S277 35 322 28" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<g id="ylabel"><text transform="translate(37 135) rotate(-90)" text-anchor="middle">Interest in your anecdotes</text></g>
+<text id="xlabel" x="195" y="276" text-anchor="middle">How well our first date is going</text>
+</svg>
+<nav aria-label="Story navigation"><button id="prev" aria-label="Previous graph" disabled>←</button><div class="dots" id="dots" aria-hidden="true"></div><button id="next">Next graph →</button></nav>
+<p class="count" id="count">1 / 10</p><p class="credit"><a href="/" target="_self">ajin.im</a></p><p class="sr-only" id="announcement" aria-live="polite"></p>
+</main>
+<script>
+const scenes=[
+["How well our first date is going",["Interest in your anecdotes"]],
+["Hope for a shared future",["Interest in your past"]],
+["How much I like you",["How charming your laugh is"]],
+["Sense of belonging",["Interest in your family gossip"]],
+["How serious we're getting",["Time spent looking at houses"]],
+["How settled we are",["Excitement over a","new washing machine"]],
+["Years of living together",["How annoying your laugh is"]],
+["How badly we argued",["Appeal of your family","visiting without me"]],
+["How close we are to separating",["Time spent looking","at apartments"]],
+["Time since our separation",["Interest in your life","since we parted"]]
+];
+let step=0;const $=id=>document.getElementById(id);const ns='http://www.w3.org/2000/svg';
+function render(){const [x,y]=scenes[step];$('xlabel').textContent=x;$('ylabel').replaceChildren();y.forEach((line,i)=>{const t=document.createElementNS(ns,'text');t.setAttribute('transform',`translate(${y.length===1?37:22+i*15} 135) rotate(-90)`);t.setAttribute('text-anchor','middle');t.textContent=line;$('ylabel').append(t)});$('graph-description').textContent=`${y.join(' ')} increases with ${x.toLowerCase()}.`;$('prev').disabled=step===0;$('next').textContent=step===scenes.length-1?'Again ↻':'Next graph →';$('count').textContent=`${step+1} / ${scenes.length}`;$('dots').replaceChildren(...scenes.map((_,i)=>{const el=document.createElement('span');el.className='dot'+(i===step?' active':'');return el}));$('announcement').textContent=`Graph ${step+1} of ${scenes.length}. ${y.join(' ')}. ${x}.`;}
+$('next').addEventListener('click',()=>{step=(step+1)%scenes.length;render()});$('prev').addEventListener('click',()=>{if(step>0){step--;render()}});document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});render();
+</script></body></html>
