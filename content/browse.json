@@ -5,6 +5,7 @@
     "negative-id",
     "a-life-in-seasons",
     "the-department-store",
+    "the-shape-of-us",
     "shelf-life",
     "felt-time",
     "little-moon",
@@ -131,6 +132,15 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "the-shape-of-us": {
+      "title": "The Shape of Us",
+      "group": "Cartoons",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-11",
+      "url": "/is/writing/the-shape-of-us/",
+      "frame": "/is/writing/the-shape-of-us/#browse-view",
+      "share_description": "A relationship told in ten graphs."
     },
     "the-department-store": {
       "share_description": "Ride the elevator through six departments stocked for different phases of life.",
