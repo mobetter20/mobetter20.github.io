@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "shadow-chasing",
+      "title": "Shadow Chasing",
+      "published_date": "2026-12-11",
+      "image": "/assets/paper/pieces/shadow-chasing.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "A green-faced figure in a dog costume lunges toward a shadow of a person looking at a phone. Text: Shadow chasing: When an understimulated mind starts chasing shadows. Or clicks.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "complaint-box",
       "title": "Complaint Box",
       "published_date": "2026-12-10",
