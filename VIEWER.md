@@ -8,12 +8,12 @@ The masthead and the Previous / Random / Next rail frame each work. Cartoons and
 |---|---|---|
 | Fits the frame | The original piece, immediately usable | The piece provides its own controls. |
 | Live with a local full page | A live opening with **Open full page →** below it | A full-width reader in the same tab. **Back to browsing** returns to this piece. |
-| Entrance card | A responsive still, title, one line and **Enter →** | A full-width reader, or the standalone page for a piece that must run outside an embed. |
+| Entrance card | A responsive still, title, one line and **Enter →** | The same full-width reader. The machine starts on entry. |
 | Live with a website link | A live opening with one named external link below it | The original website or the particular piece, in a new tab. The viewer stays open. |
 
-Current placements:
+Ajin approved these placements on December 11, 2026.
 
-- **Entrance card (2).** Kenbaiki opens in a full-width reader. BIC: Adjudication opens its standalone page in the same tab.
+- **Entrance card (1).** Kenbaiki.
 - **Direct website link (5).** Seoul Crushing links to its homepage. The indicator feed, Decode the Korean web, Paris Baguettes in Seoul and Every Few Years each link to their own page on Seoul Crushing.
 - **Local full page (10).** SecondNest, omen.ops, Passport Stamp Archive, the sky over Seoul, Dove v. Dove, District v. Pigeon, Starling v. Starling, and the Bureau apparatus pieces “Why does the same argument never end?” (4792), “Why doesn't an apology undo it?” (4795) and “Why do small things from them hit so hard?” (4796).
 - **Immediate play.** The other 24 embedded entries at release keep their existing openings, including the four Instrument Bus pieces, the seven Municipal Coo clippings and The Shape of Us.
@@ -22,7 +22,7 @@ For a new embed, try the piece in the viewer. If its main content fits one scree
 
 ## Source and navigation
 
-- Edit the entry in `content/browse.json`. Its `frame` points to the local experience and its `url` to the original destination. On a long piece set `long: true`. The default is a live opening and local full reader. For an entrance card, supply `entrance_card` with `image`, `phone` and `line`. To open a local entrance card directly rather than in a full reader, set `standalone_open: true` and use its root-relative canonical URL. For an external destination, supply the `website_link` label and an HTTPS `url`. The renderer adds the new-tab arrow.
+- Edit the entry in `content/browse.json`. Its `frame` points to the local experience and its `url` to the original destination. On a long piece set `long: true`. The default is a live opening and local full reader. For an entrance card, supply `entrance_card` with `image`, `phone` and `line`. For an external destination, supply the `website_link` label and an HTTPS `url`. The renderer adds the new-tab arrow.
 - `article()` and `long_opening()` in `_scripts/build_browse.py` render the opening. `full_reader()` uses the local `frame` for long pieces, including Bureau pieces whose original URL is on another domain. `build()` writes 11 long-piece readers under `/browse/read/`. Essay readers use their existing layout. Edit the generator and catalogs, then rebuild. The copies under `browse/original/` are hand-maintained.
 - `assets/browse/reader.css` keeps long openings at one screen height. One 44px row above the rail holds the destination on the left and Like/Share on the right. Share uses the individual viewer URL. The local full reader gives the work the window width below a 44px return bar. The work itself can scroll.
 - `assets/browse/embedded-navigation.js` sets `data-browse-opening` on the inner document of the viewer iframe (ID `piece`). It hides duplicate home signatures in that document. The full reader and standalone documents retain their way home. The ten light-ground adjustments apply to openings only. Shelf Life keeps the contrast between its table and answer cards. Felt Time keeps its dark mode. The Department Store keeps its cream artwork and a directory that fits the shared floor slot.

@@ -180,10 +180,7 @@ def long_opening(slug, item, frame, actions):
                    f'<h1>{title}</h1><p>{h(card["line"])}</p></article>')
     else:
         content = frame
-    if item.get("standalone_open"):
-        destination = link(item["url"], "Enter →",
-                           ' class="full-link" data-piece-action="piece_continue_reading"')
-    elif item.get("website_link"):
+    if item.get("website_link"):
         destination = (f'<a class="full-link" href="{h(item["url"])}" target="_blank" rel="noopener noreferrer" '
                        f'data-piece-action="piece_continue_reading">{h(item["website_link"])} ↗</a>')
     else:
@@ -198,12 +195,6 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
         frame_url = urlsplit(item.get("frame") or "")
         if frame_url.scheme or frame_url.netloc or not frame_url.path.startswith("/"):
             raise ValueError(f"{slug}: long pieces require a local frame")
-        if item.get("standalone_open"):
-            destination = urlsplit(item["url"])
-            if (not item.get("entrance_card") or item.get("website_link")
-                    or destination.scheme or destination.netloc
-                    or not destination.path.startswith("/") or not local_exists(item["url"])):
-                raise ValueError(f"{slug}: standalone openings require an entrance card and local destination")
         if item.get("website_link"):
             destination = urlsplit(item["url"])
             if destination.scheme != "https" or not destination.hostname:
@@ -376,7 +367,7 @@ def build(check=False, output_root=ROOT):
     outputs["/about/index.html"] = about_page(sequence, entries)
     for slug in sequence:
         item = entries[slug]
-        if (item.get("long") and not (item.get("website_link") or item.get("standalone_open"))) or "Continue reading" in item.get("opening", ""):
+        if (item.get("long") and not item.get("website_link")) or "Continue reading" in item.get("opening", ""):
             outputs[f"{BASE}read/{slug}.html"] = full_reader(slug, item)
         if item.get("clipping"):
             outputs[f"{BASE}clippings/{slug}.html"] = clip(item)
