@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "decision-storage-system",
+      "title": "Decision Storage System",
+      "published_date": "2026-12-12",
+      "image": "/assets/paper/pieces/decision-storage-system.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Decision Storage System. A table holds six labeled objects: Loose screw, “Probably important.” Unopened purchase, “Still might return this.” Unidentified cable, “Might belong to something I still use.” Empty glass jar, “Too good to throw away.” Key, “Need to know what this opens first.” Half-read book, “Haven’t decided if I’m still reading this.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "dark-roast",
       "title": "Dark Roast",
       "published_date": "2026-12-12",
