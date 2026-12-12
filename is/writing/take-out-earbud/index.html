@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take Out Earbud</title>
+<meta name="description" content="Someone has started talking to you. When do you take out your earbud?">
+<link rel="canonical" href="https://ajin.im/is/writing/take-out-earbud/">
+<meta property="og:title" content="Take Out Earbud">
+<meta property="og:description" content="Someone has started talking to you. When do you take out your earbud?">
+<meta property="og:url" content="https://ajin.im/is/writing/take-out-earbud/">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#191919}
+.piece{max-width:390px;margin:auto;background:#fff;color:#191919;padding:18px 12px 14px;border-radius:8px;text-align:center;font-family:Arial,sans-serif}
+.status{font-size:18px;font-weight:500;line-height:1.4;height:52px;display:flex;align-items:center;justify-content:center;margin:0 8px 10px}
+.earbud-button{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 22px;padding:0 18px;background:transparent;border:0;color:#191919;cursor:pointer;touch-action:manipulation}
+.circle{width:94px;height:94px;display:grid;place-items:center;border:1.5px solid #252525;border-radius:50%;background:white;transition:background .15s,transform .15s}
+.earbud-button:active .circle{transform:scale(.94);background:#eee}
+.earbud-button:focus-visible{outline:2px solid #444;outline-offset:5px;border-radius:8px}
+.circle svg{width:69px;height:76px;overflow:visible}
+.action-label{font-size:15px;font-weight:600;line-height:1.4}
+#replay{display:none}
+.track{position:relative;width:100%;padding-top:16px}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:44px;border-radius:5px;overflow:hidden;position:relative}
+.region{display:grid;place-items:center;background:#e7e7e7;border-right:1.5px solid white;font-size:14px;font-weight:600;white-space:nowrap}
+.region:last-of-type{border-right:0}
+.region span{visibility:hidden}
+.progress{position:absolute;left:0;top:0;height:100%;width:0%;background:#b9b9b9;pointer-events:none}
+.marker{position:absolute;left:0;top:0;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:10px solid #171717}
+.marker:before{content:'';position:absolute;width:1.5px;height:7px;background:#171717;left:-.75px;top:-17px}
+.markers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.milestone{position:relative;padding:13px 2px 0;font-size:13px;line-height:1.35;font-weight:400;color:#333}
+.milestone:before{content:'';position:absolute;left:0;top:0;width:1px;height:8px;background:#333}
+.clock{font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums;margin:18px 0 8px}
+.signature{font:italic 12px Georgia,serif;text-align:right}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.circle{transition:none}.earbud-button:active .circle{transform:none}}
+html[data-browse-opening] .signature{display:none}
+</style>
+</head>
+<body>
+<main class="piece" id="earbudPiece">
+<div id="status" class="status" aria-live="polite">Someone has started talking to you.</div>
+<button class="earbud-button" id="action" type="button" aria-label="Take out earbud">
+<span class="circle">
+<svg viewBox="0 0 76 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g id="budArt" transform="translate(38 42) rotate(20)">
+<path d="M-12 -7 C-27 -10 -27 -32 -10 -35 C7 -40 21 -29 20 -15 C19 -7 14 -2 8 1 L8 29 C8 36 4 39 -2 39 C-8 39 -11 35 -11 29 L-11 0 C-15 -1 -18 -3 -20 -7" fill="#fff" stroke="#171717" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-12 -7 Q-18 -11 -18 -19" stroke="#171717" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="11" cy="-24" rx="3" ry="7" transform="rotate(-13 11 -24)" fill="#171717"/>
+<path d="M-10 30 H7" stroke="#171717" stroke-width="1.4"/>
+<ellipse cx="-1" cy="35" rx="3.5" ry="1.1" fill="#171717"/>
+</g>
+<g id="replay" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55 29 A22 22 0 1 0 60 45"/>
+<path d="M56 15 L56 31 L41 30"/>
+</g>
+</svg>
+</span>
+<span id="actionLabel" class="action-label">Take out earbud</span>
+</button>
+<div class="track" aria-label="Delay before removing earbud">
+<div id="marker" class="marker" aria-hidden="true"></div>
+<div class="bar">
+<div id="region0" class="region"><span>Awkward</span></div>
+<div id="region1" class="region"><span>Rude</span></div>
+<div id="region2" class="region"><span>Duplicitous</span></div>
+<div id="progress" class="progress" aria-hidden="true"></div>
+</div>
+<div class="markers">
+<div class="milestone">They start<br>talking</div>
+<div class="milestone">They finish<br>a sentence</div>
+<div class="milestone">You've already<br>nodded twice</div>
+</div>
+</div>
+<div id="clock" class="clock" aria-label="Elapsed time">0.0 s</div>
+<div class="signature">ajin.im</div>
+<div id="result" class="sr-only" role="status" aria-live="polite"></div>
+<noscript><p>This interactive cartoon requires JavaScript.</p></noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+let state='running',elapsed=0,last=0,raf=0,visible=false;
+const duration=9;
+const colors=['#a9c6aa','#e3c87d','#dba09a'];
+const classifications=['Awkward','Rude','Duplicitous'];
+function position(t){
+ const p=Math.min(t/duration,1)*100;
+ $('marker').style.left=p+'%';
+ $('progress').style.width=p+'%';
+ $('clock').textContent=t.toFixed(1)+' s';
+}
+function pause(){cancelAnimationFrame(raf);raf=0;last=0}
+function resume(){
+ if(state==='running'&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame)}
+}
+function finish(timeout){
+ state='done';pause();position(elapsed);
+ const stage=elapsed<3?0:elapsed<6?1:2;
+ $('progress').style.display='none';
+ for(let i=0;i<3;i++){
+ const r=$('region'+i);
+ r.style.background=i<=stage?colors[i]:'#e7e7e7';
+ r.firstElementChild.style.visibility=i<=stage?'visible':'hidden';
+ }
+ $('status').textContent=timeout?'You still haven’t taken it out.':'You take out your earbud.';
+ $('budArt').style.display='none';
+ $('replay').style.display='inline';
+ $('actionLabel').textContent='Try again';
+ $('action').setAttribute('aria-label','Try again');
+ $('result').textContent=classifications[stage]+'. '+elapsed.toFixed(1)+' seconds.';
+}
+function frame(now){
+ raf=0;
+ if(state!=='running'||!visible||document.hidden)return;
+ if(last)elapsed=Math.min(duration,elapsed+Math.max(0,(now-last)/1000));
+ last=now;position(elapsed);
+ if(elapsed>=duration){finish(true);return}
+ raf=requestAnimationFrame(frame);
+}
+function reset(){
+ pause();state='running';elapsed=0;
+ $('status').textContent='Someone has started talking to you.';
+ $('actionLabel').textContent='Take out earbud';
+ $('action').setAttribute('aria-label','Take out earbud');
+ $('budArt').style.display='inline';
+ $('replay').style.display='none';
+ $('progress').style.display='block';
+ $('result').textContent='';
+ for(let i=0;i<3;i++){
+ const r=$('region'+i);
+ r.style.background='#e7e7e7';
+ r.firstElementChild.style.visibility='hidden';
+ }
+ position(0);resume();
+}
+$('action').addEventListener('click',()=>{
+ if(state==='done'){reset();return}
+ if(last)elapsed=Math.min(duration,elapsed+Math.max(0,performance.now()-last)/1000);
+ finish(elapsed>=duration);
+});
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+if('IntersectionObserver' in window){
+ new IntersectionObserver(entries=>{
+ visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.75;
+ visible?resume():pause();
+ },{threshold:[0,.75]}).observe($('earbudPiece'));
+}else{visible=true;resume()}
+})();
+</script>
+</body>
+</html>
