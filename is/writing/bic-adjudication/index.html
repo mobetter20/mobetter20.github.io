@@ -121,6 +121,14 @@ h1 { font-size:25px; line-height:1.22; letter-spacing:-.022em; margin:13px 0 12p
   .long-case .paperfoot {margin-top:6px}
   .long-case .controls {margin-top:7px}
   .long-case .final {margin-top:4px}
+  /* Longer relationship-neutral communication wording: preserve type and controls. */
+  .communication-case .paper {padding-block:8px 6px}
+  .communication-case .meta {padding-bottom:4px}
+  .communication-case h1 {margin:6px 0}
+  .communication-case .evidence {margin-top:5px;padding-top:5px}
+  .communication-case .determination {margin-top:4px;padding-top:5px}
+  .communication-case .paperfoot {margin-top:6px}
+  .communication-case .controls {margin-top:5px}
 }
 </style>
 </head>
@@ -137,11 +145,11 @@ h1 { font-size:25px; line-height:1.22; letter-spacing:-.022em; margin:13px 0 12p
 'use strict';
 if(window.self!==window.top)document.documentElement.classList.add('embedded');
 const CASES=[
-{id:'SRC-4781',title:'Husband is sneezing wrong.',fields:[['Complainant','Wife'],['Duration','Entire marriage'],['Frequency','Every sneeze']],label:'Previous intervention',detail:'Wife demonstrated correct sneeze. Husband laughed.',up:'Sneezing may continue. Technique requires correction.',down:'No grounds for compulsory sneeze retraining.'},
+{id:'SRC-4781',title:'Partner is sneezing wrong.',fields:[['Complainant','Partner'],['Duration','Entire relationship'],['Frequency','Every sneeze']],label:'Previous intervention',detail:'Complainant demonstrated correct sneeze. Subject laughed.',up:'Sneezing may continue. Technique requires correction.',down:'No grounds for compulsory sneeze retraining.'},
 {id:'OPS-0049',title:'Failure to lick yogurt lid.',fields:[['Yogurt remaining on lid','Yes'],['Noticed by consumer','Yes'],['Lid','Discarded']],label:'',detail:'',up:'Yogurt on the lid is included in the purchase price.',down:'Licking of packaging remains optional.'},
 {id:'OPS-0057',title:'Persistent leg shaking in adjacent seating.',fields:[['Source','Adjacent occupant'],['Area affected','Peripheral vision']],label:'',detail:'Complainant is unable to disregard the movement without looking elsewhere.',up:'Complainant should not be required to change their field of vision.',down:'Seated occupants are under no general obligation to remain still.'},
 {id:'SRC-4787',title:'Opinion requested after decision had been made.',fields:[],label:'Exchange on record',detail:'“What should we have for dinner?”\n“Pasta.”\n“Or we could do curry.”\n\nCurry ingredients had already been purchased.',up:'Question reclassified as notification of dinner.',down:'Purchase of ingredients does not constitute a binding dinner decision.'},
-{id:'SRC-4779',title:'Communication in marriage requires improvement.',fields:[['Complainant','Wife'],['Conversation initiated by','Husband']],label:'',detail:'While husband was speaking, wife was mentally devising a plan to improve communication in the marriage. When asked what he had said, wife could not answer.',up:'Communication failure confirmed. Corrective notice issued to complainant.',down:'Husband\'s communication could not be assessed because complainant did not listen to it.'},
+{id:'SRC-4779',title:'Communication requires improvement.',fields:[['Complainant','Party A'],['Conversation initiated by','Party B']],label:'',detail:'While Party B was speaking, Party A was mentally devising a plan to improve communication between them. When asked what Party B had said, Party A could not answer.',up:'Communication failure confirmed. Corrective notice issued to complainant.',down:'Party B\'s communication could not be assessed because complainant did not listen to it.'},
 {id:'OPS-0052',title:'Knowing better and doing worse.',fields:[['Correct course of action identified','Yes'],['Consequences anticipated','Yes'],['Own advice followed','No']],label:'',detail:'Complainant correctly predicted the consequences, proceeded anyway, and was proved right.',up:'Correct judgment established. Failure to comply confirmed.',down:'Complainant was adequately warned by complainant.'}
 ];
 const $=id=>document.getElementById(id);
@@ -151,7 +159,7 @@ function elem(tag,cls,txt){const e=document.createElement(tag);if(cls)e.classNam
 // Case-specific decorative record marks; not presented as a scannable barcode.
 function bars(id){let seed=Array.from(id).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,17),x=1,out=[];while(x<97){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let w=1+(seed%3);out.push([x,w]);x+=w+1+((seed>>>8)%2)}return out}
 function barcode(id){const s=document.createElementNS(svgNS,'svg');s.setAttribute('viewBox','0 0 100 14');s.setAttribute('preserveAspectRatio','none');s.setAttribute('aria-hidden','true');s.classList.add('barcode');for(const [x,w] of bars(id)){const r=document.createElementNS(svgNS,'rect');for(const [k,v] of Object.entries({x,y:0,width:w,height:14}))r.setAttribute(k,v);s.append(r)}return s}
-function render(animate=false,focus=false){const c=CASES[index],p=$('document');document.querySelector('.shell').classList.toggle('long-case',index>=4);p.replaceChildren();p.classList.toggle('no-fields',!c.fields.length);$('final').hidden=!(verdict&&index===CASES.length-1);
+function render(animate=false,focus=false){const c=CASES[index],p=$('document');document.querySelector('.shell').classList.toggle('long-case',index>=4);document.querySelector('.shell').classList.toggle('communication-case',c.id==='SRC-4779');p.replaceChildren();p.classList.toggle('no-fields',!c.fields.length);$('final').hidden=!(verdict&&index===CASES.length-1);
 const brand=$('brand');brand.replaceChildren(elem('span','','BUREAU OF INTERIOR CONDITIONS'),elem('span','progress',String(index+1).padStart(2,'0')+' / 06'));const meta=elem('div','meta');meta.append(elem('span','',verdict?'OFFICIAL DETERMINATION':'GRIEVANCE FOR REVIEW'),elem('span','code',c.id));p.append(meta);const h=elem('h1','',c.title);h.id='complaint';h.tabIndex=-1;p.append(h);
 if(c.fields.length){const dl=elem('dl','fields');for(const [a,b] of c.fields){const row=elem('div','field');row.append(elem('dt','',a),elem('dd','',b));dl.append(row)}p.append(dl)}
 if(c.detail){const e=elem('section','evidence');if(c.label)e.append(elem('p','label',c.label));e.append(elem('p','',c.detail));p.append(e)}
