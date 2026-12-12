@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "dark-roast",
+      "title": "Dark Roast",
+      "published_date": "2026-12-12",
+      "image": "/assets/paper/pieces/dark-roast.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "A person tastes coffee beside a bag labeled “Small batch · whole bean. Dark roast.” Tasting notes: “Wet ash, cigarette stub, burnt filter. With a lingering ashtray finish.” Caption: “I’m getting the last drag of a cigarette.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "unevenly-shaped-apple",
       "title": "Unevenly Shaped Apple",
       "published_date": "2026-12-12",
