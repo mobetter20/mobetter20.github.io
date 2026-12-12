@@ -4,6 +4,8 @@ The masthead and the Previous / Random / Next rail frame each work. Cartoons and
 
 ## Opening treatments
 
+New interactive pieces play live in the viewer by default. If an entrance card would work better, propose it to Ajin and wait for her approval before using it.
+
 | Treatment | What a reader sees | Where the link goes |
 |---|---|---|
 | Fits the frame | The original piece, immediately usable | The piece provides its own controls. |
