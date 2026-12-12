@@ -141,15 +141,8 @@
       "day": "2026-12-12",
       "url": "/is/writing/bic-adjudication/",
       "frame": "/is/writing/bic-adjudication/",
-      "long": true,
-      "standalone_open": true,
       "share_description": "Six grievances await official determination. A fictional interactive piece by Ajin.",
-      "share_image": "/assets/browse/stills/bic-adjudication.webp",
-      "entrance_card": {
-        "image": "/assets/browse/stills/bic-adjudication.webp",
-        "phone": "/assets/browse/stills/bic-adjudication-phone.webp",
-        "line": "Six grievances await official determination."
-      }
+      "share_image": "/assets/browse/stills/bic-adjudication.webp"
     },
     "the-shape-of-us": {
       "title": "The Shape of Us",
