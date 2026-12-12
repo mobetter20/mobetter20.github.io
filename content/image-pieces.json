@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "unevenly-shaped-apple",
+      "title": "Unevenly Shaped Apple",
+      "published_date": "2026-12-12",
+      "image": "/assets/paper/pieces/unevenly-shaped-apple.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "One hand tries to steady a lopsided apple on a cutting board while the other holds a knife. Caption: “I’m an unevenly shaped apple and I will destroy you.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "shadow-chasing",
       "title": "Shadow Chasing",
       "published_date": "2026-12-11",
