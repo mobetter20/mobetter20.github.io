@@ -6,6 +6,7 @@
     "a-life-in-seasons",
     "the-department-store",
     "the-shape-of-us",
+    "bic-adjudication",
     "shelf-life",
     "felt-time",
     "little-moon",
@@ -132,6 +133,23 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "bic-adjudication": {
+      "title": "BIC: Adjudication",
+      "group": "Writing",
+      "kind": "Interactive comedy",
+      "day": "2026-12-12",
+      "url": "/is/writing/bic-adjudication/",
+      "frame": "/is/writing/bic-adjudication/",
+      "long": true,
+      "standalone_open": true,
+      "share_description": "Six grievances await official determination. A fictional interactive piece by Ajin.",
+      "share_image": "/assets/browse/stills/bic-adjudication.webp",
+      "entrance_card": {
+        "image": "/assets/browse/stills/bic-adjudication.webp",
+        "phone": "/assets/browse/stills/bic-adjudication-phone.webp",
+        "line": "Six grievances await official determination."
+      }
     },
     "the-shape-of-us": {
       "title": "The Shape of Us",

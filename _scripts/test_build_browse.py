@@ -128,12 +128,12 @@ class LongOpeningTest(unittest.TestCase):
     def test_every_long_opening_has_one_destination_and_one_response_row(self):
         long = {s: self.entries[s] for s in self.sequence if self.entries[s].get("long")}
         self.assertEqual(set(long), {
-            "kenbaiki", "secondnest", "omen-ops", "passport-stamp-archive", "sky-over-seoul",
+            "kenbaiki", "bic-adjudication", "secondnest", "omen-ops", "passport-stamp-archive", "sky-over-seoul",
             "seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries",
             "nest-court-proceedings", "nest-court-proceedings-pigeon", "nest-court-proceedings-starling",
             "obm-apparatus-4792", "obm-apparatus-4795", "obm-apparatus-4796",
         })
-        self.assertEqual({s for s, item in long.items() if item.get("entrance_card")}, {"kenbaiki"})
+        self.assertEqual({s for s, item in long.items() if item.get("entrance_card")}, {"kenbaiki", "bic-adjudication"})
         self.assertEqual({s for s, item in long.items() if item.get("website_link")},
                          {"seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries"})
         for slug, item in long.items():
@@ -146,6 +146,9 @@ class LongOpeningTest(unittest.TestCase):
                 self.assertEqual(page.count('class="piece-share piece-engagement"'), 1)
                 if item.get("website_link"):
                     self.assertIn(f'href="{item["url"]}" target="_blank" rel="noopener noreferrer"', page)
+                    self.assertNotIn(f'/browse/read/{slug}.html', page)
+                elif item.get("standalone_open"):
+                    self.assertIn(f'href="{item["url"]}" target="_self"', page)
                     self.assertNotIn(f'/browse/read/{slug}.html', page)
                 else:
                     self.assertIn(f'href="/browse/read/{slug}.html" target="_self"', page)
@@ -179,7 +182,7 @@ class LongOpeningTest(unittest.TestCase):
             for slug in self.sequence:
                 item = self.entries[slug]
                 reader = root / "browse" / "read" / f"{slug}.html"
-                if item.get("long") and not item.get("website_link"):
+                if item.get("long") and not (item.get("website_link") or item.get("standalone_open")):
                     with self.subTest(slug=slug):
                         page = reader.read_text()
                         self.assertIn('class="steady-reader long-reader"', page)
