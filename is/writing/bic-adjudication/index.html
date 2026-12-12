@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BIC — Adjudication</title>
+<meta name="description" content="Six grievances await official determination. A fictional interactive piece by Ajin.">
+<link rel="canonical" href="https://ajin.im/is/writing/bic-adjudication/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BIC: Adjudication">
+<meta property="og:description" content="Six grievances await official determination. A fictional interactive piece by Ajin.">
+<meta property="og:url" content="https://ajin.im/is/writing/bic-adjudication/">
+<meta property="og:image" content="https://ajin.im/assets/browse/stills/bic-adjudication.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --oxide:#85382D; --paper:#f6f2e8; --ink:#28232a;
+  --muted:#625960; --rule:#bcb3ad; --pale:#f6f2e8;
+  font-family:Arial,Helvetica,sans-serif; color-scheme:dark;
+  background:var(--oxide); color:var(--paper);
+}
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; min-height:100dvh }
+button { font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button:focus-visible,a:focus-visible { outline:3px solid #fff; outline-offset:3px }
+button:disabled { opacity:.65; cursor:wait }
+.shell { width:100%; max-width:580px; margin-inline:auto; padding:24px 20px 20px }
+.paper { width:100%; background:var(--paper); color:var(--ink); padding:24px 26px 18px;
+  box-shadow:0 3px 8px #37120d30; position:relative; overflow-wrap:break-word }
+.brand { display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  color:var(--oxide); font-size:12px; font-weight:700; letter-spacing:.045em;
+  line-height:1.35; margin:0 0 8px }
+.brand .progress { font-size:11px; font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:0; flex:none }
+.meta { display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  font-size:11px; letter-spacing:.035em; font-weight:600; color:var(--muted);
+  border-bottom:1px solid var(--rule); padding-bottom:10px }
+.code { white-space:nowrap; letter-spacing:.02em; flex:none }
+h1 { font-size:25px; line-height:1.22; letter-spacing:-.022em; margin:13px 0 12px; font-weight:700 }
+.fields { display:grid; gap:8px; margin:0; padding:0 }
+.field { display:flex; justify-content:space-between; align-items:baseline; gap:14px; font-size:15px; line-height:1.4 }
+.field dt { color:var(--muted); flex:1 1 auto; min-width:0 }
+.field dd { margin:0; text-align:right; font-weight:600; flex:0 1 auto; max-width:48%; min-width:0 }
+.evidence { margin-top:12px; padding-top:12px; border-top:1px solid var(--rule); font-size:16px; line-height:1.45 }
+.evidence p { margin:0; white-space:pre-line }
+.evidence .label { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.05em; margin-bottom:6px; text-transform:uppercase }
+.no-fields .evidence { border-top:0; padding-top:0; margin-top:0 }
+.determination { border-top:1px solid var(--rule); margin-top:13px; padding-top:12px }
+.pending { border:1px solid var(--rule); text-align:center; padding:15px 6px; color:var(--muted); font-size:11px; letter-spacing:.06em; font-weight:600; line-height:1.35 }
+.stamp { display:table; max-width:100%; border:2px solid var(--oxide); color:var(--oxide);
+  font-size:26px; font-weight:800; letter-spacing:.065em; line-height:1.12; padding:6px 16px;
+  box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--oxide);
+  margin:3px auto 12px; transform:rotate(-3deg); text-align:center }
+.stamp.appear { animation:imprint .16s ease-out both }
+@keyframes imprint { 0%{transform:rotate(-5deg) scale(1.11);opacity:.2} 100%{transform:rotate(-3deg) scale(1);opacity:1} }
+@media(prefers-reduced-motion:reduce){.stamp.appear{animation:none}}
+.ruling { font-size:16px; line-height:1.45; margin:0 }
+.paperfoot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:13px;
+  font-size:11px; color:var(--muted); letter-spacing:.025em }
+.barcode { display:block; width:112px; height:22px; max-width:40%; fill:var(--ink) }
+.paperfoot .origin { white-space:nowrap }
+.controls { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px }
+.controls button { border:1px solid var(--paper); border-radius:4px; background:var(--paper); color:var(--oxide);
+  min-height:48px; padding:10px 8px; font-weight:700; font-size:15px; line-height:1.2 }
+.controls.completed { grid-template-columns:minmax(0,1fr) }
+.controls .stampbutton { display:flex; align-items:center; justify-content:center; gap:8px; letter-spacing:.045em; box-shadow:0 2px 0 #572017 }
+.stampbutton svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.controls button:active { transform:translateY(1px) }
+.final { color:var(--pale); font-size:11px; letter-spacing:.035em; text-align:center; margin:8px 0 0; font-weight:600; line-height:1.4 }
+.home { margin:18px auto 0; text-align:center; font-size:12px; color:#f1e2da }
+.home a { color:inherit; text-decoration:none }
+.embedded .home,[data-browse-opening] .home { display:none }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.noscript { padding:1rem; background:var(--paper); color:var(--ink) }
+@media(max-width:440px) {
+  .shell { padding:14px 10px 12px }
+  .paper { padding:17px 16px 13px }
+  .brand { font-size:11px; letter-spacing:.035em; gap:7px }
+  h1 { font-size:22px; margin:11px 0 10px }
+  .field { font-size:14.5px; gap:10px }
+  .fields { gap:6px }
+  .evidence,.ruling { font-size:15px; line-height:1.4 }
+  .stamp { font-size:24px }
+  .controls button { min-height:46px; font-size:14px }
+  .paperfoot { font-size:10.5px }
+}
+/* Short embedded view: reclaim spacing only; preserve full text and touch targets. */
+@media(max-width:440px) and (max-height:560px) {
+  .shell { padding:8px 8px 8px }
+  .paper { padding:12px 16px 8px }
+  .brand { margin-bottom:6px }
+  .meta { padding-bottom:7px }
+  h1 { margin:9px 0 8px }
+  .fields { gap:5px }
+  .evidence { margin-top:8px; padding-top:8px }
+  .determination { margin-top:8px; padding-top:9px }
+  .stamp { margin:2px auto 7px; padding:5px 14px }
+  .paperfoot { margin-top:7px }
+  .controls { margin-top:8px; gap:9px }
+  .controls button { min-height:46px }
+  .pending { padding:12px 5px }
+  .final { margin-top:6px }
+}
+
+.brand {color:var(--paper);margin:0 0 10px;}
+.paperfoot {display:flex;justify-content:center;margin-top:12px;padding:4px 0 3px;}
+.barcode {width:88%;max-width:88%;height:32px;}
+@media(max-width:440px) and (max-height:560px){.brand{margin-bottom:8px}.paperfoot{margin-top:8px;padding:3px 0 2px}.barcode{height:30px}}
+/* The two longer documents use smaller inter-section gaps at short heights.
+   Keep the approved typography, barcode and tap targets intact. */
+@media(max-width:440px) and (max-height:560px) {
+  .shell.long-case {padding-block:6px}
+  .long-case .brand {margin-bottom:6px}
+  .long-case .paper {padding-block:10px 8px}
+  .long-case .meta {padding-bottom:6px}
+  .long-case h1 {margin:7px 0}
+  .long-case .fields {gap:4px}
+  .long-case .evidence {margin-top:7px;padding-top:7px}
+  .long-case .determination {margin-top:6px;padding-top:7px}
+  .long-case .stamp {margin-bottom:5px}
+  .long-case .paperfoot {margin-top:6px}
+  .long-case .controls {margin-top:7px}
+  .long-case .final {margin-top:4px}
+}
+</style>
+</head>
+<body>
+<main class="shell" aria-label="Bureau of Interior Conditions adjudication">
+<div class="brand" id="brand"></div>
+<article class="paper" id="document" aria-labelledby="complaint"></article>
+<div class="controls" id="controls" aria-label="Issue a determination"></div>
+<p class="final" id="final" hidden>NO FURTHER CASES AWAITING REVIEW</p>
+<p class="home"><a href="https://ajin.im/" target="_self">made by ajin.im</a></p>
+<noscript><p class="noscript">This interactive piece requires JavaScript.</p></noscript>
+</main>
+<script>
+'use strict';
+if(window.self!==window.top)document.documentElement.classList.add('embedded');
+const CASES=[
+{id:'SRC-4781',title:'Husband is sneezing wrong.',fields:[['Complainant','Wife'],['Duration','Entire marriage'],['Frequency','Every sneeze']],label:'Previous intervention',detail:'Wife demonstrated correct sneeze. Husband laughed.',up:'Sneezing may continue. Technique requires correction.',down:'No grounds for compulsory sneeze retraining.'},
+{id:'OPS-0049',title:'Failure to lick yogurt lid.',fields:[['Yogurt remaining on lid','Yes'],['Noticed by consumer','Yes'],['Lid','Discarded']],label:'',detail:'',up:'Yogurt on the lid is included in the purchase price.',down:'Licking of packaging remains optional.'},
+{id:'OPS-0057',title:'Persistent leg shaking in adjacent seating.',fields:[['Source','Adjacent occupant'],['Area affected','Peripheral vision']],label:'',detail:'Complainant is unable to disregard the movement without looking elsewhere.',up:'Complainant should not be required to change their field of vision.',down:'Seated occupants are under no general obligation to remain still.'},
+{id:'SRC-4787',title:'Opinion requested after decision had been made.',fields:[],label:'Exchange on record',detail:'“What should we have for dinner?”\n“Pasta.”\n“Or we could do curry.”\n\nCurry ingredients had already been purchased.',up:'Question reclassified as notification of dinner.',down:'Purchase of ingredients does not constitute a binding dinner decision.'},
+{id:'SRC-4779',title:'Communication in marriage requires improvement.',fields:[['Complainant','Wife'],['Conversation initiated by','Husband']],label:'',detail:'While husband was speaking, wife was mentally devising a plan to improve communication in the marriage. When asked what he had said, wife could not answer.',up:'Communication failure confirmed. Corrective notice issued to complainant.',down:'Husband\'s communication could not be assessed because complainant did not listen to it.'},
+{id:'OPS-0052',title:'Knowing better and doing worse.',fields:[['Correct course of action identified','Yes'],['Consequences anticipated','Yes'],['Own advice followed','No']],label:'',detail:'Complainant correctly predicted the consequences, proceeded anyway, and was proved right.',up:'Correct judgment established. Failure to comply confirmed.',down:'Complainant was adequately warned by complainant.'}
+];
+const $=id=>document.getElementById(id);
+let index=0, verdict=null;
+const svgNS='http://www.w3.org/2000/svg';
+function elem(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+// Case-specific decorative record marks; not presented as a scannable barcode.
+function bars(id){let seed=Array.from(id).reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,17),x=1,out=[];while(x<97){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let w=1+(seed%3);out.push([x,w]);x+=w+1+((seed>>>8)%2)}return out}
+function barcode(id){const s=document.createElementNS(svgNS,'svg');s.setAttribute('viewBox','0 0 100 14');s.setAttribute('preserveAspectRatio','none');s.setAttribute('aria-hidden','true');s.classList.add('barcode');for(const [x,w] of bars(id)){const r=document.createElementNS(svgNS,'rect');for(const [k,v] of Object.entries({x,y:0,width:w,height:14}))r.setAttribute(k,v);s.append(r)}return s}
+function render(animate=false,focus=false){const c=CASES[index],p=$('document');document.querySelector('.shell').classList.toggle('long-case',index>=4);p.replaceChildren();p.classList.toggle('no-fields',!c.fields.length);$('final').hidden=!(verdict&&index===CASES.length-1);
+const brand=$('brand');brand.replaceChildren(elem('span','','BUREAU OF INTERIOR CONDITIONS'),elem('span','progress',String(index+1).padStart(2,'0')+' / 06'));const meta=elem('div','meta');meta.append(elem('span','',verdict?'OFFICIAL DETERMINATION':'GRIEVANCE FOR REVIEW'),elem('span','code',c.id));p.append(meta);const h=elem('h1','',c.title);h.id='complaint';h.tabIndex=-1;p.append(h);
+if(c.fields.length){const dl=elem('dl','fields');for(const [a,b] of c.fields){const row=elem('div','field');row.append(elem('dt','',a),elem('dd','',b));dl.append(row)}p.append(dl)}
+if(c.detail){const e=elem('section','evidence');if(c.label)e.append(elem('p','label',c.label));e.append(elem('p','',c.detail));p.append(e)}
+const d=elem('section','determination');if(verdict){const s=elem('div','stamp'+(animate?' appear':''),verdict==='up'?'UPHELD':'DISMISSED');s.id='stamp';s.tabIndex=-1;d.append(s,elem('p','ruling',c[verdict]));}else d.append(elem('div','pending','AWAITING DETERMINATION'));p.append(d);
+const foot=elem('div','paperfoot');foot.append(barcode(c.id));p.append(foot);
+const controls=$('controls');controls.replaceChildren();controls.classList.toggle('completed',!!verdict);controls.setAttribute('aria-label',verdict?'Completed determination':'Issue a determination');
+if(!verdict){for(const [v,label] of [['up','UPHOLD'],['down','DISMISS']]){const b=elem('button','stampbutton',label);b.type='button';b.id=v;const s=document.createElementNS(svgNS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const path=document.createElementNS(svgNS,'path');path.setAttribute('d','M5 21h14M6 16v-3c0-1 1-2 2-2h2V5a2 2 0 0 1 4 0v6h2c1 0 2 1 2 2v3ZM4 16h16v3H4z');s.append(path);b.prepend(s);b.onclick=()=>{verdict=v;render(true,true)};controls.append(b)}}else{const next=elem('button','',index===CASES.length-1?'Review again':'Next case');next.id='next';next.type='button';next.onclick=()=>{index=index===CASES.length-1?0:index+1;verdict=null;render(false,true);window.scrollTo(0,0)};controls.append(next); }
+if(focus){const el=verdict?$('stamp'):h;el.focus({preventScroll:true})}}
+
+render();
+</script>
+</body></html>
