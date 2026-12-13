@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "english-fluency",
+      "title": "English Fluency",
+      "published_date": "2026-12-13",
+      "image": "/assets/paper/pieces/english-fluency.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Black-and-gold English Fluency warning label. Known side effects: reduced enjoyment of songs previously enjoyed phonetically; exposure to comment sections in full semantic detail; unintended comprehension of American domestic politics; discovering what your favourite T-shirt actually says. Previously harmless background noise may become intelligible. Selective comprehension is not supported.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "decision-storage-system",
       "title": "Decision Storage System",
       "published_date": "2026-12-12",
