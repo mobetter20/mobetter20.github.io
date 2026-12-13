@@ -1,90 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apparatus 4795 · Observatory of Behavioral Mechanics</title>
-<meta name="description" content="Why doesn't an apology undo it? An interactive apparatus from the Observatory of Behavioral Mechanics: the failure of a strained bond to recover its prior state, treated as a hysteresis system.">
-<meta name="theme-color" content="#0B1322">
-<!-- TODO: replace with an OBM mark; reuses BIC favicon for now -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Why doesn't an apology undo it? A comparative relational load test from the Observatory of Behavioral Mechanics.">
+<meta name="theme-color" content="#172522">
+<title>Why doesn't an apology undo it?</title>
+<style>
+:root{color-scheme:dark;--housing:#172522;--field:#101d19;--ink:#e8eee5;--muted:#b0c3b5;--rule:#40574a;--member:#b6c9b0;--amber:#e4ad68;--accent:#a8c3a9}
+*{box-sizing:border-box}html{background:var(--housing);color:var(--ink);-webkit-text-size-adjust:100%}body{margin:0;font:14px/1.4 Arial,Helvetica,sans-serif}main{max-width:540px;margin:0 auto;padding:8px 12px 8px}.mast{font-size:10px;letter-spacing:.55px;color:var(--muted);margin:0 0 6px;line-height:1.3}h1{font-size:25px;line-height:1.11;font-weight:500;letter-spacing:-.65px;margin:0 0 7px;max-width:24ch;text-wrap:balance}.intro{margin:0 0 10px;color:#d4e0d3;font-size:14px;line-height:1.4;max-width:46ch}.testhead{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--rule);padding:4px 0;color:var(--muted);font-size:10px;letter-spacing:.6px}.field{background:var(--field);border:1px solid var(--rule);border-radius:2px;overflow:hidden}.diagram{display:block;width:100%;height:auto}.results{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 7px;gap:10px}.results>div{padding:0 3px}.results>div+div{border-left:1px solid var(--rule);padding-left:12px}.loadline{display:flex;align-items:center;justify-content:space-between;gap:4px}.label{font-size:11px;color:var(--muted);line-height:1.25}.value{font:500 22px/1.2 ui-monospace,Consolas,monospace;letter-spacing:-.5px;margin:1px 0 2px}.resulttext{font-size:13px;line-height:1.22;color:var(--muted)}.changed{color:var(--amber)}button{display:block;width:100%;min-height:44px;background:var(--accent);color:var(--housing);border:0;border-radius:3px;font:600 14px Arial,sans-serif;cursor:pointer;touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}button:disabled{cursor:default;opacity:.7}button.replay{background:transparent;border:1px solid #779785;color:var(--ink)}.finding{margin-top:6px;padding-top:5px;border-top:1px solid var(--rule)}.finding h2{font-weight:500;color:var(--muted);font-size:10px;letter-spacing:.8px;margin:0 0 4px}.finding p{margin:0 0 5px;font-size:14px;line-height:1.36}.finding p:last-child{color:var(--muted);font-size:13px;line-height:1.35;margin:0}[hidden]{display:none!important}details{margin-top:9px;color:var(--muted);font-size:12px;line-height:1.5}summary{cursor:pointer;min-height:44px;padding:9px 0}details p{margin:0 0 8px}@media(min-width:480px){main{padding:16px 18px}h1{font-size:30px}.intro{font-size:15px}.diagram{max-height:285px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="obm.css">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; form-action &apos;none&apos;"><link rel="stylesheet" href="/browse/original/world/ui/world-arrival.css"><script defer src="/browse/original/world/ui/world-arrival.js"></script></head>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+</head>
 <body>
-<main class="obm-page">
-
-  <header class="obm-masthead">
-    <span>observatory of behavioral mechanics</span>
-    <span class="sep">·</span>
-    <span>apparatus 4795 · loading and return</span>
-  </header>
-
-  <h1 class="obm-question">Why doesn't an apology undo it?</h1>
-  <p class="obm-designation">What a strained bond keeps after the strain is lifted.</p>
-
-  <p class="obm-framing">We expect a bond to recover once the strain is lifted. After an apology, we expect it to go back to the way it was. Below, a single bond is held bent under a load. Remove the load and watch whether it returns to where it began.</p>
-
-  <figure class="obm-figure" data-apparatus aria-label="Interactive apparatus 4795: a bond held bent under a load, beside a plot of its loading and return">
-    <script type="application/json" class="obm-config">
-    {
-      "type": "hysteresis",
-      "member": { "label": "the bond", "rgb": "77,169,255" },
-      "residual": { "label": "what remains", "rgb": "242,180,90" },
-      "physics": { "E": 2.5, "yield": 0.35, "H": 0.85, "loadDefault": 1.0, "loadMin": 0.1, "loadMax": 1.0 },
-      "loadLabel": "applied load",
-      "button": "remove the load",
-      "method": "the load comes off on its own. watch whether it springs all the way back.",
-      "initialTrans": "The bond is held bent under the load. Remove it and watch it return.",
-      "translations": {
-        "heldElastic": "The bond is held under a light strain. Remove it and watch it return.",
-        "removing": "The load is coming off. The bond is springing back.",
-        "residual": "<b>The load is gone, but the bond did not come all the way back.</b> The gap that is left is what the strain set.",
-        "recovered": "<b>The bond has recovered completely.</b> Within this range, the strain leaves no trace."
-      },
-      "axisX": "deformation",
-      "axisY": "load",
-      "canvasBg": "#0A1322",
-      "canvasAria": "A bond is held bent under a load, shown beside a plot of load against deformation. When the load is removed the bond springs back toward where it began but, past a certain load, stops short, leaving a residual gap. Below that load it returns completely and nothing remains."
-    }
-    </script>
-  </figure>
-
-  <section>
-    <div class="obm-slab">finding</div>
-    <p class="obm-finding">A small strain fades, and the bond goes back to what it was. A larger one moves it past the point it can come back from, and that part stays. An apology lifts the strain, but it cannot reach what has already set. When the argument is over the bond is still there. It just holds a slightly different shape than before.</p>
-  </section>
-
-  <section>
-    <div class="obm-slab">limitations</div>
-    <p class="obm-limit">One observation falls outside the apparatus. Subjects shown the residual set accepted the measurement, then asked whether what remains is damage or simply the new shape of the thing. The apparatus can measure how large the set is. Whether it is damage or a new shape is not something it can weigh, and that question is reserved for future work.</p>
-  </section>
-
-  <details class="obm-filing">
-    <summary>complete findings · method · field data (n = 284) · discussion</summary>
-    <div class="body">
-      <h3>abstract</h3>
-      <p>A bond subjected to strain is commonly expected to return to its prior condition once the strain is withdrawn. Measurement of 284 reconciliations following a contested event indicates that, above a threshold load, the post-reconciliation state does not coincide with the pre-strain state. The residual offset, not the magnitude of the strain itself, predicts the bond's later behavior.</p>
-
-      <h3>method</h3>
-      <p>Each bond was measured at three points: at rest (pre-strain), at peak (under load), and at recovery (after the strain was fully removed). Load was operationalized as the magnitude of the contested event; deformation, as the change in baseline conduct: warmth, openness, and the default assumption of good faith.</p>
-
-      <h3>results</h3>
-      <p>Below a threshold load, recovery coincided with rest: full elastic return, no residual. Above the threshold, recovery settled at a stable offset from rest; the offset persisted across the observation window, and its magnitude scaled with the load applied beyond the limit. In all such cases, the path from peak back to recovery did not retrace the path from rest to peak.</p>
-
-      <h3>discussion</h3>
-      <p>The bond is path-dependent. Reconciliation removes the load; it cannot remove the set. The familiar report that things &ldquo;returned to normal&rdquo; describes the removal of the load, not the recovery of the state. What is experienced afterward as residual tension is, mechanically, a real and stable change in the bond's resting configuration.</p>
-
-      <h3>limitations</h3>
-      <p>The apparatus measures the magnitude and persistence of the set. It does not measure whether the set is injury or adaptation. That question is reserved for future work.</p>
-    </div>
-  </details>
-
-  <footer class="obm-foot">
-    <span>fig. 1 · interactive</span>
-    <span>observatory of behavioral mechanics · apparatus 4795</span>
-  </footer>
-
+<main>
+<header>
+<p class="mast">OBSERVATORY OF BEHAVIORAL MECHANICS</p>
+<h1>Why doesn't an apology undo it?</h1>
+<p class="intro">The disagreement is resolved, yet the relationship feels different.</p>
+</header>
+<div class="testhead"><span>RELATIONAL LOAD TEST</span><span>4795</span></div>
+<div class="field">
+<svg class="diagram" viewBox="0 0 320 192" role="img" aria-label="Two identical flexible specimens under different lateral loads. The lighter load is below the elastic limit; the heavier load is above it." id="diagram">
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#688171" stroke-opacity=".12" stroke-width=".65" fill="none"/></pattern>
+</defs>
+<rect width="320" height="192" fill="url(#grid)"/>
+<path d="M160 8V184" stroke="#40574a" stroke-width="1"/>
+<g id="specimens"></g>
+</svg>
+</div>
+<div class="results" id="results" aria-live="off">
+<div><div class="loadline"><div class="label">Applied load</div><div class="value" id="loadA">Light</div></div><div class="resulttext" id="stateA">Under load</div></div>
+<div><div class="loadline"><div class="label">Applied load</div><div class="value" id="loadB">Heavy</div></div><div class="resulttext" id="stateB">Under load</div></div>
+</div>
+<button id="release">Remove both loads</button>
+<section class="finding" id="finding" hidden aria-live="polite">
+<h2>FINDING · RELATIONAL LOAD TEST 4795</h2>
+<p>Both loads have been removed. One specimen retains a different resting shape.</p>
+<p>Whether this constitutes damage or simply a new shape is beyond the scope of this apparatus.</p>
+</section>
+<details><summary>Test method</summary>
+<p>Identical idealized specimens, with normalized peak loads of 0.25 and 0.85. The load–deformation model has elastic stiffness 2.5, yield load 0.35 and post-yield slope 0.85. Unloading follows the elastic slope. Specimen A returns to zero deformation; specimen B retains a residual set.</p>
+<p>The model illustrates elastic and plastic deformation. The drawn members are schematic; their geometry and release duration are not calibrated to a specific physical material. The analogy is about how relationships can feel after reconciliation. It is not a psychological measurement or a claim that relational change is permanent.</p>
+</details>
 </main>
-<script src="apparatus.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const E=2.5,Y=.35,H=.85,peaks=[.25,.85];
+const deform=l=>l<=Y?l/E:Y/E+(l-Y)/H;
+const scale=66/deform(peaks[1]);
+const base=161,top=41,L=base-top;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let state='loaded',frame=0;
+const lerp=(a,b,t)=>a+(b-a)*t;
+// Cubic schematic, with approximately conserved centreline length.
+function geometry(d){
+  const dx=scale*d;
+  // For a cubic deflection shape x(s)=dx*(1.5s²-0.5s³),
+  // choose the vertical projection so the curve has its original arc length.
+  function arc(h){let length=0;for(let i=0;i<32;i++){let s=(i+.5)/32;length+=Math.hypot(dx*(3*s-1.5*s*s),h)/32}return length}
+  let lo=0,hi=L;
+  for(let i=0;i<20;i++){let mid=(lo+hi)/2;if(arc(mid)>L)hi=mid;else lo=mid}
+  const h=(lo+hi)/2;
+  return {dx,ty:base-h,c1:base-h/3,c2:base-2*h/3};
+}
+function render(fraction){
+ const finished=state==='released';
+ $('specimens').innerHTML=peaks.map((peak,i)=>{
+   let force=peak*fraction,def=deform(peak)-(peak-force)/E;
+   const {dx,ty,c1,c2}=geometry(Math.max(0,def));
+   const x=42,tx=x+dx;
+   const path=`M${x} ${base}C${x} ${c1.toFixed(2)} ${(x+dx*.5).toFixed(2)} ${c2.toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)}`;
+   // Reverse of the same Bézier, closing a region against the original centreline.
+   const wedge=`M${x} ${base}V${ty.toFixed(2)}H${tx.toFixed(2)}C${(x+dx*.5).toFixed(2)} ${c2.toFixed(2)} ${x} ${c1.toFixed(2)} ${x} ${base}Z`;
+   const arrowStart=tx+5,arrowEnd=arrowStart+lerp(0,i?28:20,fraction);
+   const arrow=fraction>.035?`<g fill="none" stroke="#e4ad68" stroke-width="1.6" opacity="${Math.min(1,fraction*3)}"><path d="M${arrowStart} ${ty}H${arrowEnd}m-5 -4l5 4 -5 4"/></g><text x="${(arrowStart+arrowEnd)/2}" y="${ty-9}" font-size="10" fill="#e4ad68" text-anchor="middle">${i?'Heavy load':'Light load'}</text>`:'';
+   const marker=finished&&i===1?`<path d="M${x} 32V${top}M${tx} 32V${ty}M${x} 32H${tx}M${x} 28V36M${tx} 28V36" stroke="#e4ad68" stroke-width=".9" fill="none"/><text x="${(x+tx)/2}" y="25" font-size="10" fill="#e4ad68" text-anchor="middle">Residual set</text>`:'';
+   return `<g transform="translate(${i*160} 0)"><text x="12" y="15" fill="#b0c3b5" font-size="11">Specimen ${i?'B':'A'}</text><path d="M${x} ${top}V${base}" stroke="#809f8a" stroke-width="1" stroke-dasharray="4 4"/><circle cx="${x}" cy="${top}" r="3" fill="none" stroke="#809f8a"/>${finished&&i===1?`<path d="${wedge}" fill="#d89b4f" fill-opacity=".13"/>`:''}<path d="${path}" stroke="#b6c9b0" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="21" y="160" width="42" height="12" fill="#506d5d" stroke="#a8c3a9" stroke-width="1"/>${[0,1,2,3,4].map(n=>`<path d="M${24+n*9} 173l-5 6" stroke="#809f8a" stroke-width="1"/>`).join('')}${arrow}${marker}</g>`;
+ }).join('');
+ if(state==='unloading'){
+   $('loadA').textContent=(peaks[0]*fraction).toFixed(2);$('loadB').textContent=(peaks[1]*fraction).toFixed(2);
+ }
+}
+function finish(){
+ state='released';frame=0;render(0);
+ document.querySelector('.intro').hidden=true;
+ document.querySelector('.testhead').hidden=true;
+ $('loadA').textContent='0';$('loadB').textContent='0';
+ $('stateA').textContent='Full recovery';$('stateB').textContent='Residual deformation';$('stateB').classList.add('changed');
+ $('finding').hidden=false;
+ $('release').textContent='Repeat test';$('release').classList.add('replay');$('release').disabled=false;
+ $('diagram').setAttribute('aria-label','Both applied loads are zero. Specimen A returns to its original upright shape. Specimen B retains a visible residual bend.');
+}
+function reset(){
+ if(frame)cancelAnimationFrame(frame);frame=0;state='loaded';render(1);
+ document.querySelector('.intro').hidden=false;
+ document.querySelector('.testhead').hidden=false;
+ $('loadA').textContent='Light';$('loadB').textContent='Heavy';$('stateA').textContent=$('stateB').textContent='Under load';$('stateB').classList.remove('changed');
+ $('finding').hidden=true;$('release').textContent='Remove both loads';$('release').disabled=false;$('release').classList.remove('replay');
+ $('diagram').setAttribute('aria-label','Two identical flexible specimens under different lateral loads. The lighter load is below the elastic limit; the heavier load is above it.');
+}
+$('release').addEventListener('click',()=>{
+ if(state==='released'){reset();return}
+ if(state!=='loaded')return;
+ state='unloading';$('release').textContent='Removing loads…';$('release').disabled=true;$('stateA').textContent=$('stateB').textContent='Unloading';
+ if(reduced.matches){finish();return}
+ const start=performance.now(),duration=1150;
+ function tick(now){const t=Math.min(1,Math.max(0,(now-start)/duration));const f=1-t*t*(3-2*t);if(t>=1){finish()}else{render(f);frame=requestAnimationFrame(tick)}}
+ frame=requestAnimationFrame(tick);
+});
+reset();
+})();
+</script>
 </body>
 </html>
