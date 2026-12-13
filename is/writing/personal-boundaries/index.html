@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Boundaries</title>
+<meta name="description" content="A settings panel for managing access to your personal life.">
+<link rel="canonical" href="https://ajin.im/is/writing/personal-boundaries/">
+<meta property="og:title" content="Personal Boundaries">
+<meta property="og:description" content="A settings panel for managing access to your personal life.">
+<meta property="og:url" content="https://ajin.im/is/writing/personal-boundaries/">
+
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#363636;--ink:#ededed;--muted:#aaa;--accent:#D9C58A;--danger:#E16B65}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:grid;place-items:center;padding:16px;min-height:100svh}main{width:100%;max-width:440px;background:var(--panel);border:1px solid #414141;border-radius:14px;padding:20px;}
+h1{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:0 0 5px}header p{font-size:14px;color:var(--muted);margin:0 0 15px} .access-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.person{min-width:0;flex:1}.name{font-size:16px;font-weight:650;display:flex;align-items:center;gap:7px;line-height:25px;margin:0 0 2px}.permission{font-size:14px;color:var(--muted);line-height:1.4}.check{flex:none;width:18px;height:18px;color:var(--muted);margin-right:5px}.mom{display:block;width:23px;height:23px;flex:none;color:#dedede}.parents .permission{color:var(--accent);font-weight:550;transition:color .15s ease}button{font:inherit;font-size:14px;font-weight:600;color:var(--danger);background:transparent;border:1px solid #71504e;border-radius:8px;min-height:44px;min-width:76px;padding:8px 12px;cursor:pointer;touch-action:manipulation;flex:none;-webkit-tap-highlight-color:transparent}button:hover{background:#302222;border-color:#ae6662}button:active{background:#442d2c}button:focus-visible{outline:2px solid var(--danger);outline-offset:3px}.message{border-top:1px solid var(--line);padding-top:13px;min-height:77px;display:flex;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--muted)}.message.changed{color:var(--accent);transition:color .15s ease}.signature{text-align:right;color:#aaa;font-size:12px;padding-top:4px;letter-spacing:.01em}
+@media(max-width:440px){body{padding:10px}main{padding:16px}h1{font-size:22px}.access-row{padding:12px 0}}
+@media(max-width:440px) and (max-height:560px){body{padding:8px}main{padding:15px 16px}header p{margin-bottom:12px}.access-row{padding:11px 0}.message{min-height:74px;padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html[data-browse-opening] .signature{display:none}
+</style>
+</head>
+<body>
+<main aria-label="Personal Boundaries — interactive cartoon">
+<header><h1>Personal Boundaries</h1><p>Manage access to your personal life.</p></header>
+<div class="access-row"><div class="person"><div class="name">Friends</div><div class="permission">Selected access</div></div><svg class="check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+<div class="access-row"><div class="person"><div class="name">Colleagues</div><div class="permission">Public profile only</div></div><svg class="check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+<div class="access-row parents"><div class="person"><div class="name">Parents <svg class="mom" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 20 C1 19 1 13 5 11 C2 6 7 3 11 5 C13 0 20 1 22 5 C28 3 31 9 27 12 C32 16 29 21 25 22"/><path d="M7 14 Q7 29 16 29 Q26 29 26 14"/><path d="M7 14 Q13 15 16 9 Q18 14 26 14"/><path d="M13 23 Q16 26 19 23"/></g><circle cx="12" cy="19" r="1.3" fill="currentColor"/><circle cx="20" cy="19" r="1.3" fill="currentColor"/></svg></div><div class="permission" id="level" aria-live="polite">Legacy access</div></div><button id="revoke" type="button">Revoke</button></div>
+<div class="message" id="message" role="status" aria-live="polite" aria-atomic="true">Some permissions predate your privacy settings.</div>
+<footer class="signature">ajin.im</footer>
+</main>
+<script>
+(()=>{
+ const levels=['Legacy access','Privileged access','Administrator','Root access','Original account creator'];
+ const colors=['#D9C58A','#E5BC70','#E4AA60','#E69B55','#E88C50'];
+ const messages=['Original permissions restored. Retrospective privacy is not supported.','Unable to revoke access.','Insufficient permissions.','Access predates account ownership.','Previously acquired information cannot be withdrawn.'];
+ let attempt=0;
+ const panel=document.querySelector('main'),level=document.getElementById('level'),message=document.getElementById('message');
+ document.getElementById('revoke').addEventListener('click',()=>{
+   attempt=(attempt+1)%levels.length;
+   panel.style.setProperty('--accent',colors[attempt]);
+   level.textContent=levels[attempt];
+   message.textContent=messages[attempt];
+   message.classList.add('changed');
+ });
+})();
+</script>
+</body>
+</html>

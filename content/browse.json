@@ -8,6 +8,7 @@
     "the-shape-of-us",
     "bic-adjudication",
     "take-out-earbud",
+    "personal-boundaries",
     "shelf-life",
     "felt-time",
     "little-moon",
@@ -134,6 +135,15 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "personal-boundaries": {
+      "title": "Personal Boundaries",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-13",
+      "url": "/is/writing/personal-boundaries/",
+      "frame": "/is/writing/personal-boundaries/",
+      "share_description": "A settings panel for managing access to your personal life."
     },
     "take-out-earbud": {
       "title": "Take Out Earbud",
