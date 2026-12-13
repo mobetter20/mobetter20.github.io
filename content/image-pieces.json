@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "the-occlusion-effect",
+      "title": "The Occlusion Effect",
+      "published_date": "2026-12-13",
+      "image": "/assets/paper/pieces/the-occlusion-effect.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "A person eats an almond in headphones. Inside their head, a construction worker jackhammers a giant almond. Caption: Eating an almond with headphones on.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "home-improvement",
       "title": "Home Improvement",
       "published_date": "2026-12-13",
