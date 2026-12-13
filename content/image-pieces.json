@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "home-improvement",
+      "title": "Home Improvement",
+      "published_date": "2026-12-13",
+      "image": "/assets/paper/pieces/home-improvement.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Home Improvement is crossed out and replaced by Decay Management. A cracked house is hooked up to an IV bag labeled “Life Savings.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "english-fluency",
       "title": "English Fluency",
       "published_date": "2026-12-13",
