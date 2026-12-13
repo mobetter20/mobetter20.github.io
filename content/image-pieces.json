@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "portrait-by-ear",
+      "title": "Portrait by Ear",
+      "published_date": "2026-12-13",
+      "image": "/assets/paper/pieces/portrait-by-ear.webp",
+      "width": 1086,
+      "height": 1448,
+      "alt": "An engraved-looking profile made of noises: taps, thuds, creaks, stomps, a scrape, murmurs, laughter, a flush, clicks and a shuffle. Caption: Portrait of My Upstairs Neighbour.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "the-occlusion-effect",
       "title": "The Occlusion Effect",
       "published_date": "2026-12-13",
