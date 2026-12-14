@@ -10,145 +10,426 @@
 <meta property="og:description" content="Someone has started talking to you. When do you take out your earbud?">
 <meta property="og:url" content="https://ajin.im/is/writing/take-out-earbud/">
 <style>
-*{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:#191919}
-.piece{max-width:390px;margin:auto;background:#fff;color:#191919;padding:18px 12px 14px;border-radius:8px;text-align:center;font-family:Arial,sans-serif}
-.status{font-size:18px;font-weight:500;line-height:1.4;height:52px;display:flex;align-items:center;justify-content:center;margin:0 8px 10px}
-.earbud-button{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 22px;padding:0 18px;background:transparent;border:0;color:#191919;cursor:pointer;touch-action:manipulation}
-.circle{width:94px;height:94px;display:grid;place-items:center;border:1.5px solid #252525;border-radius:50%;background:white;transition:background .15s,transform .15s}
-.earbud-button:active .circle{transform:scale(.94);background:#eee}
-.earbud-button:focus-visible{outline:2px solid #444;outline-offset:5px;border-radius:8px}
-.circle svg{width:69px;height:76px;overflow:visible}
-.action-label{font-size:15px;font-weight:600;line-height:1.4}
-#replay{display:none}
-.track{position:relative;width:100%;padding-top:16px}
-.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:44px;border-radius:5px;overflow:hidden;position:relative}
-.region{display:grid;place-items:center;background:#e7e7e7;border-right:1.5px solid white;font-size:14px;font-weight:600;white-space:nowrap}
-.region:last-of-type{border-right:0}
-.region span{visibility:hidden}
-.progress{position:absolute;left:0;top:0;height:100%;width:0%;background:#b9b9b9;pointer-events:none}
-.marker{position:absolute;left:0;top:0;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:10px solid #171717}
-.marker:before{content:'';position:absolute;width:1.5px;height:7px;background:#171717;left:-.75px;top:-17px}
-.markers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.milestone{position:relative;padding:13px 2px 0;font-size:13px;line-height:1.35;font-weight:400;color:#333}
-.milestone:before{content:'';position:absolute;left:0;top:0;width:1px;height:8px;background:#333}
-.clock{font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums;margin:18px 0 8px}
-.signature{font:italic 12px Georgia,serif;text-align:right}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@media(prefers-reduced-motion:reduce){.circle{transition:none}.earbud-button:active .circle{transform:none}}
+.signature{font:italic 12px Georgia,serif;text-align:right;max-width:510px;padding:0 12px 14px;margin:auto;box-sizing:border-box}
+.signature a{color:inherit}
 html[data-browse-opening] .signature{display:none}
+.cursor-interaction{cursor:pointer}
+/* Tap on the stage so the viewer can still handle swipes across the drawing. */
+.ep-stage{touch-action:pan-y pinch-zoom}
+.ep-stage canvas{pointer-events:none}
+#ajin-earbud-reveal{color-scheme:light;--ink:#171619;--paper:#fff;--mint:#d5fadd;--lilac:#f3dcfb;font:16px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);width:100%;text-align:center;isolation:isolate;container-type:inline-size}
+#ajin-earbud-reveal *{box-sizing:border-box}
+#ajin-earbud-reveal [hidden]{display:none!important}
+#ajin-earbud-reveal .ep-paper{margin:auto;width:100%;max-width:510px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:12px;min-height:clamp(460px,calc(69cqw + 216px),568px);padding-block:50px 14px}
+#ajin-earbud-reveal .ep-caption{font-size:clamp(22px,6.7cqw,28px);line-height:1.13;letter-spacing:-.035em;font-weight:650;min-height:2.26em;display:grid;place-content:center;text-wrap:balance}
+#ajin-earbud-reveal .ep-stage{width:100%;position:relative}
+#ajin-earbud-reveal canvas{background:var(--paper);width:100%;height:auto;display:block;aspect-ratio:45/31;touch-action:manipulation}
+#ajin-earbud-reveal .ep-controls{display:flex;align-items:center;justify-content:center;min-height:60px}
+#ajin-earbud-reveal button{font:inherit;font-size:18px;font-weight:600;letter-spacing:-.02em;border:0;min-width:188px;padding:14px 24px;color:var(--paper);background:var(--ink);border-radius:40px;touch-action:manipulation;transition:transform .1s ease,background .14s ease}
+#ajin-earbud-reveal button:active{transform:scale(.96)}
+#ajin-earbud-reveal button[aria-disabled=true]{background:#eeeef0;color:#6f6e72;cursor:default;transform:none}
+#ajin-earbud-reveal[data-mode=removing] button{visibility:hidden}
+#ajin-earbud-reveal[data-mode=result] .ep-stage{width:81%;max-width:325px}
+#ajin-earbud-reveal[data-mode=result] .ep-paper{gap:8px}
+#ajin-earbud-reveal[data-mode=result] .ep-caption{font-size:clamp(19px,5.8cqw,24px);font-weight:500;letter-spacing:-.025em;display:block;min-height:0;padding-inline:8px}
+#ajin-earbud-reveal .ep-track{width:94%;max-width:400px;position:relative;padding:22px 0 5px}
+#ajin-earbud-reveal .ep-zones{display:grid;grid-template-columns:2.27fr 3.23fr 3.5fr;gap:2px;overflow:hidden;border-radius:7px}
+#ajin-earbud-reveal .ep-zones span{padding:14px 1px;display:block;font-size:clamp(14px,4.2cqw,16px);letter-spacing:-.015em;color:#625f60;background:#efefee}
+#ajin-earbud-reveal .ep-zones span[data-on]{color:var(--ink);font-weight:650;background:var(--tone)}
+#ajin-earbud-reveal .ep-zones span:nth-child(1){--tone:#bdebc9}
+#ajin-earbud-reveal .ep-zones span:nth-child(2){--tone:#f8df94}
+#ajin-earbud-reveal .ep-zones span:nth-child(3){--tone:#f0b4ae}
+#ajin-earbud-reveal .ep-marker{position:absolute;top:1px;width:15px;height:18px;transform:translateX(-50%);background:var(--ink);clip-path:polygon(40% 0,60% 0,60% 48%,100% 48%,50% 100%,0 48%,40% 48%)}
+#ajin-earbud-reveal .ep-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){#ajin-earbud-reveal button{transition:none}}
 </style>
+<noscript><style>#ajin-earbud-reveal .ep-stage,#ajin-earbud-reveal .ep-controls{display:none}</style></noscript>
 </head>
 <body>
-<main class="piece" id="earbudPiece">
-<div id="status" class="status" aria-live="polite">Someone has started talking to you.</div>
-<button class="earbud-button" id="action" type="button" aria-label="Take out earbud">
-<span class="circle">
-<svg viewBox="0 0 76 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<g id="budArt" transform="translate(38 42) rotate(20)">
-<path d="M-12 -7 C-27 -10 -27 -32 -10 -35 C7 -40 21 -29 20 -15 C19 -7 14 -2 8 1 L8 29 C8 36 4 39 -2 39 C-8 39 -11 35 -11 29 L-11 0 C-15 -1 -18 -3 -20 -7" fill="#fff" stroke="#171717" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-12 -7 Q-18 -11 -18 -19" stroke="#171717" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-<ellipse cx="11" cy="-24" rx="3" ry="7" transform="rotate(-13 11 -24)" fill="#171717"/>
-<path d="M-10 30 H7" stroke="#171717" stroke-width="1.4"/>
-<ellipse cx="-1" cy="35" rx="3.5" ry="1.1" fill="#171717"/>
-</g>
-<g id="replay" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M55 29 A22 22 0 1 0 60 45"/>
-<path d="M56 15 L56 31 L41 30"/>
-</g>
-</svg>
-</span>
-<span id="actionLabel" class="action-label">Take out earbud</span>
-</button>
-<div class="track" aria-label="Delay before removing earbud">
-<div id="marker" class="marker" aria-hidden="true"></div>
-<div class="bar">
-<div id="region0" class="region"><span>Awkward</span></div>
-<div id="region1" class="region"><span>Rude</span></div>
-<div id="region2" class="region"><span>Duplicitous</span></div>
-<div id="progress" class="progress" aria-hidden="true"></div>
-</div>
-<div class="markers">
-<div class="milestone">They start<br>talking</div>
-<div class="milestone">They finish<br>a sentence</div>
-<div class="milestone">You've already<br>nodded twice</div>
-</div>
-</div>
-<div id="clock" class="clock" aria-label="Elapsed time">0.0 s</div>
-<div class="signature">ajin.im</div>
-<div id="result" class="sr-only" role="status" aria-live="polite"></div>
-<noscript><p>This interactive cartoon requires JavaScript.</p></noscript>
+<main aria-label="Take Out Earbud" id="ajin-earbud-reveal" data-mode="ready">
+  <div class="ep-paper">
+    <div class="ep-caption" aria-live="polite" aria-atomic="true">When do you take<br>your earbud out?</div>
+    <div class="ep-stage">
+      <canvas width="1350" height="930" role="img" aria-label="You're the green character holding a phone and an earbud."></canvas>
+    </div>
+    <div class="ep-track" hidden>
+      <div class="ep-marker" aria-hidden="true"></div>
+      <div class="ep-zones"><span></span><span></span><span></span></div>
+    </div>
+    <div class="ep-controls"><button type="button" class="cursor-interaction">Play</button></div>
+    <span class="ep-description" role="status"></span>
+  </div>
+  <noscript><p>This interactive cartoon requires JavaScript.</p></noscript>
 </main>
+<footer class="signature"><a href="/" target="_self">ajin.im</a></footer>
 <script>
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id);
-let state='running',elapsed=0,last=0,raf=0,visible=false;
-const duration=9;
-const colors=['#a9c6aa','#e3c87d','#dba09a'];
-const classifications=['Awkward','Rude','Duplicitous'];
-function position(t){
- const p=Math.min(t/duration,1)*100;
- $('marker').style.left=p+'%';
- $('progress').style.width=p+'%';
- $('clock').textContent=t.toFixed(1)+' s';
-}
-function pause(){cancelAnimationFrame(raf);raf=0;last=0}
-function resume(){
- if(state==='running'&&visible&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame)}
-}
-function finish(timeout){
- state='done';pause();position(elapsed);
- const stage=elapsed<3?0:elapsed<6?1:2;
- $('progress').style.display='none';
- for(let i=0;i<3;i++){
- const r=$('region'+i);
- r.style.background=i<=stage?colors[i]:'#e7e7e7';
- r.firstElementChild.style.visibility=i<=stage?'visible':'hidden';
+const root=document.getElementById('ajin-earbud-reveal');
+const get=s=>root.querySelector(s);
+const canvas=get('canvas'), c=canvas.getContext('2d'),button=get('button'),caption=get('.ep-caption'),track=get('.ep-track'),info=get('.ep-description');
+const css=getComputedStyle(root),color=n=>css.getPropertyValue('--'+n).trim(),mint=color('mint'),ink=color('ink'),white=color('paper'),lilac=color('lilac');
+const {min,max,abs,cos,sin,PI:pi}=Math,clamp=x=>min(1,max(0,x)),radians=x=>x*pi/180;
+const mix=(x,y,k)=>x+(y-x)*k;
+const ease=(a,b,t)=>{let f=clamp((t-a)/(b-a));return f*f*(3-2*f)};
+const pulse=(t,b)=>ease(b-.065,b,t)*(1-ease(b+.045,b+.12,t));
+const blink=(...times)=>max(...times.map(b=>pulse(T,b)));
+const morph=(a,b,f)=>Array.isArray(a)?a.map((x,i)=>morph(x,b[i],f)):mix(a,b,f);
+function interpolate(poses,t=T){
+ for(let i=1;i<poses.length;i++){
+  const [a,u]=poses[i-1],[b,v]=poses[i];
+  if(t<=b)return morph(u,v,ease(a,b,t));
  }
- $('status').textContent=timeout?'You still haven’t taken it out.':'You take out your earbud.';
- $('budArt').style.display='none';
- $('replay').style.display='inline';
- $('actionLabel').textContent='Try again';
- $('action').setAttribute('aria-label','Try again');
- $('result').textContent=classifications[stage]+'. '+elapsed.toFixed(1)+' seconds.';
+ return poses[poses.length-1][1];
 }
-function frame(now){
- raf=0;
- if(state!=='running'||!visible||document.hidden)return;
- if(last)elapsed=Math.min(duration,elapsed+Math.max(0,(now-last)/1000));
- last=now;position(elapsed);
- if(elapsed>=duration){finish(true);return}
- raf=requestAnimationFrame(frame);
+const anim=(...frames)=>interpolate(frames);
+function local(x,y,a=0,k=1){c.save();c.translate(x,y);c.rotate(radians(a));c.scale(k,k)}
+function end(){c.restore()}
+function join(x,y,a){const r=radians(a);return [-79,79].map(u=>[x+u*cos(r)-94*sin(r),y+u*sin(r)+94*cos(r)-.6])}
+function path(pts,fill=null,stroke=ink,w=5){
+ c.beginPath();
+ pts.forEach((p,i)=>{switch(p.length){
+  case 0:c.closePath();break;
+  case 2:if(i)c.lineTo(...p);else c.moveTo(...p);break;
+  case 4:c.quadraticCurveTo(...p);break;
+  case 6:c.bezierCurveTo(...p);break;
+ }});
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}
 }
-function reset(){
- pause();state='running';elapsed=0;
- $('status').textContent='Someone has started talking to you.';
- $('actionLabel').textContent='Take out earbud';
- $('action').setAttribute('aria-label','Take out earbud');
- $('budArt').style.display='inline';
- $('replay').style.display='none';
- $('progress').style.display='block';
- $('result').textContent='';
- for(let i=0;i<3;i++){
- const r=$('region'+i);
- r.style.background='#e7e7e7';
- r.firstElementChild.style.visibility='hidden';
+function oval(x,y,a,b=a,col=ink,theta=0){
+ c.beginPath();c.ellipse(x,y,a,b,theta,0,2*pi);c.fillStyle=col;c.fill();
+}
+function eye(x,y,b){if(b<.8)oval(x,y,4.7,max(1.2,4.85*(1-b)));else path([[x-6,y],[x-2,y+3,x+3,y+3,x+6,y-1]],null,ink,3.5)}
+let T=0,R=0,push=0,stage=0;
+function pull(x,y,a){
+ return interpolate([[.435,[x,y,a]],[.64,[140,5,14]],[.92,[132,87,-3]],[1.04,[130,82,0]]],R);
+}
+function reachForBud(rest,right){
+ const scoop=[[92,117,98,142,107,150],[116,147,124,139,133,138],[166,135,181,167,158,186],[142,203,120,212,98,207],[74,202,62,171,55,153]];
+ const up=[[86,112,92,120,100,130],[108,111,115,84,121,76],[134,48,171,59,170,89],[166,143,150,180,121,183],[100,185,77,165,56,145]];
+ const grip=[[66,92,46,99,42,99],[37,80,30,60,32,44],[34,14,78,13,84,42],[94,87,119,154,88,162],[65,168,55,145,48,121]];
+ const lift=[[66,92,44,99,40,99],[35,80,28,60,30,43],[32,13,76,12,82,41],[92,86,118,153,87,161],[64,167,54,144,46,120]];
+ const out=[[88,108,95,121,99,129],[104,96,113,65,121,43],[133,14,174,24,170,59],[164,110,149,167,121,176],[100,184,74,163,55,143]];
+ const hold=[[87,105,95,120,100,140],[108,122,115,103,130,101],[155,98,169,118,158,145],[149,169,136,196,111,197],[81,198,62,172,54,149]];
+ return interpolate([[0,rest],[.14,scoop],[.25,up],[.39,grip],[.435,lift],[.64,out],[.92,hold],[1.04,hold]],R);
+}
+function forearm(right,pp){
+ if(R<=.25||R>=.64){path([right,...pp],mint);return}
+ const cross=ease(.32,.375,R)*(1-ease(.48,.54,R));
+ if(cross>0){const k=pp[0].slice(-2);pp[4]=morph(pp[4],[65,168,k[0]+8,k[1]+30,k[0],k[1]],cross)}
+ path([right,...pp],mint,null);
+ const a=pp[0].slice(-2);
+ if(a[0]>right[0])path([right,pp[0]],null,ink,5);
+ else {
+  path([[right[0]-3,right[1]-3],[right[0]+11,120,87,135,86,161],[61,147],[48,119]],mint,null);
+  path([right,...pp],mint,null);
  }
- position(0);resume();
+ path([a,...pp.slice(1)],null,ink,5);
 }
-$('action').addEventListener('click',()=>{
- if(state==='done'){reset();return}
- if(last)elapsed=Math.min(duration,elapsed+Math.max(0,performance.now()-last)/1000);
- finish(elapsed>=duration);
-});
-document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
-if('IntersectionObserver' in window){
- new IntersectionObserver(entries=>{
- visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.75;
- visible?resume():pause();
- },{threshold:[0,.75]}).observe($('earbudPiece'));
-}else{visible=true;resume()}
+function head(col,x,y,a){
+local(x,y,a);
+path([[(-73),84],[73,84],[66,99],[(-66),99]],col,null);
+path([[(-79),94],[(-115),69,(-134),26,(-126),(-21)],[(-114),(-89),(-56),(-124),4,(-122)],[72,(-122),126,(-68),127,1],[129,45,110,73,79,94]],col);
+end();
+}
+function bud(x,y,a){
+local(x,y,a);
+path([[(-7),(-12)],[(-17),(-16),(-26),(-9),(-24),2],[(-22),12,(-16),11,(-9),11]],white,ink,3.6);
+path([[(-17),(-8)],[(-14),(-17),(-6),(-23),5,(-22)],[19,(-21),23,(-9),22,4],[21,18,21,28,20,45],[20,52,17,54,11,54],[5,54,2,52,2,47],[2,20],[1,14,(-8),17,(-15),8],[(-18),4,(-19),(-1),(-17),(-8)],[]],white,ink,4.2);
+oval((-7),(-4),4.5,8.6,ink,0.14);
+oval(13,(-10),2.8,4.6,ink,(-0.35));
+path([[3,46],[9,47,16,47,19,45]],null,ink,2.5);
+end();
+}
+function music(x,y,t,sz,r){
+let u;
+u=clamp(((T-t)/0.99));
+if(u<=0||u>=1)return;
+local((x+(u*23)),(y-(53*u)),r,(sz*min(1,(u*6),((1-u)*5))));
+oval((-4),0,6.3,4.6,ink,(-0.35));
+path([[1,0],[1,(-21)],[3,(-16),11,(-18),9,(-10)]],null,ink,3.2);
+end();
+}
+function phone(x,y){
+local(x,y,(-3));
+path([[(-34),(-41)],[(-35),(-52),(-29),(-54),(-22),(-54)],[22,(-54)],[33,(-54),35,(-49),35,(-40)],[35,29],[35,40,32,44,22,44],[(-22),44],[(-31),44,(-34),42,(-34),31],[]],white,ink,4.6);
+path([[(-21),(-42)],[19,(-42)]],null,ink,3.8);
+end();
+}
+function listener(){
+let angle,around,ba,blinkval,bx,by,doubt,down,eyeY,faceX,faceY,gaze,glance,hesitation,hx,hy,k,left,look,nod,poses,pp,px,py,q,right,settle,smile,soft,still,x,y;
+local(612,236,0,(1+(0.065*push)));
+look=ease(3.1,3.37,T);
+look=mix(look,1,ease(0,.29,R));
+nod=anim([0,0],[5.38,0],[5.52,(-0.14)],[5.75,1],[6.04,(-0.09)],[6.21,0],[7.96,0],[8.05,(-0.05)],[8.26,0.89],[8.54,0]);
+nod*=1-ease(0,.33,R);
+glance=ease(9.79,10.09,T);
+glance*=1-ease(.01,.32,R);
+still=(1-ease(8.48,8.86,T));
+down=(((look*23)+(3*nod))+(20*ease(3.58,4.35,T)));
+hx=((((-13)*look)-(13*nod))+(10*glance));
+hy=(((((4*sin((T*2.7)))*still)+(14*nod))+(4*ease(1,1.23,T)))-(4*ease(1.36,1.6,T)));
+angle=((((-3)+(1*look))-(10*nod))+(2*glance));
+[left,right]=join(hx,hy,angle);
+path([[((-95)-(5*look)),(203+down)],[((-95)-(4*look)),(226+down),(-97),232,(-96),246],[(-91),290,(-94),330,(-58),332],[(-26),335,(-22),307,(-16),265],[12,264],[22,303,29,335,59,332],[96,330,93,274,92,206],[88,159,82,124,...right]],mint);
+path([left,[((-99)-(4*look)),(176+down)],[((-95)-(5*look)),(208+down)],[45,248],[83,149],right],mint,null);
+head(mint,hx,hy,angle);
+local(hx,hy,angle);
+blinkval=blink(0.96,2.17,3.23,4.86,7.55,9.91,11.13);
+blinkval=blinkval*(1-ease(0,.1,R))+pulse(R,.41);
+faceX=anim([0,36],[0.86,38],[1.5,(-4)],[2.96,(-5)],[3.19,(-39)],[3.55,(-41)]);
+faceX+=((((-20)*look)+(6*nod))+(57*glance));
+faceX=mix(faceX,-59,ease(0,.36,R));
+if(shoulder)faceX=facingCamera();
+faceY=anim([0,23],[0.86,14],[1.57,37],[2.97,36],[3.21,(-5)],[3.34,(-4)]);
+faceY+=((21*nod)+(13*glance));
+faceY=mix(faceY,-5,ease(0,.34,R));
+hesitation=anim([0,0],[7.53,0],[7.69,1],[7.91,1],[8.03,0]);
+doubt=anim([0,0],[7.52,0],[7.87,0.66],[8.15,0.79],[8.48,1],[9.35,1],[9.87,0]);
+gaze=((7*(ease(9.64,9.73,T)-glance))+(10*hesitation));
+gaze*=1-ease(0,.16,R);
+eyeY=((faceY+(5*hesitation))-(6*nod));
+const spacing=shoulder?max(23,39-.1*abs(faceX)-.001*faceX*faceX):39-7*look+6*glance;
+eye(faceX-spacing+gaze,eyeY,blinkval);
+eye(faceX+spacing+gaze,eyeY+1-doubt,blinkval);
+smile=anim([0,0],[3.28,0],[3.49,0.92],[3.88,0.92],[4.34,0]);
+smile=mix(smile,stage===0?.53:0,ease(.02,.34,R));doubt=mix(doubt,[0,.35,.96][stage],ease(.18,.76,R));
+local((faceX+(4*doubt)),(faceY+27),((10*nod)+(12*doubt)),(1-(0.23*doubt)));
+path([[(-11),0],[(-3),((6*smile)-(2.5*doubt)),5,((6*smile)-(1.1*doubt)),12,0]],null,ink,(3.7/(1-(0.23*doubt))));
+end();
+end();
+px=((-19)-(11*look))+(shoulder?27*(1-orbit):0);
+py=(177+down);
+phone(px,py);
+path([left,[(left[0]-23),126,((-127)-(5*look)),(195+down),((-94)-(9*look)),(211+down)],[((-79)-(9*look)),(219+down),(px-34),(215+down),(px-23),(py+32)],[(px-6),(py+25),(px-9),(py+9),(px-17),(py+5)],[(px-10),(py-3),(px-22),(py-15),(px-35),(py-15)],[(px-47),(py-16),(px-53),(py-14),(px-62),(py-10)]],mint);
+bx=anim([0,130],[0.32,130],[0.85,154],[1.09,124],[1.25,119],[1.45,123]);
+by=anim([0,102],[0.32,102],[0.85,2],[1.12,0],[1.28,(-3)],[1.47,0]);
+ba=anim([0,0],[0.32,0],[0.85,18],[1.27,28],[1.48,25]);
+if(T>=1.04){
+q=radians(angle);
+around=(((121-(5*ease(1.05,1.28,T)))-(40*look))+(29*glance));
+settle=ease(1.04,1.29,T);
+bx=mix(bx,(hx+(around*cos(q))),settle);
+by=mix(by,((hy+(around*sin(q)))+4),settle);
+ba=mix(ba,(25+angle),settle);
+}
+if(R>0)[bx,by,ba]=pull(bx,by,ba);
+if(shoulder)farEar(hx,hy,angle);else bud(bx,by,ba);
+if(!R&&!shoulder)
+music(167,(-31),1.32,1.05,12);
+if(!R&&!shoulder)
+music(185,(-4),1.64,0.85,(-11));
+if(!R&&!shoulder)
+music(157,(-29),2.15,0.95,10);
+if(!R&&!shoulder)
+if(!shoulder)music(175,(-18),2.53,0.77,2);
+if(!R&&!shoulder)
+music(136,(-12),10.29,1.05,11);
+poses=[[0,[[96,110,100,128,104,149],[108,132,116,122,129,121],[151,118,166,134,159,157],[154,177,136,203,111,204],[79,206,64,178,59,155]]],[0.32,[[96,110,100,128,104,149],[108,132,116,122,129,121],[151,118,166,134,159,157],[154,177,136,203,111,204],[79,206,64,178,59,155]]],[0.85,[[91,100,100,115,105,124],[111,94,121,54,135,39],[153,19,187,35,182,62],[174,108,163,166,135,175],[105,184,78,166,60,142]]],[1.12,[[85,95,90,99,94,106],[95,86,94,63,98,48],[105,14,150,16,151,53],[154,100,156,166,127,172],[101,180,82,164,61,144]]],[1.28,[[87,100,89,99,90,99],[90,82,86,58,90,44],[96,12,141,13,143,48],[146,97,149,161,122,167],[97,174,76,158,58,142]]],[1.47,[[87,100,89,99,90,99],[90,82,86,58,90,44],[96,12,141,13,143,48],[146,97,149,161,122,167],[97,174,76,158,58,142]]],[1.77,[[94,101,101,110,107,121],[123,103,125,82,138,71],[163,48,192,73,180,103],[160,154,144,184,123,184],[98,184,74,160,62,143]]],[1.93,[[97,111,104,129,111,144],[125,140,140,126,154,126],[189,125,195,163,169,179],[148,193,126,206,101,199],[84,194,65,173,57,151]]],[2.07,[[103,121,108,147,118,163],[128,170,145,167,155,177],[177,196,159,229,132,224],[109,220,95,213,84,200],[72,186,63,168,59,152]]],[2.23,[[99,122,107,151,110,177],[114,185,118,191,119,197],[123,230,86,237,72,216],[67,209,65,199,62,190],[59,180,55,166,53,154]]],[2.55,[[98,125,109,160,108,191],[108,202,108,206,106,212],[99,243,62,238,57,209],[55,200,55,194,55,184],[55,174,55,163,52,153]]]];
+pp=interpolate(poses);
+if(T>2.23)pp[0][0]=mix(pp[0][0],right[0]+20,ease(2.23,2.55,T));
+if(.94<T && T<1.59){soft=ease(.94,1.12,T)*(1-ease(1.47,1.59,T));pp[0]=morph(pp[0],[right[0]+1,right[1],pp[1][0],94,pp[1][0],93],soft)}
+if(R>0)pp=reachForBud(pp,right);forearm(right,pp);
+end();
+}
+function speaker(){
+let articulation,b,d,emphasis,hand,hx,hy,j,l,left,length,lift1,lift2,little,progress,question,r,reach,right,s,stride,sway,syllables,t,talk,tilt,u,voice,wait,walk,x,x1,y1;
+progress=clamp((T-1.50)/1.76);
+walk=(((progress*2)*pi)*2);
+u=(1-((1-progress)**1.2));
+const approach=ease(1.67,3.36,T);
+x=mix(-122,258,u)+25*push;
+sway=((sin(walk)*11)*(1-ease(3.13,3.46,T)));
+talk=ease(2.96,3.16,T);
+local(x,139+23*approach+27*push,0,.63+.225*approach-.045*push);
+syllables=[[3.17,0.13,0.83],[3.41,0.105,0.45],[3.63,0.13,0.92],[3.88,0.11,0.59],[4.19,0.14,0.77],[4.43,0.13,0.56],[4.65,0.12,0.84],[4.9,0.11,0.49],[5.12,0.175,0.93],[6.37,0.12,0.89],[6.59,0.11,0.6],[6.86,0.145,0.97],[7.18,0.138,0.65],[7.44,0.17,1]];
+articulation=max(...syllables.map(([t,d,m])=>m*max(0,cos(min(1,abs(T-t)/d)*pi/2))))*(1-ease(.02,.27,R));
+emphasis=anim([0,0],[3.25,0],[3.64,1],[4.05,0],[4.72,0.85],[5.31,0],[6.2,0],[6.42,0.82],[6.67,0.32],[7.32,1.12],[7.74,0.79],[8.51,0.79],[8.89,0]);
+wait=ease(8.68,9.11,T);
+question=(ease(6.83,7.52,T)*(1-ease(8.62,8.97,T)));
+little=(((sin((9*T))*1.8)*talk)*(1-ease(5.16,5.33,T)));
+hy=((((((abs(sin(walk))*(-5))+little)+(4*emphasis))-(8*question))-(3*articulation))+(3*wait));
+hx=((((8+(5*talk))+little)+(7*emphasis))+(12*wait));
+tilt=((1-(6*question))+(12*wait));
+const notice=ease(.44,.85,R);tilt=mix(tilt,[2,9,14][stage],notice);hx+=notice*5;hy-=notice*7;
+lift1=(23*max(0,sin(walk)));
+lift2=(23*max(0,(-sin(walk))));
+stride=-20*cos(walk)*max(0,sin(progress*pi))**.4;
+l=((-56)+stride);
+r=(56-stride);
+hand=anim([0,0],[2.46,0],[3.05,1],[3.86,0.86],[4.35,1],[5.02,0.91],[5.47,0.04],[6.16,0.04],[6.58,0.83],[6.88,0.78],[7.31,1.16],[7.68,1.04],[8.53,1.04],[8.97,0.095]);
+hand=mix(hand,.08,ease(.14,.78,R));
+local(72,(145+hy),(((-11)+(hand*((-88)+((4*sin((8*T)))*(1-ease(7.44,7.7,T))))))+(sway*0.7)));
+reach=(72+(20*hand));
+path([[(-27),0],[(-31),33,(-28),(reach-9),(-22),(reach+3)],[(-10),(reach+29),25,(reach+27),28,(reach-2)],[32,(reach-28),25,11,23,(-6)],[16,(-39),(-24),(-41),(-27),0]],lilac);
+end();
+[left,right]=join(hx,hy,tilt);
+path([left,[(-83),127,(-91),178,(-89),221],[(-94),258,(l-46),(329-lift1),(l-4),(331-lift1)],[(l+22),(332-lift1),(l+39),(280-lift1),(-13),(264+hy)],[12,(265+hy)],[(r-38),(291-lift2),(r-35),(332-lift2),(r+4),(331-lift2)],[(r+47),(330-lift2),99,257,96,207],[95,150,88,118,...right]],lilac);
+head(lilac,hx,hy,tilt);
+local(hx,hy,tilt);
+b=blink(3.76,5.97,8.82);
+b=b*(1-ease(0,.12,R))+pulse(R,.62);
+eye(17,7,b);
+eye(93,2,b);
+if(articulation<.14){path([[48,30],[55,31-3*notice,60,31-3*notice,66,29+2*notice]],null,ink,3.7)}else{
+oval(57,30,(8+(3*sin((11*T)))),(1+(10*articulation)),ink,(-0.16));
+}
+end();
+path([left,[(-92),122,((-116)+sway),172,((-112)+sway),(201+hy)],[((-108)+sway),(230+hy),((-73)+sway),(235+hy),((-64)+sway),(207+hy)],[((-58)+sway),189,(-59),172,(-50),151]],lilac);
+voice=anim([0,0],[3.04,0],[3.16,1],[5.15,1],[5.31,0],[6.23,0],[6.33,1],[7.48,1],[7.63,0]);
+voice*=1-ease(0,.22,R); if(voice>0)for(let j=-1;j<=1;j++){
+length=((12+(articulation*10))*voice);
+x1=(143+hx);
+y1=((29+hy)+(17*j));
+path([[x1,y1],[(x1+length),(y1+((j*0.45)*length))]],null,ink,(4*voice));
+}
+end();
+}
+// Cut to just behind the approaching speaker. In this angle the earbud
+// is occluded by the listener's head. The foreground passes to the left.
+let shoulder=false, orbit=1;
+function nearSpeaker(){
+ const drift=orbit*540;
+ const step=1-ease(2.88,3.35,T);
+ const lift=sin(9*T)*4+5*sin(16*T);
+ const x=-9-step*48-drift,y=314+35*step+lift;
+ const lean=1+ease(2.94,3.34,T)*.06;
+ local(x,y,0,2.11*lean);
+ const talk=ease(2.98,3.17,T);
+ const hand=anim([2.88,0],[3.17,.77],[3.42,1],[3.8,.71],[4.16,.94],[4.6,.63]);
+ local(66,135,-19-62*hand+sin(T*10)*4);
+ path([[-28,-2],[-30,22,-27,77,-22,94],[-14,122,24,117,28,90],[29,61,27,22,24,-5],[10,-34,-20,-37,-28,-2]],lilac);
+ end();
+ path([[-80,92],[-104,135,-108,220,-101,248],[93,247],[102,169,94,121,79,92]],lilac);
+ head(lilac,0,0,0);
+ if(talk>0){
+  for(let j=-1;j<=1;j++){
+   const len=talk*(13+4*sin(20*T)+2*cos(j+T*14));
+   path([[141,18+j*16],[141+len,16+j*(16+.42*len)]],null,ink,3.8*talk);
+  }
+ }
+ end();
+}
+function facingCamera(){
+ // Hand and screen turn with the body, more slowly than the eyes.
+ const turn=ease(3.08,3.42,T);
+ return mix(52-69*turn,-61,orbit);
+}
+function farEar(hx,hy,a){
+ // The stem crosses the silhouette first. Reveal the housing as
+ // the viewpoint passes the tangent of the rounded head.
+ if(orbit<.25)return;
+ const front=ease(.59,.999,orbit);
+ const sweep=ease(.24,.65,orbit);
+ const pos=86+39*sweep-49*front;
+ local(hx,hy,a);
+ if(orbit<.76){
+  c.beginPath();
+  const rim=127-100*ease(.51,.76,orbit);
+  c.moveTo(rim-8,-48);c.quadraticCurveTo(rim+10,14,rim-30,78);
+  c.lineTo(175,78);c.lineTo(175,-48);c.closePath();c.clip();
+ }
+ bud(pos,4,8+17*ease(.48,.89,orbit));
+ end();
+ if(!R)music(135,-17,4.56,.84,11);
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const speak=3.04,limit=9,initial=caption.innerHTML;
+const verdicts=['Polite','Awkward','Duplicitous'];
+const zones=track.querySelectorAll('.ep-zones span');
+function revealThrough(index){
+ zones.forEach((zone,i)=>{
+  const reached=i<=index;
+  zone.textContent=reached?verdicts[i]:'';
+  zone.toggleAttribute('data-on',reached);
+ });
+}
+let mode='ready',elapsed=0,takenAt=0,last=0,raf=0,visible=true;
+function draw(){
+ const z0=canvas.width/900;
+ c.setTransform(z0,0,0,z0,0,0);c.fillStyle=white;c.fillRect(0,0,900,620);
+ c.lineCap=c.lineJoin='round';
+ const pan=(a,b,t)=>reduced?+(t>=(a+b)/2):ease(a,b,t);
+ const p=pan(1.62,2.86,T),w=pan(0,.39,R);
+ const setup=T>=2.92&&T<5.31;
+ shoulder=setup&&R===0;
+ orbit=shoulder?pan(3.94,5.1,T):1;
+ if(shoulder){
+  push=0;
+  const k=mix(1.49,1.99,orbit);
+  const x=mix(578,431,orbit),y=mix(251,305,orbit);
+  local(x,y,0,k);c.translate(-612,-236);listener();end();
+  if(orbit<.98)nearSpeaker();
+  return;
+ }
+ push=setup?0:pan(3.55,4.49,T);
+ const close=T>=9.6&&R<.13;
+ const scale=close?1.94:mix(1.13-.13*p+.515*push,1.045,w);
+ const cx=close?609:mix(645-195*p+8*push,462,w);
+ const cy=close?227:mix(341-31*p-125*push,312,w);
+ local(450,310,0,scale);c.translate(-cx,-cy);listener();if(!close)speaker();end();
+}
+function change(m){
+ mode=m;root.dataset.mode=m;
+ button.setAttribute('aria-disabled',String(m==='intro'||m==='removing'));
+ get('.ep-stage').classList.toggle('cursor-interaction',m==='live'||m==='ready');
+}
+function start(){
+ cancelAnimationFrame(raf);raf=0;T=R=elapsed=stage=takenAt=0;last=performance.now();
+ track.hidden=true;revealThrough(-1);track.removeAttribute('aria-label');caption.innerHTML=initial;
+ change('intro');button.textContent='Take out earbud';
+ canvas.setAttribute('aria-label','You put your earbud in. A friend approaches from the other side.');
+ info.textContent='You put your earbud in.';
+ draw();schedule();
+}
+function result(timeout){
+ change('result');
+ const label=timeout?'You still haven’t taken it out.':takenAt<.1?'You took it out straight away.':'You took it out after '+(Math.floor(takenAt*10)/10).toFixed(1)+' s.';
+ caption.textContent=label;
+ revealThrough(stage);
+ get('.ep-marker').style.left=(100*takenAt/limit)+'%';
+ const verdict=zones[stage].textContent;
+ track.setAttribute('role','img');track.setAttribute('aria-label',takenAt.toFixed(1)+' seconds out of 9. '+verdicts.slice(0,stage+1).join(', ')+'.');
+ track.hidden=false;
+ info.textContent=verdict+'.';
+ canvas.setAttribute('aria-label',timeout?'You look straight ahead, earbud still in.':'You hold the earbud in your hand. Your friend has stopped talking.');
+ button.textContent='Try again';
+}
+function advance(now){
+ if(!last)last=now;
+ const dt=max(0,(now-last)/1000);
+ last=now;
+ if(mode==='intro'||mode==='live'){
+  T=min(speak+limit,T+dt);
+  if(T>=speak&&mode==='intro'){
+   change('live');info.textContent='They start talking. You can take the earbud out now.';
+   canvas.setAttribute('aria-label','Your friend starts talking on the side without the earbud. Tap to take it out.');
+  }
+  if(T>=speak+limit){takenAt=limit;stage=2;result(true)}
+ }else if(mode==='removing'){
+  R+=dt;if(T<3.5)T=min(3.5,T+dt);if(R>=1.46)result(false);
+ }
+ draw();
+}
+function active(){return mode==='intro'||mode==='live'||mode==='removing'}
+function schedule(){if(active()&&visible&&!document.hidden&&!raf)raf=requestAnimationFrame(tick)}
+function tick(now){raf=0;if(!visible||document.hidden)return;advance(now);schedule()}
+function sync(show){visible=show;last=0;cancelAnimationFrame(raf);raf=0;schedule()}
+function act(){
+ if(mode==='ready'||mode==='result'){start();return}
+ if(mode!=='live'||!visible||document.hidden)return;
+ advance(performance.now());if(mode!=='live')return;
+ takenAt=min(8.99,max(0,T-speak));stage=T<5.31?0:T<8.54?1:2;
+ change('removing');info.textContent='You reach for the earbud.';schedule();
+}
+button.addEventListener('click',act);
+get('.ep-stage').addEventListener('click',()=>{if(mode==='ready'||mode==='live')act()});
+button.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
+document.addEventListener('visibilitychange',()=>sync(visible));
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>sync(entries[entries.length-1].isIntersecting)).observe(root);
+change('ready');draw();
 })();
 </script>
 </body>
