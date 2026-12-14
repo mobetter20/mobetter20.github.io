@@ -11,94 +11,120 @@
 <meta property="og:url" content="https://ajin.im/is/writing/the-shape-of-us/">
 <meta property="og:type" content="article">
   <style>
-    :root {
-      --fg: #242424;
-      --muted: #888;
-      --bg: #ffffff;
-    }
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: Arial, sans-serif;
+      background: #faf8f2;
+      color: #292722;
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
     }
-    #shape {
-      max-width: 420px;
-      margin: 0 auto;
-      padding: 12px 8px;
-      background: var(--bg);
-      color: var(--fg);
+    main {
+      width: min(100%, 480px);
+      margin: auto;
+      padding: 25px 20px 18px;
     }
-    #shape button {
-      font-family: inherit;
-      color: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+    h1 {
+      font-size: clamp(29px, 8.8vw, 40px);
+      font-weight: normal;
+      line-height: 1.15;
+      text-align: center;
+      margin: 0 0 14px;
     }
-    #shape button:focus-visible {
-      outline: 1px solid #999;
-      outline-offset: 3px;
+    .rule {
+      height: 5px;
+      border-top: 1.3px solid #39362e;
+      border-bottom: 1px solid #8d887c;
     }
-    #art {
-      display: block;
-      width: 100%;
+    svg { display: block; width: 100%; }
+    .labels { font-size: 16.4px; font-style: italic; fill: currentColor; }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      border-top: 1px solid #bcb6a9;
+      padding-top: 10px;
+    }
+    .controls[hidden] { display: none; }
+    button {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 48px;
       padding: 0;
       border: 0;
-      background: none;
+      background: transparent;
+      color: #39362e;
+      cursor: pointer;
+      touch-action: manipulation;
     }
-    .meta {
-      position: relative;
-      min-height: 26px;
-      padding: 5px 8px 0;
+    button svg { width: 30px; height: 18px; }
+    button:disabled { opacity: .18; cursor: default; }
+    button:focus-visible { outline: 1px solid #736e64; }
+    #figure-number {
+      min-width: 66px;
       text-align: center;
+      font-size: 15px;
+      font-style: italic;
+      color: #716a5c;
+      font-variant-numeric: tabular-nums;
     }
-    #hint {
-      font-size: 11px;
-      color: var(--muted);
+    .credit { text-align: right; font-size: 13px; margin-top: 12px; }
+    .credit a { color: #716a5c; }
+    #browse-view:target .credit, [data-browse-opening] .credit { display: none; }
+    @media (max-height: 480px) {
+      main { padding-block: 10px; }
+      h1 { margin-bottom: 10px; }
+      .controls { padding-top: 4px; }
     }
-    .credit {
-      position: absolute;
-      right: 8px;
-      bottom: 0;
-      font-size: 10px;
-      color: var(--muted);
-    }
-    #browse-view:target .credit { display: none; }
-    .credit a { color: inherit; }
   </style>
 </head>
 <body>
-  <div id="shape">
-    <button id="art" aria-label="Pause story">
-      <svg viewBox="0 0 340 292" width="100%" style="display:block" role="img" aria-hidden="true">
-        <g stroke="#242424" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 56 V238 H320"/>
-          <path d="M19 63 L23 56 L27 63 M313 234 L320 238 L313 242"/>
-          <path d="M30 229 C100 229 151 214 192 157 S260 74 308 64" stroke-width="2.2"/>
-        </g>
-        <g fill="#242424" font-size="13.5" font-weight="400">
-          <text id="ylabel" x="23" y="39">Interest in your anecdotes</text>
-          <text id="xlabel" x="320" y="264" text-anchor="end">How well our first date is going</text>
-        </g>
-      </svg>
-    </button>
-    <div class="meta">
-      <span id="hint">Tap to pause</span>
-      <span class="credit"><a href="/" target="_self">ajin.im</a></span>
+  <main>
+    <h1>The Shape of Us</h1>
+    <div class="rule"></div>
+    <svg viewBox="0 0 340 300" role="img" aria-labelledby="description">
+      <title id="description">Interest in your anecdotes rises with how well our first date is going.</title>
+      <path d="M17 102h5 M17 143h5 M17 184h5 M17 225h5 M79 232v5 M139 232v5 M199 232v5 M259 232v5"
+            stroke="#a5a094" stroke-width=".7"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 59V234H324 M16 67L20 59L24 67 M316 230L324 234L316 238"
+              stroke="#4a463e" stroke-width="1.15"/>
+        <path d="M28 225C98 225 149 210 190 153S258 70 310 60" stroke="#27251f" stroke-width="2.2"/>
+      </g>
+      <g class="labels">
+        <text id="ylabel" x="20" y="42">Interest in your anecdotes</text>
+        <text id="xlabel" x="324" y="263" text-anchor="end">How well our first date is going</text>
+      </g>
+    </svg>
+    <div class="controls" hidden>
+      <button type="button" id="previous" aria-label="Previous figure" disabled>
+        <svg viewBox="0 0 30 18" aria-hidden="true">
+          <path d="M27 9H3M10 2L3 9L10 16" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+      </button>
+      <span id="figure-number" aria-live="polite" aria-atomic="true">Fig. 1</span>
+      <button type="button" id="next" aria-label="Next figure">
+        <svg viewBox="0 0 30 18" aria-hidden="true">
+          <path d="M3 9H27M20 2L27 9L20 16" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+      </button>
     </div>
-  </div>
-
+    <div class="credit"><a href="/" target="_self">ajin.im</a></div>
+  </main>
   <script>
     (() => {
-      const root = document.getElementById("shape");
       const scenes = [
         ["How well our first date is going", ["Interest in your anecdotes"]],
         ["Hope for a shared future", ["Interest in your past"]],
         ["How much I like you", ["How charming your laugh is"]],
         ["Sense of belonging", ["Interest in your family gossip"]],
         ["How serious we're getting", ["Time spent looking at houses"]],
-        ["How settled we are", ["Excitement over a new washing machine"]],
+        ["How settled we are", ["Excitement over a", "new washing machine"]],
         ["Years of living together", ["How annoying your laugh is"]],
         ["How badly we argued", ["Appeal of your family", "visiting without me"]],
         ["How close we are to separating", ["Time spent looking at apartments"]],
@@ -106,70 +132,52 @@
       ];
 
       let step = 0;
-      let playing = true;
-      let timer = null;
-      let visible = true;
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      const number = document.getElementById("figure-number");
+      const xLabel = document.getElementById("xlabel");
+      const yLabel = document.getElementById("ylabel");
+      const description = document.getElementById("description");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-      const art = root.querySelector("#art");
-      const hint = root.querySelector("#hint");
-      const xlabel = root.querySelector("#xlabel");
-      const ylabel = root.querySelector("#ylabel");
-
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        playing = false;
-      }
-
-      function render() {
+      function move(delta) {
+        const target = step + delta;
+        if (target < 0 || target >= scenes.length) return;
+        step = target;
         const [x, y] = scenes[step];
-        xlabel.textContent = x;
-        ylabel.replaceChildren();
+        xLabel.textContent = x;
+        yLabel.replaceChildren();
         y.forEach((line, i) => {
-          const t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-          t.setAttribute("x", "23");
-          t.setAttribute("y", String(39 - (y.length - 1 - i) * 17));
-          t.textContent = line;
-          ylabel.appendChild(t);
+          const span = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          span.setAttribute("x", "20");
+          span.setAttribute("y", 42 - (y.length - 1 - i) * 19);
+          span.textContent = line;
+          yLabel.appendChild(span);
         });
+        description.textContent = y.join(" ") + " versus " + x + ". Rising S-curve.";
+        number.textContent = "Fig. " + (step + 1);
+        number.setAttribute("aria-label", "Figure " + (step + 1) + ". " + description.textContent);
+        previous.disabled = step === 0;
+        next.disabled = step === scenes.length - 1;
 
-        hint.textContent = playing ? "Tap to pause" : "Tap to resume";
-        art.setAttribute(
-          "aria-label",
-          y.join(" ") + " versus " + x + ". " + (playing ? "Pause story" : "Resume story")
-        );
-      }
-
-      function schedule() {
-        clearTimeout(timer);
-        if (playing && visible && !document.hidden) {
-          timer = setTimeout(() => {
-            step = (step + 1) % scenes.length;
-            render();
-            schedule();
-          }, 4000);
+        if (!reducedMotion.matches && xLabel.animate) {
+          [xLabel, yLabel].forEach((label, i) => {
+            label.getAnimations().forEach(animation => animation.cancel());
+            label.animate([{ opacity: 0, filter: "blur(1.6px)" }, { opacity: 1, filter: "blur(0)" }],
+              { duration: 480, delay: i * 100, easing: "ease-out", fill: "backwards" });
+          });
         }
       }
 
-      art.addEventListener("click", () => {
-        playing = !playing;
-        render();
-        schedule();
+      previous.addEventListener("click", () => move(-1));
+      next.addEventListener("click", () => move(1));
+      document.addEventListener("keydown", event => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        move(event.key === "ArrowRight" ? 1 : -1);
       });
-
-      document.addEventListener("visibilitychange", schedule);
-
-      if (typeof IntersectionObserver !== "undefined") {
-        const observer = new IntersectionObserver(
-          entries => {
-            visible = entries[0].isIntersecting;
-            schedule();
-          },
-          { threshold: 0.3 }
-        );
-        observer.observe(root);
-      }
-
-      render();
-      schedule();
+      document.querySelector(".controls").hidden = false;
     })();
   </script>
 </body>
