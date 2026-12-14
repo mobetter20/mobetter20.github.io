@@ -76,6 +76,18 @@ class ViewingSequenceTest(unittest.TestCase):
 
 
 class ArchiveNavigationTest(unittest.TestCase):
+    def test_archived_store_keeps_its_viewer_outside_the_rotation(self):
+        sequence, entries = browse.catalogue()
+        slug = 'the-department-store'
+        self.assertNotIn(slug, sequence)
+        for view in ('All', 'Cartoons'):
+            self.assertIn(f'href="{browse.route(slug)}"', browse.archive(sequence, entries, view))
+        page = browse.article(slug, entries[slug], sequence, entries)
+        self.assertIn('src="/is/writing/the-department-store/#browse-view"', page)
+        self.assertIn(f'data-random="{",".join(sequence)}"', page)
+        for current in sequence:
+            self.assertNotIn(slug, browse.pager(current, sequence, entries))
+
     def test_full_archive_uses_a_current_label_and_accessible_heading(self):
         html = browse.archive(*browse.catalogue(), "All")
         self.assertIn('<span class="archive-current" aria-current="page">Archive</span>', html)
@@ -160,6 +172,8 @@ class LongOpeningTest(unittest.TestCase):
                 self.assertEqual(page.count('data-piece-action="piece_continue_reading"'), 1)
                 self.assertIn(f'data-share-url="https://ajin.im/browse/{slug}.html"', page)
                 self.assertEqual(page.count('class="piece-share piece-engagement"'), 1)
+                label = item.get("website_link") or ("Enter" if item.get("entrance_card") else "Open full page")
+                self.assertIn(f'<span>{browse.h(label)}</span><svg aria-hidden="true"', page)
                 if item.get("website_link"):
                     self.assertIn(f'href="{item["url"]}" target="_blank" rel="noopener noreferrer"', page)
                     self.assertNotIn(f'/browse/read/{slug}.html', page)

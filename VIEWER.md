@@ -47,6 +47,8 @@ For a new embed, try the piece in the viewer. If its main content fits one scree
 
 ## Source and navigation
 
+- Keep destination links in the interactive footer in ink with the Archive typeface and a thin underline. Use ↗ for a new tab and → for the local reader. Writing links keep their red treatment.
+- To keep a piece accessible through its original viewer and the archive while retiring it from browsing, remove its slug from the sequence and set `archive_viewer: true` on its entry.
 - Edit the entry in `content/browse.json`. Its `frame` points to the local experience and its `url` to the original destination. On a long piece set `long: true`. The default is a live opening and local full reader. For an entrance card, supply `entrance_card` with `image`, `phone` and `line`. For an external destination, supply the `website_link` label and an HTTPS `url`. The renderer adds the new-tab arrow.
 - `article()` and `long_opening()` in `_scripts/build_browse.py` render the opening. `full_reader()` uses the local `frame` for long pieces, including Bureau pieces whose original URL is on another domain. `build()` writes the local long-piece readers under `/browse/read/`. Essay readers use their existing layout. Edit the generator and catalogs, then rebuild. The copies under `browse/original/` are hand-maintained.
 - `assets/browse/reader.css` keeps long openings at one screen height. One 44px row above the rail holds the destination on the left and Like/Share on the right. Share uses the individual viewer URL. The local full reader gives the work the window width below a 44px return bar. The work itself can scroll.

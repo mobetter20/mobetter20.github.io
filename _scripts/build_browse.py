@@ -117,6 +117,9 @@ def header(skip="main", archive=False, about=False, show_about=False):
 
 
 def pager(slug, sequence, entries):
+    # Archive-only viewers can leave via the rail without joining the rotation.
+    if slug not in sequence and entries[slug].get("archive_viewer"):
+        sequence = [slug, *sequence]
     index = sequence.index(slug)
     previous, after = sequence[index-1], sequence[(index+1) % len(sequence)]
     choices = ",".join(item for item in sequence if item != slug)
@@ -180,11 +183,16 @@ def long_opening(slug, item, frame, actions):
                    f'<h1>{title}</h1><p>{h(card["line"])}</p></article>')
     else:
         content = frame
+    label = item.get("website_link") or ("Enter" if card else "Open full page")
+    action = (f'<span>{h(label)}</span>'
+              '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" '
+              'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+              '<path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>')
     if item.get("website_link"):
         destination = (f'<a class="full-link" href="{h(item["url"])}" target="_blank" rel="noopener noreferrer" '
-                       f'data-piece-action="piece_continue_reading">{h(item["website_link"])} ↗</a>')
+                       f'data-piece-action="piece_continue_reading">{action}</a>')
     else:
-        destination = link(f"{BASE}read/{slug}.html", "Enter →" if card else "Open full page →",
+        destination = link(f"{BASE}read/{slug}.html", action,
                            ' class="full-link" data-piece-action="piece_continue_reading"')
     return (f'<main class="surface long-opening" aria-label="{title}">{content}'
             f'<div class="opening-actions">{destination}{actions}</div></main>')
@@ -318,7 +326,7 @@ def archive(sequence, entries, view):
     for slug, p in items:
         if view != "All" and view != p["group"] and not (view == "Cartoons" and slug == "living-in-the-future-tense"):
             continue
-        url = route(slug) if slug in sequence else p["url"]
+        url = route(slug) if slug in sequence or p.get("archive_viewer") else p["url"]
         if not url:
             continue
         thumb = ""
@@ -363,9 +371,10 @@ def home():
 
 def build(check=False, output_root=ROOT):
     sequence, entries = catalogue()
-    outputs = {route(slug): article(slug, entries[slug], sequence, entries) for slug in sequence}
+    viewers = sequence + [s for s, e in entries.items() if e.get("archive_viewer") and s not in sequence]
+    outputs = {route(slug): article(slug, entries[slug], sequence, entries) for slug in viewers}
     outputs["/about/index.html"] = about_page(sequence, entries)
-    for slug in sequence:
+    for slug in viewers:
         item = entries[slug]
         if (item.get("long") and not item.get("website_link")) or "Continue reading" in item.get("opening", ""):
             outputs[f"{BASE}read/{slug}.html"] = full_reader(slug, item)

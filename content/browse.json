@@ -5,7 +5,6 @@
     "negative-id",
     "comfort-engineering",
     "a-life-in-seasons",
-    "the-department-store",
     "the-shape-of-us",
     "bic-adjudication",
     "take-out-earbud",
@@ -184,6 +183,7 @@
       "share_description": "A relationship told in ten graphs."
     },
     "the-department-store": {
+      "archive_viewer": true,
       "share_description": "Ride the elevator through six departments stocked for different phases of life.",
       "share_image": "/assets/paper/share-cards/the-department-store.png",
       "title": "The Department Store",
