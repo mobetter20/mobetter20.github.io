@@ -39,6 +39,8 @@ Ajin approved these placements on December 11, 2026.
 - **Local full page (10).** SecondNest, omen.ops, Passport Stamp Archive, the sky over Seoul, Dove v. Dove, District v. Pigeon, Starling v. Starling, and the Bureau apparatus pieces “How different are a romantic and a cynic?” (4792), “Why doesn't an apology undo it?” (4795) and “Why do small things from them hit so hard?” (4796).
 - **Immediate play.** The other 24 embedded entries at release keep their existing openings, including the four Instrument Bus pieces, the seven Municipal Coo clippings and The Shape of Us.
 
+**December 14 update.** “Why doesn’t an apology undo it?” (4795) now plays directly. Both outcomes and Repeat test fit the short phone viewer. Only the optional Test method needs more space when opened.
+
 For a new embed, try the piece in the viewer. If its main content fits one screen, use the ordinary live frame. About 400px of inner scrolling, or an application with its own scrolling panels, is a reason to review it for a roomier view. Check what a reader can actually do on arrival before choosing a card.
 
 ## Source and navigation

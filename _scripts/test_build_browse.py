@@ -125,13 +125,21 @@ class LongOpeningTest(unittest.TestCase):
     def setUpClass(cls):
         cls.sequence, cls.entries = browse.catalogue()
 
+    def test_apology_is_directly_playable(self):
+        slug = "obm-apparatus-4795"
+        page = browse.article(slug, self.entries[slug], self.sequence, self.entries)
+        self.assertIn('src="/browse/original/world/bureau/obm/apparatus-4795.html"', page)
+        self.assertIn('interactive-with-footer', page)
+        self.assertNotIn('Open full page', page)
+        self.assertNotIn('piece_continue_reading', page)
+
     def test_every_long_opening_has_one_destination_and_one_response_row(self):
         long = {s: self.entries[s] for s in self.sequence if self.entries[s].get("long")}
         self.assertEqual(set(long), {
             "kenbaiki", "secondnest", "omen-ops", "passport-stamp-archive", "sky-over-seoul",
             "seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries",
             "nest-court-proceedings", "nest-court-proceedings-pigeon", "nest-court-proceedings-starling",
-            "obm-apparatus-4792", "obm-apparatus-4795", "obm-apparatus-4796",
+            "obm-apparatus-4792", "obm-apparatus-4796",
         })
         self.assertEqual({s for s, item in long.items() if item.get("entrance_card")}, {"kenbaiki"})
         self.assertEqual({s for s, item in long.items() if item.get("website_link")},
