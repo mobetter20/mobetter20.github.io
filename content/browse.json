@@ -3,6 +3,7 @@
   "sequence": [
     "the-other-bird",
     "negative-id",
+    "unobstructed-views",
     "comfort-engineering",
     "a-life-in-seasons",
     "the-shape-of-us",
@@ -90,6 +91,16 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "unobstructed-views": {
+      "title": "Unobstructed Views",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-14",
+      "url": "/is/writing/unobstructed-views/",
+      "frame": "/is/writing/unobstructed-views/",
+      "share_description": "Build a hotel with a view.",
+      "share_image": "/assets/browse/stills/unobstructed-views.webp"
+    },
     "comfort-engineering": {
       "title": "Comfort engineering",
       "group": "Writing",
