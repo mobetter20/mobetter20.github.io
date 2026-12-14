@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unobstructed Views</title>
+<meta name="description" content="Build a hotel with a view.">
+<link rel="canonical" href="https://ajin.im/is/writing/unobstructed-views/">
+<meta property="og:title" content="Unobstructed Views">
+<meta property="og:description" content="Build a hotel with a view.">
+<meta property="og:url" content="https://ajin.im/is/writing/unobstructed-views/">
+<meta property="og:image" content="https://ajin.im/assets/browse/stills/unobstructed-views.webp">
+<style>
+html,body{margin:0;background:#fffef8;color:#1c3939}
+.cursor-interaction{cursor:pointer}
+.signature{max-width:440px;margin:0 auto;padding:12px;text-align:right;font:italic 13px Georgia,serif;box-sizing:border-box}
+.signature a{color:inherit}
+html[data-browse-opening] .signature{display:none}
+#ajin-e12-view{width:100%;max-width:440px;margin:auto;--av-paper:light-dark(#f7f1df,#242e30);--av-ink:light-dark(#1c3939,#f9efda);color-scheme:light dark}
+#ajin-e12-view .av-picture{position:relative;isolation:isolate;aspect-ratio:1;background:#f9dfb2;overflow:hidden}
+#ajin-e12-view canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ajin-e12-view canvas:nth-child(2),#ajin-e12-view canvas:nth-child(4){visibility:hidden}
+#ajin-e12-view[data-place="outside"] canvas:nth-child(2),#ajin-e12-view[data-place="inside"] canvas:nth-child(4){visibility:visible}
+#ajin-e12-view[data-place="inside"] canvas:nth-child(3){visibility:hidden}
+#ajin-e12-view .av-actions{display:flex;justify-content:center;padding:14px 0 3px}
+#ajin-e12-view button{font:500 17px/1.25 Georgia,'Times New Roman',serif;border:0;padding:12px 25px;min-height:46px;max-width:100%;background:var(--av-ink);color:var(--av-paper);border-radius:3px;touch-action:manipulation}
+#ajin-e12-view button:active{transform:translateY(1px)}
+#ajin-e12-view .av-read{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+</style>
+<noscript><style>
+#ajin-e12-view .av-picture,#ajin-e12-view .av-actions{display:none}
+figure{margin:0 0 1rem}
+figcaption{text-align:center;padding:.6rem;font:17px Georgia,serif}
+figure img{width:100%;height:auto;display:block}
+</style></noscript>
+</head>
+<body>
+<main id="ajin-e12-view">
+  <div class="av-picture" role="img" aria-label="A snow peak, lake and a tiny red canoe, seen from a wildflower meadow.">
+    <canvas width="1080" height="1080" aria-hidden="true"></canvas>
+    <canvas width="1080" height="1080" aria-hidden="true"></canvas>
+    <canvas width="1080" height="1080" aria-hidden="true"></canvas>
+    <canvas width="1080" height="1080" aria-hidden="true"></canvas>
+  </div>
+  <div class="av-actions"><button type="button" class="cursor-interaction">Build a hotel with a view</button></div>
+  <span class="av-read" role="status" aria-live="polite"></span>
+  <noscript>
+    <figure><img width="1080" height="1080" src="/assets/browse/stills/unobstructed-views.webp" alt="A snow peak and a red canoe on a mountain lake."><figcaption>Build a hotel with a view</figcaption></figure>
+    <figure><img width="1080" height="1080" src="/is/writing/unobstructed-views/outside.webp" alt="The Lake View Hotel now blocks the entire lake."><figcaption>Check in</figcaption></figure>
+    <figure><img width="1080" height="1080" src="/is/writing/unobstructed-views/inside.webp" alt="Through the hotel window, the original view is restored."><figcaption>Check out</figcaption></figure>
+  </noscript>
+</main>
+<footer class="signature"><a href="/" target="_self">ajin.im</a></footer>
+<script>
+(()=>{
+const root=document.getElementById('ajin-e12-view'),pic=root.querySelector('.av-picture'),layers=pic.querySelectorAll('canvas'),button=root.querySelector('button'),read=root.querySelector('.av-read')
+let seed=831, c
+const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+function start(i){c=layers[i].getContext('2d');c.scale(1.2,1.2)}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function grad(a,b,...cols){let g=c.createLinearGradient(0,a,0,b);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));return g}
+function circle(x,y,r,col,ry=r){c.fillStyle=col;c.beginPath();c.ellipse(x,y,r,ry,0,0,Math.PI*2);c.fill()}
+function path(col,d){c.fillStyle=col;c.fill(new Path2D(d))}
+function line(col,w,...p){c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+function poly(col,...p){c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fillStyle=col;c.fill()}
+function grain(strength){const data=c.getImageData(0,0,1080,1080),d=data.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let j=(rnd()+rnd()-1)*strength;d[i]+=j;d[i+1]+=j;d[i+2]+=j}c.putImageData(data,0,0)}
+function fir(x,y,h,col,wide=.17){
+  c.save();c.translate(x,y);c.scale(h/100,h/100)
+  poly(col,-1.5,0,0,-101,1.6,0)
+  for(let i=0;i<19;i++){
+    let t=i/19,k=-99+83*t,b=(.17+.9*t)*wide*100
+    for(let side of [-1,1]){
+      let len=side*b*(.57+.56*rnd()),dy=5+5*rnd()
+      poly(col,0,k-4,len*.47,k+dy*.35,len,k+dy,len*.51,k+dy-1,len*.75,k+dy+2,0,k+6)
+      if(h>76)for(let j=0;j<6;j++){
+        let u=rnd(),xx=len*u,yy=k+u*dy
+        poly(col,xx,yy-1,xx+side*(1+rnd()*3),yy+1+rnd()*4,xx,yy+2)
+      }
+    }
+  }
+  c.restore()
+}
+function ridge(col,pts,h){
+  poly(col,...pts,pts[pts.length-2],560,pts[0],560)
+  for(let j=0;j<pts.length-2;j+=2){
+    let x=pts[j],y=pts[j+1],dx=pts[j+2]-x,dy=pts[j+3]-y
+    for(let k=0;k<dx;k+=Math.max(1,h*.09*rnd()))fir(x+k,y+k/dx*dy+3,h*(.28+.8*rnd()),col)
+  }
+}
+start(0)
+const snow='#fff6d8',light='#f6d3a3',rock='#4a7382',blue='#78969c'
+rect(0,0,900,530,grad(0,475,'#48899c','#9ec1bd','#ffdfad','#ffc58e'))
+circle(593,227,104,'#ff895c')
+function cloud(x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);path(col,'M-190 0 Q-170 -6 -109 -6 Q-89 -17 -62 -12 Q-47 -42 -17 -34 C-11 -51 13 -73 41 -69 Q74 -67 80 -38 Q103 -47 125 -22 Q145 -22 154 -9 L225 0Z');c.restore()}
+cloud(41,194,1.13,'#fff0ce');cloud(814,281,.84,'#ffedc6');cloud(218,241,.39,'#fff1d5')
+poly('#fff2d8',627,185,791,173,941,175,940,184)
+poly('#fce7c8',0,218,276,218,195,224,0,226)
+for(let [x,y,s] of [[260,122,1],[295,104,.68],[321,126,.5]]){
+ c.save();c.translate(x,y);c.scale(s,s);path('#294852','M-18 -7 Q-6 -7 0 -1 Q6 -10 17 -10 Q6 -7 0 3 Q-5 -3 -18 -7');c.restore()
+}
+poly('#9babb0',0,310,76,270,146,330,204,302,286,370,658,335,743,288,789,333,900,274,900,510,0,510)
+poly(light,700,318,743,288,767,317,739,303,714,324,722,308)
+poly('#6c8891',0,339,77,270,63,314,100,302,160,365,243,407,740,395,900,274,900,510,0,510)
+const mountain=[34,468,166,358,195,339,226,296,246,302,286,256,304,262,356,195,373,187,409,123,434,112,458,154,482,183,491,208,518,231,540,265,553,257,610,321,629,317,694,372,796,460,800,515,32,515]
+poly(rock,...mountain)
+poly('#f6b78c',434,112,458,154,482,183,491,208,518,231,540,265,553,257,610,321,629,317,694,372,796,460,655,420,506,345,454,257)
+poly(snow,192,343,226,296,246,302,286,256,304,262,356,195,373,187,409,123,434,112,458,154,482,183,491,208,518,231,540,265,553,257,610,321,571,296,578,311,533,283,501,259,525,308,476,255,450,238,466,277,433,250,402,291,400,265,362,315,387,252,323,322,328,295,272,348,297,304,280,313,285,283,250,322,223,313)
+poly(blue,434,112,415,171,402,193,414,188,368,253,383,221,348,241,409,157,395,165,409,123)
+poly(rock,415,151,384,210,386,189,335,259,361,213,345,229,356,195,373,187,409,123,392,173)
+poly('#355d71',434,112,422,203,398,245,402,217,364,277,360,259,309,329,330,320,243,413,367,368,433,298,414,359,492,417,452,301,457,285,433,250,451,254,424,213)
+poly('#94abb1',419,199,403,239,411,237,361,315,374,285,341,322,329,328,390,244)
+poly('#af7363',454,197,502,276,509,266,568,343,536,323,564,369,492,308,464,230)
+poly('#ffdfaf',434,112,449,174,496,235,454,198,462,226,437,193)
+poly('#7696a0',457,273,509,349,568,389,495,364,481,335,489,371,444,321)
+poly(snow,292,370,323,341,312,361,338,349,289,388,299,373,249,419)
+poly(light,518,317,563,364,593,369,623,396,554,376)
+for(let i=0;i<150;i++){
+ let x=260+rnd()*305,y=190+rnd()*195
+ if(y<155+Math.abs(x-430)*1.22)continue
+ let dir=x<430?-1:1
+ poly(rnd()>.5?'#ffedbf66':'#244f6238',x,y,x+dir*(2+rnd()*9),y+6+rnd()*15,x+dir*3,y+3)
+}
+ridge('#557e81',[0,345,86,383,129,381,198,417,264,421,349,466,506,490,900,492],13)
+ridge('#37696e',[0,499,269,482,398,488,569,435,623,423,688,388,752,392,900,308],19)
+ridge('#285961',[0,384,82,416,171,437,232,468,381,492,487,504,900,509],28)
+ridge('#204854',[0,529,332,514,558,501,655,478,752,445,801,449,900,409],38)
+rect(0,514,900,386,grad(514,873,'#96c7bc','#4fa2a4','#257985','#205b63'))
+c.save();c.beginPath();c.rect(0,514,900,386);c.clip()
+c.globalAlpha=.49
+for(let i=0;i<345;i+=2){
+ let off=(rnd()-.5)*(5+i*.07)
+ c.drawImage(layers[0],0,(511-i*1.18)*1.2,1080,3.2,off,514+i,900,2.2)
+}
+c.globalAlpha=1
+for(let i=0;i<1250;i++){
+ let x=rnd()*900,y=514+rnd()*340,w=(2+42*rnd())*(.45+(y-514)/210)
+ rect(x,y,w,.5+rnd()*1.7,Math.abs(x-582)<rnd()*(y-500)*.58+8?'#ffe6aaac':rnd()>.48?'#c2e0ce6b':'#14576844')
+}
+c.restore()
+ridge('#133f46',[0,418,85,497,166,517,212,547,265,552,315,558],40)
+ridge('#173c40',[650,573,707,557,739,553,810,492,900,454],58)
+line('#f9ce8b',3,122,555,312,558,217,561)
+line('#f9d299',2,833,570,649,573,709,575)
+line('#ffda9b',2,348,504,520,506,483,508)
+circle(425,655,60,'#194d5cb0',4)
+path('#9e3724','M372 632 Q422 641 478 632 L464 647 Q429 652 386 647Z')
+path('#fc642a','M372 632 Q422 638 478 632 L472 639 Q423 645 378 639Z')
+path('#193a41','M419 637 Q417 617 428 615 Q438 614 436 637Z')
+circle(427,611,6,'#233a37');circle(426,607,10,'#ffcb74',2);rect(421,602,11,5,'#ffd184')
+line('#382f26',3,413,619,447,654);line('#f7b267',5,441,648,449,657)
+line('#ffe3ab',2,310,647,374,647);line('#ffe3ab',2,481,645,553,645)
+grain(23)
+start(1)
+const ink='#353637',cement='#b3aead',shade='#746f6a'
+function pipe(x,y,X,Y,w){line('#424345',w+3,x+2,y+1,X+2,Y+1);line('#787876',w,x,y,X,Y);line('#b7b5a8',w*.3,x-2,y,X-2,Y)}
+function unit(x,y,w){
+ const h=w*.7
+ rect(x+4,y+5,w,h,'#4e4a46');rect(x,y,w,h,'#e2dac4');rect(x+1,y+h-3,w-1,3,'#8b887c')
+ circle(x+w*.38,y+h*.48,h*.4,'#464741')
+ for(let i=0;i<6;i++)rect(x+4,y+4+i*(h-8)/5,w*.54,1,'#a8a49d')
+ rect(x+w*.76,y+4,w*.17,3,'#9f4430')
+}
+for(let x=239;x<=647;x+=68){line(ink,5,x,194,x,255);line(ink,3,x,200,x+63,245);line(ink,3,x,237,x+64,201)}
+rect(220,199,455,7,ink)
+c.textAlign='center'
+c.font='900 80px Arial, sans-serif'
+c.fillStyle='#573834';c.fillText('LAKE VIEW',454,200,464)
+c.fillStyle='#a52b1b';c.fillText('LAKE VIEW',450,196,464)
+rect(159,207,122,65,'#777570');rect(163,213,114,51,'#929188')
+for(let x=174;x<270;x+=7)rect(x,220,4,31,ink)
+rect(611,210,128,60,shade);rect(611,210,99,60,'#c8bda9')
+rect(604,203,138,9,'#666158')
+line(ink,4,678,212,678,89);line(ink,3,642,115,712,115);line(ink,3,650,126,707,126);line(ink,3,657,137,698,137)
+line(ink,5,190,210,190,160);line(ink,3,190,190,162,154)
+c.save();c.translate(194,174);c.rotate(.75);circle(0,0,30,'#5e5954',11);circle(0,-5,30,'#dfd9c9',10);c.restore()
+rect(125,252,556,598,grad(251,832,'#b8b3a8','#958c87','#756e68'))
+poly('#706d6a',681,252,780,284,780,831,681,850)
+poly('#4a4946',679,242,788,279,788,299,679,264)
+rect(115,242,566,23,'#d0c8b7');rect(125,264,556,10,'#4c4c49')
+for(let k=0;k<7;k++){
+ let y=281+k*79
+ rect(126,y,554,3,'#6c6860')
+ for(let j=0;j<7;j++){
+   let x=143+76*j
+   rect(x,y+11,54,44,'#d4cbb9');rect(x+3,y+14,48,40,'#252d30')
+   rect(x+5,y+19,43,33,rnd()<.27?'#646461':'#414849')
+   if(rnd()<.67)rect(x+6,y+19,rnd()*29+5,33,rnd()<.5?'#bca880':'#928c86')
+   rect(x+27,y+14,3,40,'#afa899')
+   rect(x-2,y+54,58,4,'#d9d0bc')
+   if(rnd()<.52)unit(x+40,y+42,31)
+ }
+ rect(119,y+70,562,6,'#d7cbb6');rect(125,y+76,556,4,'#575452')
+}
+for(let i=0;i<380;i++){
+ let x=128+rnd()*552,y=276+Math.floor(rnd()*7)*79
+ rect(x,y-5,rnd()*5,6+rnd()*25,'#40342422')
+}
+pipe(206,259,206,808,9);pipe(596,260,596,809,11)
+for(let k=0;k<8;k++){
+ rect(198,276+k*73,16,6,ink);rect(587,274+k*73,19,6,ink)
+}
+for(let i=0;i<6;i++){
+ let y=315+i*78
+ poly('#303438',704,y,729,y+7,729,y+42,704,y+37)
+ line('#a69884',3,705,y+14,730,y+20)
+}
+pipe(750,276,750,820,15)
+rect(299,706,227,120,'#252827')
+rect(311,720,202,111,'#343d3f')
+for(let i=0;i<7;i++)rect(310+i*33,709,5,125,'#938976')
+poly('#544a43',281,674,535,674,563,695,256,695)
+rect(256,694,307,41,'#8c3026');rect(256,731,307,6,'#351d1c')
+c.font='bold 35px Arial, sans-serif';c.fillStyle='#efd3a1';c.fillText('H O T E L',409,725)
+rect(74,806,766,72,'#75716b')
+line('#e5d6b3',5,269,804,198,878);line('#e5d6b3',5,549,804,628,878)
+grain(32)
+start(2)
+const pine='#103c38',deep='#102f2e'
+for(let [x,y,h] of [[8,828,580],[108,815,314],[57,818,460],[830,822,372],[891,829,527],[776,819,196],[155,830,179]])fir(x,y,h,pine,.2)
+for(let [x,y,h] of [[5,888,518],[858,880,310],[89,853,265],[902,866,593]])fir(x,y,h,deep,.22)
+path(pine,'M0 676 Q138 724 266 814 Q337 828 389 847 Q658 836 900 698 V900 H0Z')
+path('#456340','M0 753 Q168 739 346 865 Q536 891 900 764 L900 900 H0Z')
+path('#9a9b48','M0 781 Q158 780 350 869 Q546 900 900 783 L900 900 H0Z')
+for(let i=0;i<1400;i++){
+ let x=rnd()*900,y=910-rnd()*176*(.22+Math.abs(x-430)/485),w=1+rnd()*5
+ poly(rnd()<.6?'#234f35':'#6d823f',x-w,y+18,x+rnd()*22-11,y-4,x+w,y+18)
+ if(i%6===0)circle(x,y-3,rnd()*4+1,['#ffdda1','#eda033','#eb6333'][i%18/6])
+}
+grain(25)
+start(3)
+const wood='#472b20'
+rect(0,0,900,46,wood);rect(0,27,900,9,'#975b36')
+rect(0,810,900,90,wood);rect(0,812,900,13,'#a56339')
+poly('#cc8952',41,826,858,826,900,877,0,877)
+rect(0,876,900,8,'#804629')
+for(let side=0;side<2;side++){
+ c.save();if(side){c.translate(900,0);c.scale(-1,1)}
+ rect(75,0,28,818,wood);rect(96,28,7,792,'#bd8355')
+ path('#66352d','M0 0 H177 Q166 290 73 574 L131 900 H0Z')
+ path('#ab5434','M0 0 H153 Q129 375 55 561 L103 900 H0Z')
+ path('#db8456','M86 0 H125 Q86 411 44 569 L78 900 H47 L24 576 Q80 178 86 0')
+ path('#803f2a','M0 0 H52 Q48 341 9 560 L20 900 H0Z')
+ poly('#daa44e',0,538,85,566,79,589,0,570)
+ c.restore()
+}
+circle(659,853,97,'#8e5030',14)
+circle(651,845,91,'#f3d8b0',13)
+circle(651,842,72,'#ba855d',7)
+c.beginPath();c.ellipse(709,797,30,25,-.35,0,Math.PI*2);c.strokeStyle='#f6dfb8';c.lineWidth=12;c.stroke()
+path('#f6e9ca','M593 768 H705 Q704 829 674 843 H625 Q595 828 593 768Z')
+path('#dab995','M593 768 H619 Q621 821 644 843 H625 Q595 828 593 768Z')
+circle(649,768,56,'#ffefcf',11);circle(649,770,49,'#582e1c',7)
+grain(22)
+let phase=0,busy=false
+const outside='The concrete back wall of the Lake View Hotel blocks the lake and the mountain.',inside='Through the hotel room window, the entire lake and mountain are visible again.'
+button.addEventListener('click',async()=>{
+ if(busy)return
+ busy=true
+ const build=phase===0
+ phase=phase===1?2:1
+ root.dataset.place=phase===1?'outside':'inside'
+ if(build&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&layers[1].animate){
+   button.setAttribute('aria-disabled','true')
+   try{await layers[1].animate([{clipPath:'inset(93% 0 0 0)'},{clipPath:'inset(73% 0 0 0)',offset:.23},{clipPath:'inset(29% 0 0 0)',offset:.8},{clipPath:'inset(0% 0 0 0)'}],{duration:1050,easing:'steps(10,end)'}).finished}catch(e){}
+   button.removeAttribute('aria-disabled')
+ }
+ button.textContent=phase===1?'Check in':'Check out'
+ pic.setAttribute('aria-label',phase===1?outside:inside)
+ read.textContent=phase===1?outside:inside
+ busy=false
+})
+})()
+</script>
+</body>
+</html>
