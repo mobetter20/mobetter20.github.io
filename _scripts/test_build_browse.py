@@ -125,6 +125,14 @@ class LongOpeningTest(unittest.TestCase):
     def setUpClass(cls):
         cls.sequence, cls.entries = browse.catalogue()
 
+    def test_same_words_is_directly_playable(self):
+        slug = "obm-apparatus-4796"
+        page = browse.article(slug, self.entries[slug], self.sequence, self.entries)
+        self.assertIn('src="/browse/original/world/bureau/obm/apparatus-4796.html"', page)
+        self.assertIn('interactive-with-footer', page)
+        self.assertNotIn('Open full page', page)
+        self.assertNotIn('piece_continue_reading', page)
+
     def test_apology_is_directly_playable(self):
         slug = "obm-apparatus-4795"
         page = browse.article(slug, self.entries[slug], self.sequence, self.entries)
@@ -139,7 +147,7 @@ class LongOpeningTest(unittest.TestCase):
             "kenbaiki", "secondnest", "omen-ops", "passport-stamp-archive", "sky-over-seoul",
             "seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries",
             "nest-court-proceedings", "nest-court-proceedings-pigeon", "nest-court-proceedings-starling",
-            "obm-apparatus-4792", "obm-apparatus-4796",
+            "obm-apparatus-4792",
         })
         self.assertEqual({s for s, item in long.items() if item.get("entrance_card")}, {"kenbaiki"})
         self.assertEqual({s for s, item in long.items() if item.get("website_link")},

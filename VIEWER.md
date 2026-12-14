@@ -41,12 +41,14 @@ Ajin approved these placements on December 11, 2026.
 
 **December 14 update.** “Why doesn’t an apology undo it?” (4795) now plays directly. Both outcomes and Repeat test fit the short phone viewer. Only the optional Test method needs more space when opened.
 
+**December 14 update.** “Why do the same words carry different weight?” (4796) plays directly. The earlier full reader redirects to its viewer.
+
 For a new embed, try the piece in the viewer. If its main content fits one screen, use the ordinary live frame. About 400px of inner scrolling, or an application with its own scrolling panels, is a reason to review it for a roomier view. Check what a reader can actually do on arrival before choosing a card.
 
 ## Source and navigation
 
 - Edit the entry in `content/browse.json`. Its `frame` points to the local experience and its `url` to the original destination. On a long piece set `long: true`. The default is a live opening and local full reader. For an entrance card, supply `entrance_card` with `image`, `phone` and `line`. For an external destination, supply the `website_link` label and an HTTPS `url`. The renderer adds the new-tab arrow.
-- `article()` and `long_opening()` in `_scripts/build_browse.py` render the opening. `full_reader()` uses the local `frame` for long pieces, including Bureau pieces whose original URL is on another domain. `build()` writes 11 long-piece readers under `/browse/read/`. Essay readers use their existing layout. Edit the generator and catalogs, then rebuild. The copies under `browse/original/` are hand-maintained.
+- `article()` and `long_opening()` in `_scripts/build_browse.py` render the opening. `full_reader()` uses the local `frame` for long pieces, including Bureau pieces whose original URL is on another domain. `build()` writes the local long-piece readers under `/browse/read/`. Essay readers use their existing layout. Edit the generator and catalogs, then rebuild. The copies under `browse/original/` are hand-maintained.
 - `assets/browse/reader.css` keeps long openings at one screen height. One 44px row above the rail holds the destination on the left and Like/Share on the right. Share uses the individual viewer URL. The local full reader gives the work the window width below a 44px return bar. The work itself can scroll.
 - `assets/browse/embedded-navigation.js` sets `data-browse-opening` on the inner document of the viewer iframe (ID `piece`). It hides duplicate home signatures in that document. The full reader and standalone documents retain their way home. The ten light-ground adjustments apply to openings only. Shelf Life keeps the contrast between its table and answer cards. Felt Time keeps its dark mode. The Department Store keeps its cream artwork and a directory that fits the shared floor slot.
 
