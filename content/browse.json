@@ -3,6 +3,7 @@
   "sequence": [
     "the-other-bird",
     "negative-id",
+    "comfort-engineering",
     "a-life-in-seasons",
     "the-department-store",
     "the-shape-of-us",
@@ -90,6 +91,15 @@
     "obm-apparatus-4796"
   ],
   "entries": {
+    "comfort-engineering": {
+      "title": "Comfort engineering",
+      "group": "Writing",
+      "kind": "Interactive comedy",
+      "day": "2026-12-14",
+      "url": "/is/writing/comfort-engineering/",
+      "frame": "/is/writing/comfort-engineering/",
+      "share_description": "How much tea can a rocking chair retain? How easily can its occupant be extracted?"
+    },
     "take-a-breath": {
       "title": "Take a Breath",
       "group": "Interactive",

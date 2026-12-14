@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comfort engineering</title>
+<meta name="description" content="How much tea can a rocking chair retain? How easily can its occupant be extracted?">
+<link rel="canonical" href="https://ajin.im/is/writing/comfort-engineering/">
+<meta property="og:title" content="Comfort engineering">
+<meta property="og:description" content="How much tea can a rocking chair retain? How easily can its occupant be extracted?">
+<meta property="og:url" content="https://ajin.im/is/writing/comfort-engineering/">
+<style>
+html,body{margin:0;background:#172522;color:#e8eee5}
+.signature{font:italic 12px Georgia,serif;text-align:right;max-width:510px;padding:0 12px 14px;margin:auto;box-sizing:border-box}
+.signature a{color:inherit}
+html[data-browse-opening] .signature{display:none}
+.cursor-interaction{cursor:pointer}
+.signature{padding-top:10px}
+
+#comfort-retry {width:100%;container-type:inline-size}
+#comfort-retry * {box-sizing:border-box}
+#comfort-retry .lab {max-width:510px;margin:0 auto;padding:10px 11px;background:#172522;color:#e8eee5;font:14px/1.3 Arial,sans-serif;color-scheme:dark;text-align:left}
+#comfort-retry .kicker{font-size:11px;letter-spacing:.5px;color:#b0c3b5;margin-bottom:2px}
+#comfort-retry h1{font:500 24px/1.1 Arial,sans-serif;color:#e8eee5;letter-spacing:-.6px;margin:0 0 8px}
+#comfort-retry button {font:inherit;touch-action:manipulation;padding:0;min-height:44px;border-radius:3px}
+#comfort-retry nav{display:grid;grid-template-columns:.91fr 1.09fr;gap:5px;margin-bottom:6px}
+#comfort-retry .tab{background:transparent;border:1px solid #526e5e;color:#ccddd0;font-size:13px;white-space:nowrap}
+#comfort-retry .tab[aria-selected=true],#comfort-retry .exit{background:#a8c3a9;color:#15251d;border:1px solid #a8c3a9;font-weight:600}
+#comfort-retry .num{font:11px monospace;margin-right:4px}
+#comfort-retry section[hidden]{display:none}
+#comfort-retry .field{position:relative;background:#101d19;border:1px solid #3e574b;border-radius:3px;isolation:isolate}
+#comfort-retry .diagram{display:block;width:100%;height:auto}
+#comfort-retry .pause{position:absolute;bottom:1px;left:2px;min-width:44px;padding:0 6px;border:0;background:transparent;color:#d0dfd1;display:grid;place-items:center;font-size:12px}
+#comfort-retry .controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 4px}
+#comfort-retry .control{min-width:0;position:relative}
+#comfort-retry .control label{display:flex;justify-content:space-between;align-items:baseline;gap:3px;font-size:14px;color:#cfdbd0}
+#comfort-retry .control output{font:600 15px monospace;color:#e8eee5;white-space:nowrap;margin:0}
+#comfort-retry .control output.tea{color:#e4aa63}
+#comfort-retry input[type=range]{display:block;width:100%;height:35px;margin:0;accent-color:#b3cdb3;appearance:auto;background:transparent;padding:0;border:0;touch-action:pan-y}
+#comfort-retry .metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #40574a;padding:7px 0 1px}
+#comfort-retry .metrics>div+div{border-left:1px solid #40574a;padding-left:12px}
+#comfort-retry .label{font:12px/1.15 Arial,sans-serif;color:#becfc1}
+#comfort-retry .value{font:500 22px/1.2 monospace;letter-spacing:-.7px;margin-top:3px;white-space:nowrap}
+#comfort-retry .unit{font-size:13px;color:#b4c7ba}
+#comfort-retry .exit{width:100%;font-size:14px}
+#comfort-retry .warning{color:#f0b36e}
+#comfort-retry .seatReadouts{position:absolute;left:10px;top:36px;pointer-events:none}
+#comfort-retry .seatReadouts .second{margin-top:11px}
+#comfort-retry .result{font:500 16px/1.25 Arial,sans-serif;color:#cce0cd;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+#comfort-retry .result:before{content:'';display:block;width:7px;height:7px;background:currentColor;border-radius:50%}
+#comfort-retry .result.warning{color:#f2b768}
+#comfort-retry .hidden-result{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@container (max-width:344px){#comfort-retry .num{display:none}#comfort-retry .controls{gap:12px}}
+@container (min-width:405px){#comfort-retry .lab{padding:15px}#comfort-retry .controls{margin:12px 0 8px;gap:24px}#comfort-retry .seatReadouts{top:19%;left:4%}#comfort-retry .seatReadouts .second{margin-top:18px}#comfort-retry nav{margin-bottom:9px}#comfort-retry .metrics{padding-top:10px}}
+</style>
+<noscript><style>#comfort-retry nav,#comfort-retry section{display:none}</style></noscript>
+</head>
+<body>
+<main aria-label="Comfort engineering" id="comfort-retry">
+
+<div class="lab"><header><div class="kicker">OBSERVATORY OF BEHAVIORAL MECHANICS</div><h1>Comfort engineering</h1></header><nav role="tablist" aria-label="Test stations"><button class="tab cursor-interaction" id="tab0" role="tab" aria-selected="true" aria-controls="ride"><span class="num">01</span> Tea retention</button><button class="tab cursor-interaction" id="tab1" role="tab" aria-selected="false" aria-controls="seat"><span class="num">02</span> Occupant extraction</button></nav>
+<section id="ride" role="tabpanel" aria-labelledby="tab0">
+<div class="field"><svg class="diagram" viewBox="0 0 340 180" role="img" aria-label="Rocking chair with mounted tea mug, shown with enlarged liquid cross section"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#688171" stroke-opacity=".13" stroke-width=".65"/></pattern><clipPath id="cup"><rect x="-35" y="-100" width="70" height="100"/></clipPath></defs><rect width="340" height="180" fill="url(#grid)"/><path d="M8 166H218" stroke="#6b8574"/><g transform="translate(108 166) scale(.14)"><g id="rocker"><g id="rideChair"></g><g transform="translate(270 -650)"><path d="M-51 0H50V9H-51Z" fill="#718c79"/><rect x="-35" y="-100" width="70" height="100" fill="#91ab93" fill-opacity=".14"/><g clip-path="url(#cup)"><path id="smallTea" fill="#d89b4f"/></g><path d="M-38 -100V0Q0 7 38 0V-100M38 -84Q78 -94 76 -62Q72 -35 38 -45" fill="none" stroke="#d8e6d5" stroke-width="6"/></g></g></g><circle id="contact" cy="166" r="2" fill="#d5e5d4"/><path d="M219 12V167" stroke="#40574a" stroke-width=".8"/><text x="230" y="17" font-size="13" fill="#b0c3b5">Mug detail</text><g transform="translate(275 127)"><g id="detailCup"><rect x="-35" y="-100" width="70" height="100" fill="#819d85" fill-opacity=".13"/><g clip-path="url(#cup)"><path id="tea" fill="#d89b4f"/><path id="surface" stroke="#f0ba73" stroke-width="2" fill="none"/></g><path d="M-38 -100V0Q0 6 38 0V-100M38 -83Q66 -94 66 -65Q64 -44 38 -48" stroke="#dce8d7" stroke-width="2.4" fill="none"/><path d="M-38 -100H38" stroke="#a6c1ac" stroke-dasharray="4 3"/><circle id="rim" cy="-100" r="4" fill="#f0b36e" opacity="0"/></g></g><text x="276" y="164" text-anchor="middle" font-size="13" fill="#b0c3b5">Ø 70 × 100 mm</text><text x="210" y="17" text-anchor="end" font-size="13" fill="#9cb4a3">R 1,000 mm<tspan x="210" dy="16">T 1.73 s</tspan></text><g id="drops"></g></svg><button class="pause cursor-interaction" id="pause" aria-label="Pause motion">Pause</button></div>
+<div class="controls"><div class="control"><label for="amp">Rocking <output id="ampValue"></output></label><input class="cursor-interaction" type="range" id="amp" min="0" max="16" step=".5" value="8"></div><div class="control"><label for="fill">Tea <output class="tea" id="fillValue"></output></label><input class="cursor-interaction" type="range" id="fill" min="70" max="95" step="1" value="85"></div></div>
+<div class="result" id="rideStatus" aria-live="polite">Tea retained</div>
+<div class="metrics">
+<div><div class="label" id="marginLabel">Minimum rim clearance</div><div class="value" id="margin"></div></div>
+<div><div class="label">Peak acceleration</div><div class="value" id="accel"></div></div>
+</div>
+</section>
+<section id="seat" hidden role="tabpanel" aria-labelledby="tab1"><div class="field"><svg class="diagram" viewBox="0 0 340 220" role="img" aria-label="A featureless articulated mannequin performs an assisted rise from a rocking chair with its feet fixed"><rect width="340" height="220" fill="url(#grid)"/><path d="M10 200H330" stroke="#6b8574"/><g transform="translate(182 200) scale(.112)"><g id="seatChair"></g></g><g id="startPose"></g><g id="seatBody"></g><g id="seatGuide"></g><text id="exitStage" x="10" y="19" font-size="14" fill="#b0c3b5">Seated</text><text x="10" y="215" font-size="13" fill="#9cb4a3">Rockers locked</text></svg><div class="seatReadouts"><div class="label">Hip rise</div><div class="value" id="pelvis"></div><div class="label second">Trunk rotation</div><div class="value" id="rotation"></div></div></div><div class="controls"><div class="control"><label for="height">Seat height <output id="heightValue"></output></label><input class="cursor-interaction" type="range" id="height" min="340" max="480" step="10" value="360"></div><div class="control"><label for="recline">Recline <output id="reclineValue"></output></label><input class="cursor-interaction" type="range" id="recline" min="8" max="35" step="1" value="30"></div></div><div class="footer"><button class="exit cursor-interaction" id="exitRun">Extract occupant</button></div><span id="exitResult" class="hidden-result" aria-live="polite"></span></section></div><noscript><p>Enable JavaScript to test tea retention and occupant extraction in a rocking chair.</p></noscript>
+</main>
+<footer class="signature"><a href="/" target="_self">ajin.im</a></footer>
+<script>
+(()=>{const root=document.getElementById('comfort-retry'),$=id=>root.querySelector('#'+id),rad=x=>x*Math.PI/180,g=9.81,R=1,T=1.73,w=2*Math.PI/T,r=.035,H=.1,u=.27,N=360,dt=T/N,zeta=.05;
+let tab=0,phase=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),samples=[],stats={};
+function chair(h,a){let x=-210,y=-h,b=rad(a),bx=x-650*Math.sin(b),by=y-650*Math.cos(b),arm=y-230,ax=x-230*Math.tan(b);return `<g stroke="#cad8c2" stroke-linecap="round" stroke-linejoin="round"><path d="M-425 -94.81A1000 1000 0 0 0 425 -94.81L425 -128.07A970 970 0 0 1 -425 -128.07Z" fill="#728e79" stroke-width="5"/><path d="M-300 -62Q-245 -210 ${x} ${y}L${bx} ${by}" stroke="#97af91" stroke-width="32" fill="none"/><path d="M265 -66Q235 -230 207 ${y}" stroke="#97af91" stroke-width="30" fill="none"/><path d="M-250 -205Q0 -198 240 -220" stroke="#8da487" stroke-width="22" fill="none"/><path d="M${x-8} ${y-8}Q0 ${y+5} 225 ${y-18}Q243 ${y-14} 242 ${y+4}Q0 ${y+35} ${x-10} ${y+15}Z" fill="#bac7ab" stroke-width="4"/><path d="M${x} ${y}L${bx} ${by}" stroke="#c9d5bd" stroke-width="4" fill="none"/><path d="M${bx-10} ${by}L${bx+47} ${by-8}Q${bx+65} ${by-1} ${bx+57} ${by+32}L${bx+10} ${by+39}Z" fill="#bac7ab" stroke-width="4"/><path d="M${x-105*Math.sin(b)} ${y-105*Math.cos(b)}L${x-590*Math.sin(b)+27} ${y-590*Math.cos(b)}" stroke="#93a98a" stroke-width="16" fill="none"/><path d="M${x-350*Math.sin(b)} ${y-350*Math.cos(b)}l48 -12M${x-500*Math.sin(b)} ${y-500*Math.cos(b)}l48 -12" stroke="#93a98a" stroke-width="13"/><path d="M183 ${y-9}L162 ${arm+12}" stroke="#93aa8f" stroke-width="25"/><path d="M${ax} ${arm}Q-32 ${arm+12} 243 ${arm-8}" stroke="#9eb49a" stroke-width="28" fill="none"/><path d="M${ax} ${arm-12}Q-32 ${arm} 243 ${arm-20}" stroke="#d1ddc7" stroke-width="3" fill="none"/></g>`}
+$('rideChair').innerHTML=chair(420,17);
+function force(t,A,C){let th=A*Math.sin(w*t),d=A*w*Math.cos(w*t),dd=-w*w*th,c=Math.cos(th),s=Math.sin(th),v=.65+H-C-R;let ax=(R-u*s+v*c)*dd+(-u*c-v*s)*d*d,az=(-u*c-v*s)*dd+(u*s-v*c)*d*d;return {th,ax,target:r*(-ax*c+(g+az)*s)/(ax*s+(g+az)*c)}}
+function calc(){let amp=+$('amp').value,depth=+$('fill').value,A=rad(amp),C=H-depth/1000,k=1.84118/r,wn=Math.sqrt(g*k*Math.tanh(k*(H-C))),q=0,dq=0,peak=0,acc=0;let fun=(t,y,v)=>wn*wn*(force(t,A,C).target-y)-2*zeta*wn*v;samples=[];for(let i=0;i<8*N;i++){let t=i*dt;if(i>=7*N){let f=force(t,A,C);samples.push({th:f.th,q});peak=Math.max(peak,Math.abs(q));acc=Math.max(acc,Math.abs(f.ax))}let a=fun(t,q,dq),b=fun(t+dt/2,q+dq*dt/2,dq+a*dt/2),c=fun(t+dt/2,q+(dq+a*dt/2)*dt/2,dq+b*dt/2),d=fun(t+dt,q+(dq+b*dt/2)*dt,dq+c*dt);q+=dt*(dq+2*(dq+a*dt/2)+2*(dq+b*dt/2)+(dq+c*dt))/6;dq+=dt*(a+2*b+2*c+d)/6;}stats={amp,depth,ml:Math.round(Math.PI*35*35*depth/1000),margin:(C-peak)*1000,acc:acc/g};$('ampValue').textContent='±'+amp+'°';$('fillValue').textContent=stats.ml+' mL';$('fill').setAttribute('aria-valuetext',stats.ml+' millilitres, '+(100-depth)+' millimetres below rim');restartTea()}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let clock=0,loss=0,beads=[],wet=false,stopped=false,peakIndex=0,paused=false;
+function pauseLabel(){
+ $("pause").style.visibility=stats.amp===0?'hidden':'visible';
+ const label=stopped?'Replay':running?'Pause':'Play';
+ $('pause').textContent=label;
+ $('pause').setAttribute('aria-label',label+' tea test');
+}
+function restartTea(){
+ clock=0;phase=0;loss=0;beads=[];wet=false;
+ peakIndex=samples.reduce((p,f,i)=>Math.abs(f.q)>Math.abs(samples[p].q)?i:p,0);
+ const spill=stats.margin<0;
+ $('marginLabel').textContent=spill?'Over rim by':'Minimum rim clearance';
+ $('margin').innerHTML=Math.abs(stats.margin).toFixed(1)+' <span class="unit">mm</span>';
+ $('accel').innerHTML=stats.acc.toFixed(2)+' <span class="unit">g</span>';
+ $('margin').classList.toggle('warning',spill);
+ $('rideStatus').classList.remove('warning');
+ $('rideStatus').textContent=spill?'Testing containment…':'Tea retained';
+ $('amp').setAttribute('aria-valuetext',stats.amp+' degrees each way');
+ stopped=reduced.matches||stats.amp===0;
+ running=!stopped&&!paused;
+ if(!running&&stats.amp>0)phase=peakIndex*dt;
+ last=performance.now();
+ paint(0);pauseLabel();
+}
+function paint(elapsed){
+ clock+=elapsed;phase=(phase+elapsed)%T;
+ const f=samples[Math.round(phase/dt)%N],c=Math.cos(f.th),s=Math.sin(f.th);
+ let deg=f.th*180/Math.PI,x=R*f.th*1000,q=f.q*1000,side=Math.sign(q);
+ const over=Math.max(0,Math.abs(q)+stats.depth-100);
+ const added=Math.max(0,over-loss);
+ const rx=side*38*c+100*s,ry=side*38*s-100*c;
+ const big=[275+.76*rx,127+.76*ry],small=[108+.14*(x+270*c-350*s+rx),26+.14*(270*s+350*c+ry)];
+ if(added>0.00001){
+   if(!wet){
+    $('rideStatus').textContent='Tea escaped';
+    $('rideStatus').classList.add('warning');wet=true;
+    for(let j=0;j<5;j++)beads.push({big,small,side,born:clock-j*.014,speed:28+j*8,r:1.8+j*.35});
+   }
+   if(added>.018)beads.push({big,small,side,born:clock,speed:32+19*Math.sin(clock*61),r:2+Math.min(1.5,added*4)});
+   loss=over;
+ }
+ const h=stats.depth-loss,y1=-h+q,y2=-h-q,d='M-35 '+y1+'L35 '+y2+'V0H-35Z';
+ $('rocker').setAttribute('transform','translate('+x+' 0) rotate('+deg+' 0 -1000)');
+ $('contact').setAttribute('cx',108+x*.14);
+ $('detailCup').setAttribute('transform','rotate('+deg+') scale(.76)');
+ $('tea').setAttribute('d',d);$('smallTea').setAttribute('d',d);
+ $('surface').setAttribute('d','M-35 '+y1+'L35 '+y2);
+ $('rim').setAttribute('cx',side*35);$('rim').setAttribute('opacity',over>0&&over>=loss-.06?'1':'0');
+ beads=beads.filter(b=>clock-b.born<.56);
+ let ink='';
+ for(const b of beads){
+   const age=clock-b.born+(stopped&&clock===0?.105:0);
+   for(const large of [true,false]){
+     const [sx,sy]=large?b.big:b.small;
+     const distance=large?(b.side>0?335-sx:sx-224):18;
+     const px=sx+b.side*(1-Math.exp(-age*b.speed/9))*distance*.83;
+     const py=sy+age*(age*(large?645:441)-39);
+     const fade=Math.min(1,((large?150:164)-py)/15);
+     if(fade<=0)continue;
+     const size=large?b.r:Math.min(1.3,b.r*.45);
+     ink+='<ellipse fill="#edab53" cx="'+px+'" cy="'+py+'" rx="'+size+'" ry="'+size*(1+age*1.6)+'" opacity="'+fade+'"/>';
+   }
+ }
+ $('drops').innerHTML=ink;
+}
+$('pause').onclick=()=>{
+ if(stopped||!running&&clock===0){
+  if(!stats.amp)return;
+  paused=false;restartTea();phase=0;loss=0;beads=[];wet=false;
+  stopped=false;running=true;
+  if(stats.margin<0){$('rideStatus').textContent='Testing containment…';$('rideStatus').classList.remove('warning')}
+ }else{running=!running;paused=!running}
+ last=performance.now();pauseLabel();
+};
+function tick(now){
+ if(running&&tab===0){
+   const step=Math.min(.04,Math.max(0,(now-last)/1000),3*T-clock);
+   paint(step);
+   if(clock>=3*T-.000001){stopped=true;running=false;pauseLabel()}
+ }
+ last=now;requestAnimationFrame(tick)
+}
+let h=.36,a=30,exitFrame=0,progress=0,secondTry=false,falling=false,stumble=false;
+function firstAttempt(ms){
+ falling=ms>=1680;
+ if(ms<950)return .32*ms/950;
+ if(ms<1350)return .32+.16*(ms-950)/400;
+ if(ms<1680)return .48+.14*ease((ms-1350)/330);
+ if(ms<1830)return .62;
+ if(ms<2220)return .62-.30*Math.pow((ms-1830)/390,1.45);
+ if(ms<2670)return .32*(1-(ms-2220)/450);
+ if(ms<2860)return .046*Math.sin(Math.PI*(ms-2670)/190);
+ return 0;
+}
+const sc=112,ox=182,oy=200,ankle=[.205,.075],stand=.94;
+const mix=(a,b,t)=>a+(b-a)*t,lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)],ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)},dir=a=>[Math.sin(rad(a)),Math.cos(rad(a))],add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k],sp=p=>[ox+p[0]*sc,oy-p[1]*sc];
+function joint(start,end,l1,l2,sign){let dx=end[0]-start[0],dy=end[1]-start[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,along=(l1*l1-l2*l2+d*d)/(2*d),off=Math.sqrt(Math.max(0,l1*l1-along*along));return [start[0]+along*ux-sign*uy*off,start[1]+along*uy+sign*ux*off]}
+function pose(t){let hip=[-.115,h+.09],angle=-a;if(t<.32){angle=mix(-a,30,ease(t/.32))}else if(t<.48){hip=lerp(hip,[.005,h+.14],ease((t-.32)/.16));angle=30}else{let k=ease((t-.48)/.52);hip=lerp([.005,h+.14],[.19,stand],k);angle=mix(30,0,k)}if(stumble&&falling&&t>.32){angle-=15*ease((.62-t)/.30)}else if(stumble&&falling){angle=mix(-a,15,ease(t/.32))}let shoulder=add(hip,dir(angle),.49),head=add(shoulder,dir(angle*.55),.155),knee=joint(hip,ankle,.44,.43,1);let planted=[.075,h+.249],release=stumble?0:ease((t-.52)/.19),hang=add(shoulder,dir(175-angle*.18),.51),wrist=lerp(planted,hang,release);let dx=wrist[0]-shoulder[0],dy=wrist[1]-shoulder[1],d=Math.hypot(dx,dy);if(d>.534){wrist=add(shoulder,[dx/d,dy/d],.534)}let elbow=joint(shoulder,wrist,.285,.25,-1),hand=lerp(add(wrist,[1,0],.058),add(wrist,[0,-1],.065),release);return{hip,angle,shoulder,head,knee,wrist,elbow,hand,release}}
+const path=(...pts)=>pts.map((p,i)=>(i?'L':'M')+sp(p).join(' ')).join(' '),line=(a,b,w,c)=>`<path d="${path(a,b)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`,dot=(p,r,c,s='none')=>`<circle cx="${sp(p)[0]}" cy="${sp(p)[1]}" r="${r}" fill="${c}" stroke="${s}" stroke-width="1"/>`;
+function drawExit(t){let p=pose(t),b=pose(0),E=pose(1),H=p.hip,K=p.knee,S=p.shoulder,D=p.head,n=[Math.cos(rad(p.angle)),-Math.sin(rad(p.angle))],neck=add(S,dir(p.angle*.55),.07),foot=path([.155,.05],[.16,.009],[.352,.009],[.36,.023],[.334,.043],[.24,.052],[.213,.079],[.165,.073])+'Z';
+let torso=path(add(H,n,-.06),add(S,n,-.075),add(S,n,.062),add(H,n,.071))+'Z';
+$('seatBody').innerHTML=`<path d="${foot}" fill="#a5b9a6" stroke="#d8e4d4" stroke-width=".8"/>${line(ankle,K,10,'#a6bbaa')}${line(K,H,14,'#c2d2be')}<path d="${torso}" fill="#b5c9b4" stroke="#d5e1d1" stroke-width=".8"/>${line(S,neck,6,'#bacdb9')}<ellipse cx="${sp(D)[0]}" cy="${sp(D)[1]}" rx="7.6" ry="10.4" transform="rotate(${p.angle*.55} ${sp(D).join(' ')})" fill="#c6d7c3" stroke="#e3eadf" stroke-width=".9"/>${line(S,p.elbow,7.4,'#89a790')}${line(p.elbow,p.wrist,5.8,'#9fb6a0')}${line(p.wrist,p.hand,4.2,'#c2d2be')}${[S,p.elbow,K,ankle].map(q=>dot(q,3,'#506e5c','#d9e4d6')).join('')}${dot(H,4,'#d89b4f','#ead6b0')}`;
+if(t===0){
+ $('startPose').innerHTML=$('seatBody').innerHTML;
+ $('startPose').querySelectorAll('[stroke]').forEach(node=>{if(node.getAttribute('stroke')!=='none')node.setAttribute('stroke','#cbe1cb')});
+}
+$('startPose').setAttribute('opacity',Math.min(.24,t*1.3));
+const rot=Math.round(a+(falling?p.angle:t<.32?p.angle:30));
+const lift=Math.round((H[1]-b.hip[1])*100);
+$('pelvis').innerHTML=lift+' <span class="unit">cm</span>';
+$('rotation').textContent=rot+'°';
+const [baseX,baseY]=sp(b.hip),[liveX,liveY]=sp(H);
+const trail=Array.from({length:30},(_,i)=>sp(pose(.32+Math.max(0,t-.32)*i/29).hip).join(',')).join(' ');
+const pointer=!falling&&t>=.32&&t<.65&&p.release<.6;
+let guides='';
+if(rot>0){
+ const tip=(theta,r)=>sp(add(b.hip,dir(theta),r)).join(' ');
+ guides+='<path fill="none" stroke="#d8a159" stroke-width="1.2" opacity=".9" d="M'+tip(-a,.62)+'A69.44 69.44 0 0 1 '+tip(rot-a,.62)+'"/>';
+ for(const angle of [-a,rot-a])guides+='<path d="M'+tip(angle,.565)+'L'+tip(angle,.655)+'" stroke="#f0b36e" stroke-width="1.5"/>';
+}
+if(lift>0){
+ guides+='<g stroke="#9bbc9f" stroke-width="1" fill="none"><path d="M'+baseX+' '+baseY+'H274M'+liveX+' '+liveY+'H274" stroke-dasharray="3 4" opacity=".65"/><path d="M269 '+baseY+'h10M274 '+baseY+'V'+liveY+'h5h-10"/><polyline points="'+trail+'" stroke="#e5ae67" stroke-width="1.5" stroke-dasharray="2 3"/></g>';
+}
+if(pointer)guides+='<path d="M'+sp([.103,h+.36]).join(' ')+'V'+sp([.103,h+.265])[1]+'m-4 -5l4 5 4 -5" stroke="#f0b36e" stroke-width="1.8" fill="none"/>';
+$('seatGuide').innerHTML=guides;
+const eventually=t===1&&secondTry;
+$('exitStage').textContent=t===0?'Seated':falling?(t>.30?'Push off':'Seated'):t<.32?'Lean forward':t<.48?'Brace on armrest':t<.65?'Push off':t<1?'Extend legs':'Occupant extracted';
+if(eventually){
+ const aside=document.createElementNS('http://www.w3.org/2000/svg','tspan');
+ aside.setAttribute('x','10');aside.setAttribute('dy','16');
+ aside.textContent=' (eventually).';$('exitStage').append(aside);
+}
+root.querySelector('.seatReadouts').style.top=eventually?'23%':'';
+$('exitStage').setAttribute('fill',pointer||t===1?'#f0b36e':'#c6d7c9');
+if(t===1)$('exitResult').textContent=(eventually?'Occupant extracted (eventually).':'Occupant extracted.')+' Hip rise '+lift+' centimetres. Trunk rotation '+rot+' degrees.';
+}
+function seating(){
+ cancelAnimationFrame(exitFrame);exitFrame=0;progress=0;secondTry=false;falling=false;stumble=false;
+ h=+$('height').value/1000;a=+$('recline').value;
+ $('heightValue').textContent=Math.round(h*100)+' cm';$('reclineValue').textContent=a+'°';
+ $('height').setAttribute('aria-valuetext',Math.round(h*100)+' centimetres');
+ $('recline').setAttribute('aria-valuetext',a+' degrees');
+ $('seatChair').innerHTML=chair(h*1000,a);
+ $('exitRun').textContent='Extract occupant';$('exitResult').textContent='';
+ drawExit(0);
+}
+function show(i){
+ if(tab===1&&i!==1&&exitFrame)seating();
+ tab=i;['ride','seat'].forEach((id,k)=>{$(id).hidden=i!==k;$('tab'+k).setAttribute('aria-selected',i===k?'true':'false')});
+}
+$('exitRun').onclick=()=>{
+ seating();const start=performance.now();$('exitRun').textContent='Restart extraction';
+ secondTry=h<=.36&&a>=32;
+ function run(now){
+   const ms=Math.max(0,now-start),delay=secondTry?3210:0;
+   stumble=secondTry&&!reduced.matches&&ms<delay;
+   falling=false;
+   progress=reduced.matches?1:stumble?firstAttempt(ms):Math.min(1,(ms-delay)/(secondTry?3290:4000));
+   drawExit(progress);
+   if(progress<1)exitFrame=requestAnimationFrame(run);
+   else{exitFrame=0;$('exitRun').textContent='Repeat extraction'}
+ }
+ run(start);
+};
+$('amp').oninput=calc;$('fill').oninput=calc;$('height').oninput=seating;$('recline').oninput=seating;
+for(const i of [0,1]){
+ const button=$('tab'+i);button.onclick=()=>show(i);
+ button.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();$('tab'+(1-i)).focus();show(1-i)}}
+}
+calc();seating();show(1);requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
