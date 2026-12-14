@@ -139,10 +139,19 @@ html { height: 100%; }
 .surface.long-opening { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .opening-actions { display: flex; justify-content: space-between; align-items: center; }
 .opening-actions .full-link {
-  display: inline-flex; align-items: center; min-height: 44px; flex: none;
-  font: 500 19px/1.25 var(--type); text-decoration: underline; text-underline-offset: .16em;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  min-width: 0; margin-inline-start: 4px; color: var(--ink);
+  font: 500 15px/1.3 var(--labels); text-decoration: none;
 }
-.surface .opening-actions .piece-engagement { width: auto; min-width: 0; flex: 1; }
+.opening-actions .full-link span {
+  text-decoration: underline 1px #a49a8d; text-underline-offset: .19em;
+}
+.opening-actions .full-link:is(:hover, :focus-visible) span { text-decoration-color: currentColor; }
+.opening-actions .full-link svg { flex: none; width: 16px; height: 16px; }
+.opening-actions .full-link[target="_self"] svg { transform: rotate(45deg); }
+.surface .opening-actions .piece-engagement {
+  width: auto; min-width: 100px; flex: 1; padding-inline: 4px;
+}
 .entrance-card { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr) auto auto; }
 .entrance-card picture { display: block; min-height: 0; }
 .entrance-card img { display: block; width: 100%; height: 100%; object-fit: contain; }

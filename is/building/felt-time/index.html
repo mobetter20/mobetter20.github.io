@@ -9,22 +9,26 @@
   <style>
     /* Standalone page shell. The instrument styles below are self-contained. */
     html{color-scheme:light dark}
-    body{margin:0;background:#f8f7f4;color:#30342e;padding:24px 12px;font-family:Arial,sans-serif}
+    body{margin:0;background:#f8f7f4;color:#30342e;padding:16px 12px;font-family:Arial,sans-serif}
     @media(prefers-color-scheme:dark){body{background:#171918;color:#e0e0da}}
-    #ft6{max-width:580px;margin:auto;padding:6px 4px 18px;font-family:Arial,sans-serif}
+    #ft6{max-width:580px;margin:auto;padding:2px 4px 8px;font-family:Arial,sans-serif}
     #ft6 *{box-sizing:border-box}
-    #ft6 .selector{width:94%;max-width:420px;margin:12px auto 0;border:1px solid #646c5d;border-radius:4px;background:#b9c2aa;box-shadow:inset 1px 1px 3px #78816e,0 2px 3px #0002;overflow:hidden}
-    #ft6 button{font-family:"Courier New",monospace;cursor:pointer;-webkit-tap-highlight-color:transparent}
-    #ft6 .trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px;background:transparent;border:0;color:#232d21;text-align:left;font-size:13px;font-weight:600;line-height:1.4}
+    #ft6 .selector{width:97%;max-width:420px;margin:16px auto 0;border:1px solid #646c5d;border-radius:6px;background:#bfcaaf;box-shadow:inset 1px 1px 3px #78816e,0 2px 3px #0002;overflow:hidden}
+    #ft6 button{display:flex;align-items:center;width:100%;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    #ft6 .trigger{justify-content:center;gap:8px;padding:12px;background:#dae0d1;color:#33432e;font:600 14px Arial,sans-serif;min-height:44px}
     #ft6 .arrow{width:0;height:0;flex-shrink:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #46503f;transition:transform .15s}
     #ft6 .trigger[aria-expanded="true"] .arrow{transform:rotate(180deg)}
-    #ft6 .options{border-top:1px solid #87917c;background:#c5ceb8;padding:3px 0}
+    #ft6 .options{border-top:1px solid #87917c;background:#c5ceb8}
     #ft6 .options[hidden]{display:none}
-    #ft6 .option{display:block;width:100%;border:0;border-bottom:1px solid #aab49d;background:transparent;color:#232d21;padding:9px 12px;text-align:left;line-height:1.4;font-size:13px;font-weight:500}
+    #ft6 .option{gap:11px;border-bottom:1px solid #95a188;background:transparent;color:#232d21;padding:10px 12px;text-align:left;text-wrap:balance;font:600 14px/1.3 "Courier New",monospace;letter-spacing:-.02em;min-height:46px}
     #ft6 .option:last-child{border-bottom:0}
-    #ft6 .option:hover,#ft6 .option:focus-visible{background:#d7dfca;outline:none}
-    #ft6 .option[aria-pressed="true"]{background:#a1af93;font-weight:bold}
-    #ft6 .trigger:focus-visible,#ft6 .option:focus-visible{outline:2px solid #46503f;outline-offset:-3px}
+    #ft6 .option:hover,#ft6 .option:focus-visible{background:#d7dfca}
+    #ft6 .option::before{content:'';flex:none;border:6px solid transparent;border-left:9px solid #46553e;border-right:0}
+    #ft6 .option[aria-pressed="true"]::before{border:0;width:9px;height:9px;background:#243820;border-radius:50%}
+    #ft6 .option[aria-pressed="true"]{background:#9faf91;font-weight:bold}
+    #ft6 button:focus-visible{outline:2px solid #46503f;outline-offset:-3px}
+    @media(max-width:340px){#ft6 .selector{width:100%}#ft6 .option{padding-inline:9px}}
+    @media(max-height:530px){body{padding-block:8px}#ft6 svg{max-height:181px}}
     .maker{margin:0 auto;max-width:580px;text-align:center;font:11px/1.5 Arial,sans-serif;opacity:.7}
     .maker a{color:inherit}
     #browse-view:target .maker{display:none}
@@ -71,21 +75,22 @@
 <circle cx="120" cy="124" r="1.8" fill="#b4b4aa"/><circle cx="320" cy="124" r="1.8" fill="#b4b4aa"/>
 <text x="220" y="215" text-anchor="middle" fill="#434740" font-family="Arial" font-size="7" letter-spacing="2.5">DUAL ELAPSED TIME</text>
 </svg>
-<span id="ft6-selector-help" hidden>Open to choose a circumstance.</span>
+
+<!-- Rates are fictional and exaggerated for comic effect. -->
 <div class="selector">
-<button type="button" class="trigger" aria-expanded="false" aria-controls="ft6-options" aria-describedby="ft6-selector-help"><span id="ft6-selected">Choose a circumstance</span><span class="arrow" aria-hidden="true"></span></button>
-<div id="ft6-options" class="options" hidden>
-<!-- The rates are fictional, deliberately exaggerated for comic effect. -->
-<button type="button" class="option" data-rate="3" aria-pressed="false">Waiting for the kettle</button>
+<div id="top">
 <button type="button" class="option" data-rate="12" aria-pressed="false">Silence after telling a joke</button>
 <button type="button" class="option" data-rate="0.15" aria-pressed="false">Five more minutes in bed</button>
+<button type="button" class="option" data-rate="3" aria-pressed="false">Waiting for the kettle</button>
+</div>
+<button type="button" class="trigger" aria-expanded="false" aria-controls="ft6-options"><span id="ft6-selected">More situations</span><span class="arrow" aria-hidden="true"></span></button>
+<div id="ft6-options" class="options" hidden>
 <button type="button" class="option" data-rate="6" aria-pressed="false">Being sung Happy Birthday</button>
 <button type="button" class="option" data-rate="0.2" aria-pressed="false">Reading a good book</button>
 <button type="button" class="option" data-rate="8" aria-pressed="false">Waiting for a payment confirmation</button>
 <button type="button" class="option" data-rate="0.3" aria-pressed="false">The last hour of a holiday</button>
 <button type="button" class="option" data-rate="7" aria-pressed="false">Waiting for someone to finish showing you a video</button>
-</div>
-</div>
+</div></div>
 <noscript><p style="text-align:center;font-size:13px">Enable JavaScript to run the watches.</p></noscript>
 </main>
 <footer class="maker">made by <a href="/" target="_self">ajin.im</a></footer>
@@ -109,6 +114,8 @@ const trigger=root.querySelector('.trigger'),panel=root.querySelector('.options'
 const selector=root.querySelector('.selector'),selected=root.querySelector('#ft6-selected');
 function expand(open){
   panel.hidden=!open;
+  selected.textContent=open?'Fewer situations':'More situations';
+  if(open){requestAnimationFrame(()=>panel.scrollIntoView({block:'nearest'}));}else{window.scrollTo(0,0);}
   trigger.setAttribute('aria-expanded',String(open));
 }
 trigger.addEventListener('click',()=>expand(panel.hidden));
@@ -116,7 +123,7 @@ root.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!panel.hidden){expand(false);trigger.focus();}
 });
 document.addEventListener('pointerdown',e=>{
-  if(!selector.contains(e.target))expand(false);
+  if(!panel.hidden&&!selector.contains(e.target))expand(false);
 });
 let start=null,rate=1,raf=null;
 const dials={actual:{hand:root.querySelector('#ft6-actualHand'),digits:root.querySelector('#ft6-actualDigits'),last:-1,cx:120},felt:{hand:root.querySelector('#ft6-feltHand'),digits:root.querySelector('#ft6-feltDigits'),last:-1,cx:320}};
@@ -139,15 +146,29 @@ function frame(now){
 }
 options.forEach(option=>option.addEventListener('click',()=>{
   options.forEach(o=>o.setAttribute('aria-pressed',String(o===option)));
-  selected.textContent=option.textContent;
+  // Keep the selected situation visible when the remaining choices collapse.
+  if(panel.contains(option)){
+    const top=root.querySelector('#top');
+    const last=top.lastElementChild;
+    panel.insertBefore(last,option);
+    top.appendChild(option);
+  }
+
   expand(false);
-  trigger.focus({preventScroll:true});
+  option.focus({preventScroll:true});
   if(raf!==null)cancelAnimationFrame(raf);
   rate=Number(option.dataset.rate);
   display('actual',0);display('felt',0);
   start=performance.now();
   raf=requestAnimationFrame(frame);
 }));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const initial=options[0];
+  initial.setAttribute('aria-pressed','true');
+  rate=Number(initial.dataset.rate);
+  start=performance.now();
+  raf=requestAnimationFrame(frame);
+}
 })();
 </script>
 </body>
