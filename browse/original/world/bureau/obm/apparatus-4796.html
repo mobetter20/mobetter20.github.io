@@ -1,92 +1,203 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apparatus 4796 · Observatory of Behavioral Mechanics</title>
-<meta name="description" content="Why do small things from them hit so hard? An interactive apparatus from the Observatory of Behavioral Mechanics: the dependence of a response on how closely its source is tuned to the subject, treated as a driven-oscillator system.">
-<meta name="theme-color" content="#0B1322">
-<!-- TODO: replace with an OBM mark; reuses BIC favicon for now -->
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="obm.css">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; form-action &apos;none&apos;"><link rel="stylesheet" href="/browse/original/world/ui/world-arrival.css"><script defer src="/browse/original/world/ui/world-arrival.js"></script></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="theme-color" content="#172522">
+<meta name="description" content="Move the slider to see how “You did well.” lands depending on who says it. An interactive piece from the Observatory of Behavioral Mechanics.">
+<title>Why do the same words carry different weight?</title>
+<style>
+html,body{background:#172522;color:#e8eee5;margin:0;-webkit-text-size-adjust:100%}
+.cursor-interaction{cursor:pointer}
+.signature{max-width:510px;margin:auto;padding:10px 12px;text-align:right;font:italic 12px Georgia,serif;box-sizing:border-box}
+.signature a{color:inherit}
+html[data-browse-opening] .signature{display:none}
+#obm-ripple-4796 {container-type:inline-size;width:100%}
+#obm-ripple-4796 *{box-sizing:border-box}
+#obm-ripple-4796 .lab{max-width:510px;background:#172522;color:#e8eee5;margin:auto;font:14px/1.28 Arial,sans-serif;text-align:left;padding:6px 11px 6px;color-scheme:dark}
+#obm-ripple-4796 .bureau{font:11px/1.25 Arial,sans-serif;color:#b5c8ba;letter-spacing:.5px}
+#obm-ripple-4796 h1{font:500 25px/1.1 Arial,sans-serif;letter-spacing:-.6px;text-wrap:balance;margin:3px 0 6px;color:#edf3ea}
+#obm-ripple-4796 .unit{background:#101d19;border-radius:4px;border:1px solid #40574a;overflow:hidden}
+#obm-ripple-4796 .field,#obm-ripple-4796 .plot{position:relative;background-image:linear-gradient(to right,#69896e15 1px,transparent 1px),linear-gradient(to bottom,#69896e15 1px,transparent 1px);background-size:18px 18px}
+#obm-ripple-4796 .field{height:158px}
+#obm-ripple-4796 .plot{height:121px;border-top:1px solid #40574a}
+#obm-ripple-4796 .unit svg{display:block;width:100%;height:100%;font-family:Arial,sans-serif}
+#obm-ripple-4796 .caption{font:11px/1.2 Arial,sans-serif;letter-spacing:1.3px;color:#c4d7ca;position:absolute;top:8px;left:12px}
+#obm-ripple-4796 label{display:block;color:#e0eae0;margin:7px 0 0;font:14px/18px Arial,sans-serif}
+#obm-ripple-4796 input[type=range]{display:block;width:100%;margin:0;padding:0;height:44px;touch-action:pan-y;appearance:none;background:transparent;accent-color:#efbc77}
+#obm-ripple-4796 input::-webkit-slider-runnable-track{background:linear-gradient(to right,#eeb975 var(--level),#51665b var(--level));height:5px;border-radius:5px}
+#obm-ripple-4796 input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:#f2c383;border:2px solid #18241f;border-radius:50%;margin-top:-8.5px;box-shadow:0 0 0 1px #f2c383}
+#obm-ripple-4796 input::-moz-range-thumb{width:20px;height:20px;background:#f2c383;border-radius:50%}
+#obm-ripple-4796 input::-moz-range-track{height:5px;background:#51665b}
+#obm-ripple-4796 input::-moz-range-progress{height:5px;background:#eeb975}
+#obm-ripple-4796 .scale{display:grid;grid-template-columns:1fr 1fr 1fr;font:13px/16px Arial,sans-serif;margin-top:3px;color:#b7cdbf}
+#obm-ripple-4796 .scale span:nth-child(2){text-align:center}
+#obm-ripple-4796 .scale span:last-child{text-align:right}
+#obm-ripple-4796 .scale .chosen{color:#f3c484;font-weight:600}
+#obm-ripple-4796 .sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+@container(min-width:420px){
+#obm-ripple-4796 .lab{padding:16px}
+#obm-ripple-4796 h1{font-size:29px;margin:8px 0 14px}
+#obm-ripple-4796 .field{height:188px}
+#obm-ripple-4796 .plot{height:151px}
+#obm-ripple-4796 label{margin-top:13px}
+}
+</style>
+<noscript><style>#obm-ripple-4796 :is(.unit,label,input,.scale){display:none}</style></noscript>
+</head>
 <body>
-<main class="obm-page">
-
-  <header class="obm-masthead">
-    <span>observatory of behavioral mechanics</span>
-    <span class="sep">·</span>
-    <span>apparatus 4796 · resonance</span>
-  </header>
-
-  <h1 class="obm-question">Why do small things from them hit so hard?</h1>
-  <p class="obm-designation">How hard a small input lands, set by how closely its source is tuned to you.</p>
-
-  <p class="obm-framing">A response out of proportion to its cause is usually read as oversensitivity, a fault in the person who felt it. The apparatus below holds the input fixed and changes only one thing: how closely its source is tuned to you. The same small push is delivered the whole time. Move the source across the dial and watch the size of what it produces.</p>
-
-  <figure class="obm-figure" data-apparatus aria-label="Interactive apparatus 4796: a driven bob beside its resonance curve">
-    <script type="application/json" class="obm-config">
-    {
-      "type": "resonance",
-      "bob": { "rgb": "77,169,255" },
-      "physics": { "wn": 1.0, "zeta": 0.06, "F0": 1.0, "wMin": 0.4, "wMax": 1.6, "wDefault": 0.55, "thetaMax": 0.9, "speed": 2.2 },
-      "sliderLabel": "the source",
-      "leftLabel": "a stranger",
-      "rightLabel": "past you",
-      "respLabel": "how hard it landed",
-      "inputLabel": "the input",
-      "method": "the push never changes. drag the source toward you and watch how hard the same small thing lands.",
-      "initialTrans": "The bob barely moves. The same small push is reaching it the whole time. Drag the source toward you and watch what changes.",
-      "translations": {
-        "off": "Far from you, the push lands and almost nothing happens. From a stranger the remark passes through.",
-        "approaching": "The swing is growing. The push has not changed. The source is only getting closer to your pitch.",
-        "resonance": "<b>The same small push now swings the bob across the stage.</b> Nothing about it got bigger. It is simply coming from exactly where you are tuned to receive it.",
-        "past": "Past the match, the swing falls away again. Off your pitch by a little, the same push barely reaches you."
-      },
-      "axisX": "the source",
-      "axisY": "how hard",
-      "canvasBg": "#0A1322",
-      "canvasAria": "A driven bob beside its resonance curve. The same small push drives the bob at every setting of the slider. Far from the matched frequency the bob barely moves; as the source is brought toward the center it swings wider; at the match it swings across the stage; past the match it falls away again."
-    }
-    </script>
-  </figure>
-
-  <section>
-    <div class="obm-slab">finding</div>
-    <p class="obm-finding">The push never changed. What changed was how closely the source was tuned to you. A stranger can say the exact thing and it slides off. The one person tuned to your pitch says something just as small and it swings through everything. The size of what they said was never the point. It landed that hard because it came from them.</p>
-  </section>
-
-  <section>
-    <div class="obm-slab">limitations</div>
-    <p class="obm-limit">One observation falls outside the apparatus. Subjects shown the resonance peak accepted the measurement, then asked why this person and not another sits at their center, and whether being tuned this narrowly is a fineness or a wound. The apparatus holds the natural frequency as a fixed property and measures how hard an input lands once it is set. Where that tuning came from, and whether it is a gift or an injury, is not something it can weigh. That question is reserved for future work.</p>
-  </section>
-
-  <details class="obm-filing">
-    <summary>complete findings · method · field data (n = 327) · discussion</summary>
-    <div class="body">
-      <h3>abstract</h3>
-      <p>A response out of proportion to its cause is commonly attributed to oversensitivity in the subject. Measurement of 327 subjects receiving inputs of fixed, low magnitude from sources of varying closeness indicates that the size of the response tracks the match between source and subject, not the magnitude of the input. An identical small input produced a response many times larger when its source was closely tuned to the subject than when it was not.</p>
-
-      <h3>method</h3>
-      <p>Each subject was exposed to inputs of fixed, low magnitude delivered by sources arranged across a measured range of closeness, operationalized as how precisely the source's manner, history, and standing were tuned to the subject. Response was measured as the magnitude of the disturbance following the input: attention captured, time to recover, and the size of the felt impact. Input magnitude was held constant across all sources, so that any variation in response could be attributed to the source rather than to the input.</p>
-
-      <h3>results</h3>
-      <p>Response magnitude was near-flat for distant sources and rose steeply as source closeness approached the subject's own resonant point. It peaked sharply for the most closely matched sources and fell away again for sources tuned past the match. The peak was narrow: the large responses belonged to a small band of near-exact matches. Across the full range the input magnitude did not vary. Only the match did.</p>
-
-      <h3>discussion</h3>
-      <p>The behavior corresponds to a driven oscillator. A periodic force of fixed amplitude produces a steady-state response whose size depends on how closely the drive frequency matches the system's natural frequency, peaking sharply at resonance when damping is light. The subject's natural frequency is a standing property that selects which sources amplify and which pass through. What presents as an overreaction is an accurate reading of how closely the source is tuned to the subject. The disproportion is a measurement of the match.</p>
-
-      <h3>limitations</h3>
-      <p>The apparatus measures how hard an input lands once the natural frequency is fixed. It treats that frequency as a given. Where the tuning came from, why a particular source sits at the subject's center, and whether so narrow a tuning is a fineness or a wound, are not quantities it can weigh. They are reserved for future work.</p>
-    </div>
-  </details>
-
-  <footer class="obm-foot">
-    <span>fig. 1 · interactive</span>
-    <span>observatory of behavioral mechanics · apparatus 4796</span>
-  </footer>
-
+<main id="obm-ripple-4796">
+<div class="lab">
+ <div class="bureau">OBSERVATORY OF BEHAVIORAL MECHANICS</div>
+ <h1>Why do the same words carry different weight?</h1>
+ <div class="unit">
+  <div class="field">
+   <svg role="img" aria-label="A speaker faces you and says “You did well.”">
+    <defs>
+     <radialGradient id="resonance-warm-4796">
+      <stop offset="0" stop-color="#ffdb8e" stop-opacity=".46"/>
+      <stop offset=".58" stop-color="#edb863" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#edb863" stop-opacity="0"/>
+     </radialGradient>
+     <clipPath id="resonance-cut-4796"><rect data-el="bounds"/></clipPath>
+    </defs>
+    <g clip-path="url(#resonance-cut-4796)">
+     <g data-el="response" fill="none" stroke="#f4bd70" stroke-width="1.2">
+      <circle data-el="warm" fill="url(#resonance-warm-4796)" stroke="none"/>
+      <g data-el="rings"><circle/><circle/><circle/><circle/><circle/></g>
+      <circle data-el="pulse" opacity="0" stroke="#ffde9f" stroke-width="1.9"/>
+     </g>
+    </g>
+    <path data-el="ground" stroke="#536d5e" fill="none"/>
+    <g data-el="talk" stroke="#101c18" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+     <path fill="#f0be7e" d="M-13-48 C-20-53 -23-59 -23-67 C-23-79 -13-88 0-88 C13-88 23-79 23-67 C23-58 19-52 12-48 Q22-41 23-31 Q24-23 17-25 L17-8 Q17 0 10 0 H8 Q1 0 1-7 L0-14 L-1-7 Q-1 0-8 0 H-10 Q-17 0-17-8 L-17-23 Q-25-22-24-31 Q-23-42-13-48Z"/>
+     <path d="M-17-23 Q-13-24-13-35 M17-25 Q15-27 15-35" fill="none" stroke-width="1.35"/>
+     <g fill="#17211e" stroke="none">
+      <ellipse cx="6.5" cy="-67" rx="1.5" ry="1.9"/><ellipse cx="17" cy="-67" rx="1.4" ry="1.9"/>
+      <ellipse cx="12.5" cy="-61.5" rx="2.4" ry="1.7"/>
+     </g>
+    </g>
+    <g data-el="listener" stroke="#101c18" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+     <path fill="#c4dfc9" d="M-12-47C-22-52-26-63-22-73C-19-83-11-88 0-88C12-88 21-80 22-69Q24-56 13-48C21-44 24-34 24-28Q24-22 18-23L17-7Q17 0 10 0L7 0Q1 0 1-6L0-14L-1-6Q-1 0-8 0L-11 0Q-18 0-17-8L-17-26Q-24-26-23-33Q-21-43-12-47Z"/>
+     <path d="M18-23Q13-24 13-36M-17-26L-16-35" fill="none" stroke-width="1.35"/>
+     <g fill="#17211e" stroke="none">
+      <ellipse cx="-17" cy="-67" rx="1.45" ry="1.85"/><ellipse cx="-6" cy="-67" rx="1.55" ry="1.9"/>
+     </g>
+     <path d="M-14-61.5 Q-12-61 -9-61.5" stroke-width="1.55" fill="none"/>
+    </g>
+    <g data-el="quote">
+     <path data-el="speech" fill="#f1f1e6" stroke="#0f1c18" stroke-linejoin="round" stroke-width="1.25"/>
+     <text text-anchor="middle" x="0" y="24.8" fill="#16241e" font-size="19" letter-spacing="-.35">You did well.</text>
+    </g>
+    <text data-el="name" text-anchor="middle" fill="#efbc7b" font-size="14">Acquaintance</text>
+    <text data-el="you" text-anchor="middle" fill="#ddede1" font-size="14">You</text>
+   </svg>
+  </div>
+  <div class="plot">
+   <div class="caption">EMOTIONAL IMPACT</div>
+   <svg role="img" aria-label="Emotional response over time">
+    <path data-el="lines" stroke="#567366" opacity=".49" stroke-width=".85" fill="none"/>
+    <path data-el="marker" fill="none" stroke="#b6cdbf" stroke-dasharray="3 4" stroke-width="1" opacity=".72"/>
+    <path data-el="trace" fill="none" stroke="#efba72" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+    <text data-el="received" text-anchor="middle" font-size="12" fill="#bed0c2">Remark received</text>
+    <text data-el="time" text-anchor="end" font-size="12" fill="#bed0c2">Time →</text>
+   </svg>
+  </div>
+ </div>
+ <label for="obm4796-resonance">Emotional closeness to the speaker</label>
+ <input class="cursor-interaction" id="obm4796-resonance" type="range" min="0" max="100" step="1" value="15" aria-valuetext="Acquaintance" style="--level:15%">
+ <div class="scale" aria-hidden="true"><span class="chosen">Acquaintance</span><span>Friend</span><span>Mom</span></div>
+ <div class="sr" aria-live="polite"></div>
+</div>
+<noscript><p>Enable JavaScript to compare how “You did well.” feels when it comes from an acquaintance, a friend or Mom.</p></noscript>
 </main>
-<script src="apparatus.js"></script>
+<footer class="signature"><a href="/" target="_self">ajin.im</a></footer>
+<script>
+(()=>{
+ const root=document.getElementById('obm-ripple-4796');
+ const get=s=>root.querySelector(s),field=get('.field'),plot=get('.plot'),slider=get('input'),ticks=[...root.querySelectorAll('.scale span')];
+ const p=Object.fromEntries([...root.querySelectorAll('[data-el]')].map(e=>[e.dataset.el,e]));
+ const attr=(e,d)=>{for(const k in d)e.setAttribute(k,d[k])};
+ let w,h,ph,seat,origin,start,mid,end,scale=1;
+ function layout(){
+  w=field.clientWidth;h=field.clientHeight;ph=plot.clientHeight;
+  if(!w)return;
+  scale=(h-78)/88;origin=w*.713;seat=h-27;
+  attr(p.bounds,{width:w,height:seat});
+  attr(p.response,{transform:'translate('+origin+' '+(seat-44*scale)+') scale('+scale+')'});
+  attr(field.querySelector('svg'),{viewBox:'0 0 '+w+' '+h});
+  attr(plot.querySelector('svg'),{viewBox:'0 0 '+w+' '+ph});
+  attr(p.ground,{d:'M12 '+(seat+.5)+'H'+(w-12)});
+  attr(p.listener,{transform:'translate('+origin+' '+seat+') scale('+scale+')'});
+  attr(p.you,{x:origin,y:h-8});
+  start=Math.max(61,Math.round(w*.185));end=w-13;mid=(ph+6)/2;
+  let grid='';
+  for(let k=-2;k<=2;k++)grid+='M13 '+(mid+k*(ph-46)/4)+'H'+end;
+  attr(p.lines,{d:grid});attr(p.marker,{d:'M'+start+' 26V'+(ph-20)});
+  attr(p.received,{x:start,y:ph-6});attr(p.time,{x:end,y:ph-6});
+  render();
+ }
+ function render(){
+  if(!w)return;
+  const value=+slider.value,v=value/100;
+  const idx=value<34?0:value<67?1:2;
+  const who=ticks[idx].textContent;
+  const x=w*.287;
+  const qx=Math.max(80,Math.min(w-78,x+26));
+  attr(p.warm,{r:39+66*v,opacity:.14+.86*v});
+  [...p.rings.children].forEach((ring,i)=>{
+    const level=Math.max(0,Math.min(1,(v-.188*i+.125)*3.25));
+    attr(ring,{r:29+v*9+i*(7+v*9),opacity:level*(.8-i*.135)*(.69+.31*v)});
+  });
+  const tip=x+18*scale-qx;
+  const base=Math.max(-45,Math.min(38,tip+15));
+  attr(p.talk,{transform:'translate('+x+' '+seat+') scale('+scale+')'});
+  attr(p.name,{x:x,y:h-8});
+  p.name.textContent=who;
+  attr(p.quote,{transform:'translate('+qx+' 6)'});
+  attr(p.speech,{d:'M-51 0H51Q73 0 73 18Q73 36 51 36H'+(base+10)+'Q'+(base+3)+' 43 '+tip+' 52Q'+(base-3)+' 43 '+(base-5)+' 36H-51Q-73 36-73 18Q-73 0-51 0Z'});
+  const amplitude=(ph-46)*(.13+.46*v);
+  const damp=27-21.5*v;
+  const len=end-start;
+  let path='M13 '+mid+'H'+start;
+  for(let dx=1;dx<=len;dx++){
+   const t=dx/len;
+   const y=mid-amplitude*Math.sin(2*Math.PI*7.25*t)*Math.exp(-damp*t);
+   path+='L'+(start+dx)+' '+y.toFixed(2);
+  }
+  attr(p.trace,{d:path});
+  slider.style.setProperty('--level',value+'%');
+  ticks.forEach((tick,k)=>tick.classList.toggle('chosen',idx===k));
+  slider.setAttribute('aria-valuetext',who+', proximity '+value+' out of 100');
+  field.querySelector('svg').setAttribute('aria-label',who+' says “You did well.” to you.');
+  const label=who+'. '+['A brief ripple.','A stronger response that takes longer to settle.','A large response that lingers.'][idx];
+  if(get('.sr').textContent!==label)get('.sr').textContent=label;
+ }
+ let frame=0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function pulse(){
+   cancelAnimationFrame(frame);
+   attr(p.pulse,{opacity:0});
+   if(reduced.matches)return;
+   const v=Number(slider.value)/100,begin=performance.now();
+   const emit=now=>{
+     const t=Math.max(0,Math.min(1,(now-begin)/(490+1050*v)));
+     attr(p.pulse,{r:19+(28+82*v)*(1-(1-t)**1.55),opacity:(.34+.64*v)*(1-t)**1.45});
+     if(t<1)frame=requestAnimationFrame(emit);
+   };
+   frame=requestAnimationFrame(emit);
+ }
+ slider.addEventListener('input',()=>{
+   cancelAnimationFrame(frame);
+   attr(p.pulse,{opacity:0});
+   render();
+ });
+ slider.addEventListener('change',pulse);
+ layout();new ResizeObserver(layout).observe(get('.unit'));
+})();
+</script>
 </body>
 </html>
