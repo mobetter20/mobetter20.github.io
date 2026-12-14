@@ -7,7 +7,18 @@ Touch readers can swipe left for Next or right for Previous on cartoons and pros
 ## Swipe follow-up
 
 - **Decision (December 14, 2026):** Keep visible Previous / Next buttons. Offer swipes as an optional shortcut for cartoons and prose previews, with no hint and no swipe capture inside interactive pieces. [Release #326](https://github.com/mobetter20/mobetter20.github.io/pull/326)
-- **Review December 22:** Did easier one-handed navigation help mobile readers explore more pieces? In GA4, compare December 15–21 with December 7–13 in the property’s reporting time zone, excluding launch day. Use ajin.im mobile viewer sessions only. Record sample sizes, piece views per session and the share reaching a second distinct piece if available. Compare swipe use with button use by direction after launch; there is no pre-launch swipe baseline. Report incomplete data, changes in traffic mix and low counts before interpreting the result.
+- **December 22 review.** Both swipe and session-aware Random shipped on December 14. Compare December 15–21 with December 7–13 in the GA4 property’s time zone, excluding launch day. For ajin.im mobile viewer sessions, report sample sizes, piece views per session and the share reaching a second distinct work if available. Treat changes in depth as a combined observation. Neither feature’s individual effect can be isolated by this comparison.
+- Measure swipe adoption directly against button taps by direction on swipe-enabled openings. There is no pre-launch swipe baseline. If available, compare the share of sessions using Random and check depth separately for sessions with and without a recorded `piece_random` event. These groups are self-selected. Flag small samples, incomplete data, traffic mix changes and exclusion limits.
+
+## Random during a visit
+
+**[Issue and decision #329](https://github.com/mobetter20/mobetter20.github.io/issues/329) · December 14, 2026.** Random could return to a piece the reader had just seen. Give every unseen work an equal chance. Keep Likes independent and leave out topic matching and format quotas. A match can miss the reason someone enjoyed a piece, and new work should have the same chance without extra editorial steps. Revisit the mix if one format comes to dominate.
+
+`assets/browse/random.js` uses the current rail and stores only seen piece IDs and the last activity time in this tab’s session storage. Visible Home, viewer and full-reader displays count once per ID, however reached. Standalone originals, embedded documents and preloads do not count. After 30 minutes without a display or Random draw, start fresh. After exhaustion, start another cycle excluding the current work. Without storage, draw uniformly from the rail. Native fallback links and manual revisits remain available.
+
+**[Release #331](https://github.com/mobetter20/mobetter20.github.io/pull/331) · December 14, 2026.** We lifted the planned hold until December 22 so readers could avoid repeats immediately. The swipe review above accounts for both changes.
+
+Run `node --test _scripts/test_browse_random.js` for changes to this behavior.
 
 ## Opening treatments
 
