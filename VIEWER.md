@@ -9,6 +9,14 @@ Touch readers can swipe left for Next or right for Previous on cartoons and pros
 - **Decision (December 14, 2026):** Keep visible Previous / Next buttons. Offer swipes as an optional shortcut for cartoons and prose previews, with no hint and no swipe capture inside interactive pieces. [Release #326](https://github.com/mobetter20/mobetter20.github.io/pull/326)
 - **Review December 22:** Did easier one-handed navigation help mobile readers explore more pieces? In GA4, compare December 15–21 with December 7–13 in the property’s reporting time zone, excluding launch day. Use ajin.im mobile viewer sessions only. Record sample sizes, piece views per session and the share reaching a second distinct piece if available. Compare swipe use with button use by direction after launch; there is no pre-launch swipe baseline. Report incomplete data, changes in traffic mix and low counts before interpreting the result.
 
+## Random during a visit
+
+**[Issue and decision #329](https://github.com/mobetter20/mobetter20.github.io/issues/329) · December 14, 2026.** Random could return to a piece the reader had just seen. Give every unseen work an equal chance. Keep Likes independent and leave out topic matching and format quotas. A match can miss the reason someone enjoyed a piece, and new work should have the same chance without extra editorial steps. Revisit the mix if one format comes to dominate.
+
+`assets/browse/random.js` uses the current rail and stores only seen piece IDs and the last activity time in this tab’s session storage. Visible Home, viewer and full-reader displays count once per ID, however reached. Standalone originals, embedded documents and preloads do not count. After 30 minutes without a display or Random draw, start fresh. After exhaustion, start another cycle excluding the current work. Without storage, draw uniformly from the rail. Native fallback links and manual revisits remain available.
+
+Keep the release after the December 22 swipe review. Run `node --test _scripts/test_browse_random.js` for changes to this behavior.
+
 ## Opening treatments
 
 New interactive pieces play live in the viewer by default. If an entrance card would work better, propose it to Ajin and wait for her approval before using it.
