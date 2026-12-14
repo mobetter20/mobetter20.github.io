@@ -45,6 +45,50 @@ function measure() {
   };
 }
 
+// Use browser touch input so a listener attached only to the outer page fails.
+async function checkSwipes(browser) {
+  const context = await browser.newContext({
+    viewport: {width: 375, height: 620}, isMobile: true, hasTouch: true,
+  });
+  try {
+    await context.route('**/*', route => new URL(route.request().url()).origin === base.origin
+      ? route.continue() : route.abort());
+    const page = await context.newPage();
+    const session = await context.newCDPSession(page);
+    async function swipe(x, y, dx) {
+      for (let step = 0; step <= 4; step++) {
+        await session.send('Input.dispatchTouchEvent', {
+          type: step ? 'touchMove' : 'touchStart', touchPoints: [{x: x + step * dx / 4, y}],
+        });
+      }
+      await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    }
+    async function turn(x, y, dx) {
+      const rel = dx < 0 ? 'next' : 'prev';
+      const link = page.locator('.paging a[rel="' + rel + '"]');
+      const destination = new URL(await link.getAttribute('href'), base);
+      await swipe(x, y, dx);
+      await page.waitForURL(destination.href, {timeout: 5000});
+    }
+    await page.goto(new URL('/browse/the-shape-of-us.html', base).href);
+    const frame = page.frameLocator('#piece');
+    await frame.locator('#next').tap();
+    await frame.getByText('Fig. 2', {exact: true}).waitFor({timeout: 3000});
+    await turn(200, 240, -88);
+
+    await page.goto(new URL('/browse/a-life-in-seasons.html', base).href);
+    const seek = frame.getByRole('slider');
+    const rect = await seek.boundingBox();
+    await swipe(rect.x + rect.width * 0.65, rect.y + rect.height / 2, -80);
+    await page.waitForTimeout(300);
+    if (!page.url().endsWith('/a-life-in-seasons.html')) throw new Error('Scrubbing left the work');
+    const rail = await page.locator('.paging').boundingBox();
+    await turn(132, rail.y + rail.height / 2, 88);
+  } finally {
+    await context.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROME || undefined});
   let tracking = 0, errors = 0;
@@ -69,6 +113,7 @@ function measure() {
     console.table(rows);
     await context.close();
   }
+  await checkSwipes(browser);
   await browser.close();
   console.log(`${slugs.length} viewer openings, ${errors} errors, ${tracking} tracking requests attempted`);
   process.exit(tracking || errors ? 1 : 0);
