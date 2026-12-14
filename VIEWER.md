@@ -2,6 +2,8 @@
 
 The masthead and the Previous / Random / Next rail frame each work. Cartoons and writing appear directly on the page. Embedded works keep their own typography, interaction and scrolling.
 
+Touch readers can swipe left for Next or right for Previous on cartoons and prose in the viewer. `assets/browse/random.js` follows the existing paging links, leaves embeds alone and warms adjacent cartoon images after load. Swipe events use `piece_swipe_next` and `piece_swipe_previous` through the shared analytics opt-out.
+
 ## Opening treatments
 
 New interactive pieces play live in the viewer by default. If an entrance card would work better, propose it to Ajin and wait for her approval before using it.
