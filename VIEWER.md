@@ -2,13 +2,14 @@
 
 The masthead and the Previous / Random / Next rail frame each work. Cartoons and writing appear directly on the page. Embedded works keep their own typography, interaction and scrolling.
 
-Touch readers can swipe left for Next or right for Previous on cartoons and prose in the viewer. `assets/browse/random.js` follows the existing paging links, leaves embeds alone and warms adjacent cartoon images after load. Swipe events use `piece_swipe_next` and `piece_swipe_previous` through the shared analytics opt-out.
+Touch readers can swipe left for Next or right for Previous on all viewer openings, including inside same-origin frames and across the paging bar. `assets/browse/random.js` follows the existing paging links and warms adjacent cartoon images after load. Maps, sliders, text entry, horizontal scrolling and other drag surfaces keep their own gestures. Use `data-no-viewer-swipe` on any new custom drag region. Full readers and standalone works keep their own navigation. Swipe events use `piece_swipe_next` and `piece_swipe_previous` through the shared analytics opt-out.
 
 ## Swipe follow-up
 
-- **Decision (December 14, 2026):** Keep visible Previous / Next buttons. Offer swipes as an optional shortcut for cartoons and prose previews, with no hint and no swipe capture inside interactive pieces. [Release #326](https://github.com/mobetter20/mobetter20.github.io/pull/326)
+- **Initial decision (December 14, 2026):** Keep visible Previous / Next buttons. Offer swipes as an optional shortcut for cartoons and prose previews, with no hint and no swipe capture inside interactive pieces. [Release #326](https://github.com/mobetter20/mobetter20.github.io/pull/326)
+- **Revision (December 14, 2026).** Ajin found that the same swipe worked on one piece and stopped on the next. Scope the exceptions to controls that use the gesture. Keep the bottom bar swipeable on every viewer opening.
 - **December 22 review.** Both swipe and session-aware Random shipped on December 14. Compare December 15–21 with December 7–13 in the GA4 property’s time zone, excluding launch day. For ajin.im mobile viewer sessions, report sample sizes, piece views per session and the share reaching a second distinct work if available. Treat changes in depth as a combined observation. Neither feature’s individual effect can be isolated by this comparison.
-- Measure swipe adoption directly against button taps by direction on swipe-enabled openings. There is no pre-launch swipe baseline. If available, compare the share of sessions using Random and check depth separately for sessions with and without a recorded `piece_random` event. These groups are self-selected. Flag small samples, incomplete data, traffic mix changes and exclusion limits.
+- Measure swipe adoption directly against button taps by direction on all viewer openings, separating interactive pieces if possible. There is no pre-launch swipe baseline. If available, compare the share of sessions using Random and check depth separately for sessions with and without a recorded `piece_random` event. These groups are self-selected. Flag small samples, incomplete data, traffic mix changes and exclusion limits.
 
 ## Random during a visit
 
