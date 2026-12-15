@@ -20,12 +20,14 @@ class ViewingSequenceTest(unittest.TestCase):
         self.assertEqual(curated, ['opener', 'essay', 'pinned-comic', 'game'])
 
     def test_home_uses_the_same_catalog_sequence_as_the_viewer(self):
-        curated = json.loads((browse.ROOT / 'content/browse.json').read_text())['sequence']
+        saved = json.loads((browse.ROOT / 'content/browse.json').read_text())
+        curated = saved['sequence']
         sequence, entries = browse.catalogue()
         self.assertEqual([slug for slug in sequence if not entries[slug].get('art')],
                          [slug for slug in curated if slug in entries and not entries[slug].get('art')])
-        self.assertEqual([entries[slug]['day'] or "" for slug in sequence if entries[slug].get('art')],
-                         sorted((e['day'] or "" for e in entries.values() if e.get('art')), reverse=True))
+        ordinary_dates = [entries[slug]['day'] or "" for slug in sequence
+                          if entries[slug].get('art') and slug not in saved.get('cartoon_followups', {})]
+        self.assertEqual(ordinary_dates, sorted(ordinary_dates, reverse=True))
         self.assertEqual(set(sequence) & {s for s, e in entries.items() if e.get('art')},
                          {s for s, e in entries.items() if e.get('art')})
         self.assertEqual(len(sequence), len(set(sequence)))
@@ -41,11 +43,12 @@ class ViewingSequenceTest(unittest.TestCase):
     def test_synthetic_future_cartoon_is_reachable_without_editing_curated_source(self):
         sequence, entries = browse.catalogue()
         art = {s: e['art'] for s, e in entries.items() if e.get('art')}
-        curated = json.loads((browse.ROOT / 'content/browse.json').read_text())['sequence']
+        saved = json.loads((browse.ROOT / 'content/browse.json').read_text())
+        curated = saved['sequence']
         future = 'unpublished-test-fixture'
         art[future] = {'published_date': '2099-01-01'}
         entries[future] = {'title': 'Fixture'}
-        added = browse.viewing_sequence(curated, entries, art)
+        added = browse.viewing_sequence(curated, entries, art, saved.get("cartoon_followups"))
         self.assertEqual(added[0], future)
         self.assertEqual(set(added), set(sequence) | {future})
         self.assertEqual([slug for slug in added if slug in art][:2], [future, sequence[0]])
@@ -56,6 +59,29 @@ class ViewingSequenceTest(unittest.TestCase):
             prev_slug, next_slug = added[index - 1], added[(index + 1) % len(added)]
             self.assertIn(f'href="{browse.route(prev_slug)}" target="_self" rel="prev"', pager)
             self.assertIn(f'href="{browse.route(next_slug)}" target="_self" rel="next"', pager)
+
+    def test_better_judgment_gap_survives_future_cartoons(self):
+        saved = json.loads((browse.ROOT / 'content/browse.json').read_text())
+        original, entries = browse.catalogue()
+        art = {slug: entry['art'] for slug, entry in entries.items() if entry.get('art')}
+        lead, follower = 'against-my-better-judgment', 'without-my-better-judgment'
+        for added in (0, 1, 5, 18):
+            with self.subTest(added=added):
+                extra = {f'future-{i}': {'published_date': '2099-01-01'} for i in range(added)}
+                complete_art = {**extra, **art}
+                complete_entries = entries | {slug: {'title': slug} for slug in extra}
+                seq = browse.viewing_sequence(saved['sequence'], complete_entries, complete_art,
+                                               saved['cartoon_followups'])
+                ordinary = browse.viewing_sequence(saved['sequence'], complete_entries,
+                                                    {k: v for k, v in complete_art.items() if k != follower})
+                self.assertEqual([slug for slug in seq if slug != follower], ordinary)
+                self.assertEqual(seq.index(follower) - seq.index(lead), 4)
+                self.assertEqual(set(seq), set(original) | set(extra))
+                self.assertIn(follower, browse.pager(lead, seq, complete_entries).split('data-random="')[1].split('"')[0].split(','))
+        for removed, surviving in ((lead, follower), (follower, lead)):
+            self.assertIn(surviving, browse.viewing_sequence(
+                saved['sequence'], entries, {k: v for k, v in art.items() if k != removed},
+                saved['cartoon_followups']))
 
     def test_withdrawn_former_opener_and_empty_art_catalog(self):
         self.assertEqual(browse.viewing_sequence(['removed', 'essay'], {'essay': {}}, {}), ['essay'])

@@ -3,6 +3,28 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "against-my-better-judgment",
+      "title": "Against My Better Judgment",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/against-my-better-judgment.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Inside a green head, a person at a desk marked “BETTER JUDGMENT” speaks on the phone: “Yes, I did tell them. No, I can’t make them.”",
+      "caption": "",
+      "featured": false
+    },
+    {
+      "slug": "without-my-better-judgment",
+      "title": "Without My Better Judgment",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/without-my-better-judgment.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "A tiny person walks down stairs from an office inside a green head, carrying a box marked “BETTER JUDGMENT.” Caption: “My better judgment has resigned. It would like to work somewhere it can make a difference.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "active-listening",
       "title": "Active Listening",
       "published_date": "2026-12-15",

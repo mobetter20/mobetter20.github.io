@@ -1,5 +1,8 @@
 {
   "homepage_share_cartoon": "the-other-bird",
+  "cartoon_followups": {
+    "without-my-better-judgment": "against-my-better-judgment"
+  },
   "sequence": [
     "the-other-bird",
     "negative-id",
