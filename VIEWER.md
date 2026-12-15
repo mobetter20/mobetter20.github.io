@@ -47,6 +47,8 @@ For a new embed, try the piece in the viewer. If its main content fits one scree
 
 ## Source and navigation
 
+- **Better Judgment pair (December 15, 2026).** In `content/browse.json`, `cartoon_followups` puts **Without My Better Judgment** after **Against My Better Judgment**, with three intervening works where there is room. The lead moves with normal release order; the follow-up keeps the gap as future cartoons are added. Both are independent pieces in the archives and are equally eligible for Random. Do not add a link, label, or special Random rule between them.
+
 - Keep destination links in the interactive footer in ink with the Archive typeface and a thin underline. Use ↗ for a new tab and → for the local reader. Writing links keep their red treatment.
 - To keep a piece accessible through its original viewer and the archive while retiring it from browsing, remove its slug from the sequence and set `archive_viewer: true` on its entry.
 - Edit the entry in `content/browse.json`. Its `frame` points to the local experience and its `url` to the original destination. On a long piece set `long: true`. The default is a live opening and local full reader. For an entrance card, supply `entrance_card` with `image`, `phone` and `line`. For an external destination, supply the `website_link` label and an HTTPS `url`. The renderer adds the new-tab arrow.
