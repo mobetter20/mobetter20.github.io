@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "nonbinding-input",
+      "title": "Nonbinding Input",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/nonbinding-input.webp",
+      "width": 1121,
+      "height": 1403,
+      "alt": "Three panels. A green figure asks, “What do you think we should do?” A purple figure replies, “You decide,” then takes a sip from a mug. The green figure says, “I have. I always ask you afterwards.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "of-my-own-making",
       "title": "Of My Own Making",
       "published_date": "2026-12-15",
