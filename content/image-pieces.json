@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "the-lid",
+      "title": "The Lid",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/the-lid.webp",
+      "width": 1122,
+      "height": 1402,
+      "alt": "Four panels. A woman peels the foil lid off a strawberry yogurt, looks directly at the yogurt on it, and throws it away. The narrator, licking their own lid, says: “I didn’t know you could do that.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "thin-walls",
       "title": "Thin Walls",
       "published_date": "2026-12-13",
