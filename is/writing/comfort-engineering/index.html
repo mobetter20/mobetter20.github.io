@@ -248,7 +248,7 @@ for(const i of [0,1]){
  const button=$('tab'+i);button.onclick=()=>show(i);
  button.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();$('tab'+(1-i)).focus();show(1-i)}}
 }
-calc();seating();show(1);requestAnimationFrame(tick);
+calc();seating();show(0);requestAnimationFrame(tick);
 })();
 </script>
 </body>
