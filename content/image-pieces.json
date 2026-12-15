@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "active-listening",
+      "title": "Active Listening",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/active-listening.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Two people sit across a table with mugs. The listener’s enormous thought bubble, “I really should listen more,” covers most of the other person’s speech bubble.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "the-lid",
       "title": "The Lid",
       "published_date": "2026-12-15",
