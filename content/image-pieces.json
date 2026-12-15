@@ -3,6 +3,28 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "of-my-own-making",
+      "title": "Of My Own Making",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/of-my-own-making.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "A green figure has painted themself into a corner. The blue floor stretches between them and the open door. Caption: “I wish I had someone else to blame.”",
+      "caption": "",
+      "featured": false
+    },
+    {
+      "slug": "the-leg",
+      "title": "The Leg",
+      "published_date": "2026-12-15",
+      "image": "/assets/paper/pieces/the-leg.webp",
+      "width": 1122,
+      "height": 1402,
+      "alt": "Four panels. A green reader asks the purple person beside them, “Would you mind not shaking your leg?” They say, “Oh, sorry,” and stop. The reader watches the still leg, then asks, “Could you start again? Now I’m just waiting for you to start again.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "against-my-better-judgment",
       "title": "Against My Better Judgment",
       "published_date": "2026-12-15",
