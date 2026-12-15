@@ -10,7 +10,6 @@
     "comfort-engineering",
     "a-life-in-seasons",
     "the-shape-of-us",
-    "bic-adjudication",
     "take-out-earbud",
     "personal-boundaries",
     "shelf-life",
@@ -178,6 +177,7 @@
       "share_description": "Someone has started talking to you. When do you take out your earbud?"
     },
     "bic-adjudication": {
+      "archive_viewer": true,
       "title": "BIC: Adjudication",
       "group": "Writing",
       "kind": "Interactive comedy",
