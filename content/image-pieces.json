@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "to-be-continued",
+      "title": "To Be Continued",
+      "published_date": "2026-12-16",
+      "image": "/assets/paper/pieces/to-be-continued.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Four panels: In bed, one partner asks, “Do you know what your problem is?” The other says, “What?” The first replies, “Actually, I’m too tired. I’ll tell you tomorrow.” The other says, “You’ll forget.” The first says, “I know.” The other sets a phone reminder for tomorrow at 8:00 am: “Ask what my problem is.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "i-know-mum",
       "title": "I Know, Mum",
       "published_date": "2026-12-16",
