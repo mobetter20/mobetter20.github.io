@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "the-british-food-pyramid",
+      "title": "The British Food Pyramid",
+      "published_date": "2026-12-16",
+      "image": "/assets/paper/pieces/the-british-food-pyramid.webp",
+      "width": 1600,
+      "height": 2048,
+      "alt": "Hand-drawn British Food Pyramid ranking supermarkets by social class. Above Waitrose, further research was prohibitively expensive. Waitrose: the highest social class visible from Tesco. Sainsbury’s: considerably closer to Waitrose than to Tesco, according to Sainsbury’s shoppers. Tesco: virtually indistinguishable from Sainsbury’s, according to Tesco shoppers. Morrisons: a distinct step down from Tesco, according to the same Tesco shoppers. Aldi and Lidl: under review following repeated sightings of Waitrose shoppers.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "scenic-saturation",
       "title": "Scenic Saturation",
       "published_date": "2026-12-16",
