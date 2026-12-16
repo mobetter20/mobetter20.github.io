@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "scenic-saturation",
+      "title": "Scenic Saturation",
+      "published_date": "2026-12-16",
+      "image": "/assets/paper/pieces/scenic-saturation.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Three days of a road trip, seen from the passenger seat. Day 1: the passenger points at a waterfall and says, “Stop the car!” Day 3: larger twin waterfalls pass the window. “Just slow down a bit.” Day 5: an enormous waterfall, a rainbow and a little gnome pass outside as the passenger dozes. “Unless it’s going upwards, don’t wake me up.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "competitive-frugality",
       "title": "Competitive Frugality",
       "published_date": "2026-12-16",
