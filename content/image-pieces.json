@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "i-know-mum",
+      "title": "I Know, Mum",
+      "published_date": "2026-12-16",
+      "image": "/assets/paper/pieces/i-know-mum.webp",
+      "width": 948,
+      "height": 1659,
+      "alt": "A woman picks up a sponge: “I was just about to clean the sink.” Her mum appears in a thought bubble: “That sink needs cleaning.” She puts down the sponge and folds her arms: “Now I have to wait until it’s my idea again.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "the-british-food-pyramid",
       "title": "The British Food Pyramid",
       "published_date": "2026-12-16",
