@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage Grudges</title>
+<meta name="description" content="Review your grudges and extend them individually or all at once. No one will be notified.">
+<meta name="author" content="Ajin Im">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff2f8;color:#192338;font:14px/1.35 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:10px}
+main{width:min(100%,480px);min-width:0}
+header,footer,li,h2,button,aside{display:flex;align-items:center}
+header,footer,li{justify-content:space-between;gap:7px}
+header{margin:0 3px 9px}
+h1{font-size:21px;letter-spacing:-.7px;margin:0}
+ul{margin:0;padding:0 13px;background:white;border-radius:16px}
+li{padding:9px 0}
+li+li{border-top:1px solid #e5e8ef}
+h2{font-size:16px;gap:7px;flex-wrap:wrap;margin:0 0 2px;line-height:21px;letter-spacing:-.2px}
+p{margin:0;color:#525f74;text-wrap:pretty}
+.expiry{font-size:13px;font-weight:500;letter-spacing:0;color:#ad4a0e}
+.expiry.later{color:#2659ac}
+button,aside{font:600 14px system-ui;color:#2355b7;gap:6px;white-space:nowrap;justify-content:center;min-height:44px;padding:0 10px;background:#ecf2ff;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#dee9ff}
+button{-webkit-tap-highlight-color:transparent}button:active{background:#d0e0ff}
+button:focus-visible{outline:2px solid #245ac7;outline-offset:1px}
+button[aria-haspopup]::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+header button{background:#2459bf;color:white;padding:0 12px}
+header button:hover{background:#18479e}
+aside{color:#596477;cursor:default;background:none;padding:0 2px}
+footer{color:#596477;margin:0 6px;min-height:44px;font-size:13px}
+footer button{background:none;padding:0 3px}
+dialog{position:fixed;inset:auto;margin:0;border:1px solid #dfe3ec;border-radius:14px;background:white;padding:6px;box-shadow:0 9px 35px #13234226;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);overscroll-behavior:contain}
+dialog::backdrop{background:#13234219}
+dialog button{width:100%;justify-content:flex-start;background:white;color:#192338;font-weight:500;font-size:15px}
+dialog button:last-child{border-top:1px solid #e5e8ef;border-radius:0 0 8px 8px}
+[hidden]{display:none}
+@media(max-height:540px){body{padding-block:4px}li{padding-block:7px}header{margin-bottom:5px}}
+@media(max-width:345px){body{padding-inline:5px}ul{padding-inline:10px}li{gap:4px}header button{padding:0 8px}}
+@media(max-height:475px){li{padding-block:4px}header{margin-bottom:3px}body{padding-block:1px}}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+header button:disabled,button:disabled{background:#f1f3f7;color:#667289;cursor:default}
+dialog button:disabled{background:white;color:#737987}
+dialog button{white-space:normal;text-align:left}
+dialog button:enabled:hover{background:#edf3ff}
+button[aria-haspopup]{min-width:81px}
+.credit{font-size:12px;text-align:right;margin:0 6px}
+.credit a{color:#596477;text-decoration:none;display:inline-block;padding:6px 0}
+.credit a:hover{text-decoration:underline}
+[data-browse-opening] .credit{display:none}
+@media(max-width:315px){header{flex-wrap:wrap}li{flex-wrap:wrap}li>div{flex:1 1 148px}}
+</style>
+</head>
+<body>
+<main aria-label="Manage grudges">
+<header><h1>Manage grudges</h1><button aria-haspopup="dialog" aria-controls="choices" disabled>Extend all</button></header>
+<ul>
+<li>
+  <div><h2>Uncle Kim <span class="expiry" id="expiry-0">Today</span></h2><p>Left you in the Costco car park when you were five.</p></div>
+  <button aria-haspopup="dialog" aria-label="Extend grudge against Uncle Kim" aria-controls="choices" aria-describedby="expiry-0" disabled>Extend</button>
+</li>
+<li>
+  <div><h2>Jiyeong <span class="expiry" id="expiry-1">Tomorrow</span></h2><p>Called you petty in a text meant for someone else.</p></div>
+  <button aria-haspopup="dialog" aria-label="Extend grudge against Jiyeong" aria-controls="choices" aria-describedby="expiry-1" disabled>Extend</button>
+</li>
+<li>
+  <div><h2>Mum <span class="expiry" id="expiry-2">In 3 days</span></h2><p>Always called your cousin “the pretty one”.</p></div>
+  <button aria-haspopup="dialog" aria-label="Extend grudge against Mum" aria-controls="choices" aria-describedby="expiry-2" disabled>Extend</button>
+</li>
+<li>
+  <div><h2>Husband <span class="expiry" id="expiry-3">In 12 days</span></h2><p>Bought the wrong brand of chocolate.</p></div>
+  <button aria-haspopup="dialog" aria-label="Extend grudge against Husband" aria-controls="choices" aria-describedby="expiry-3" disabled>Extend</button>
+</li>
+<li><div><h2><svg width="26" height="26" viewBox="0 0 40 40" aria-label="Border collie" role="img">
+<circle cx="20" cy="20" r="20" fill="#dce8fa"/>
+<path fill="#202735" d="M5 22Q1 25 1 20L5 8Q8 4 13 7Q20 4 27 7Q32 4 35 8L39 20Q39 25 35 22Q34 35 20 37Q6 35 5 22"/>
+<path fill="white" d="M18 6Q20 6 22 6L23 19Q25 24 33 25Q32 34 20 37Q8 34 7 25Q16 23 17 19Z"/>
+<circle cx="12" cy="18" r="2" fill="white"/><circle cx="28" cy="18" r="2" fill="white"/>
+<path fill="#202735" d="M16 23Q20 21 24 23Q23 28 20 28Q17 28 16 23"/>
+<path fill="#ed8392" d="M17 29H23V33Q20 39 17 33Z"/></svg> Terry</h2><p>Licked everyone in the room except you.</p></div><aside><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="7" width="11" height="8" rx="2"/><path d="M4 7V5a3 3 0 0 1 6 0v2"/></svg> Lifetime</aside></li>
+</ul>
+<footer><span role="status" aria-atomic="true">No one will be notified.</span><button hidden>Undo</button></footer>
+<div class="credit"><a href="https://ajin.im/">ajin.im</a></div>
+</main>
+<dialog id="choices" aria-label="Extend grudge" data-no-viewer-swipe>
+  <button>30 days</button>
+  <button>1 year</button>
+  <button>5 years</button>
+  <button>Until I receive an apology</button>
+  <button>For life</button>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  if (window.self !== window.top) document.documentElement.setAttribute('data-browse-opening','');
+  const menu = document.querySelector('dialog');
+  const options = Array.from(menu.querySelectorAll('button'));
+  const controls = Array.from(document.querySelectorAll('[aria-haspopup]'));
+  const expiry = Array.from(document.querySelectorAll('.expiry'));
+  const undo = document.querySelector('footer button');
+  const status = document.querySelector('[role=status]');
+  const initialLabels = expiry.map(el => el.textContent);
+  const firstMessage = status.textContent;
+  const apology = 'Until an apology', life = 'Lifetime';
+  const now = new Date();
+  const initial = [0,1,3,12].map(days =>
+    new Date(now.getFullYear(),now.getMonth(),now.getDate()+days,12));
+  const format = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  // The opening state is a fresh fictional account on each visit. Terry is permanent.
+  let dates = initial.slice(), target = -1;
+  const history = [];
+  function eligible(d,choice) {
+    if (d === life) return false;
+    if (d === apology) return choice === 4;
+    return true;
+  }
+  function render() {
+    expiry.forEach((el,i) => {
+      const value = dates[i], fresh = value === initial[i];
+      el.textContent = fresh ? initialLabels[i] : value instanceof Date ? format.format(value) : value;
+      el.classList.toggle('later',!fresh);
+      controls[i+1].disabled = value === life;
+    });
+    controls[0].disabled = dates.every(d => d === life);
+    undo.hidden = !history.length;
+  }
+  function position() {
+    if (!menu.open) return;
+    const r = controls[target+1].getBoundingClientRect();
+    const h = menu.offsetHeight;
+    const below = innerHeight-r.bottom;
+    const y = below >= h+10 || below >= r.top ? r.bottom+4 : r.top-h-4;
+    menu.style.top = Math.max(6, Math.min(innerHeight-h-6,y))+'px';
+    menu.style.right = Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,innerWidth-r.right))+'px';
+  }
+  controls.forEach((button,index) => button.addEventListener('click',() => {
+    target = index-1;
+    const selected = target < 0 ? dates : [dates[target]];
+    options.forEach((el,i) => { el.disabled = !selected.some(d => eligible(d,i)); });
+    menu.setAttribute('aria-label',button.getAttribute('aria-label') || 'Extend all grudges');
+    menu.showModal();
+    position();
+  }));
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',position,{passive:true});
+  menu.addEventListener('click',event => {
+    if (event.target === menu) menu.close();
+  });
+  function extend(date,choice) {
+    if (!eligible(date,choice)) return date;
+    if (choice === 4) return life;
+    if (choice === 3) return apology;
+    const value = new Date(date);
+    if (choice === 0) value.setDate(value.getDate()+30);
+    else {
+      const month = value.getMonth();
+      value.setFullYear(value.getFullYear()+(choice === 1 ? 1 : 5));
+      if (value.getMonth() !== month) value.setDate(0);
+    }
+    return value;
+  }
+  options.forEach((option,choice) => option.addEventListener('click',() => {
+    menu.close();
+    history.push({dates,target,message:status.textContent});
+    dates = dates.map((d,i) => target < 0 || i === target ? extend(d,choice) : d);
+    render();
+    status.textContent = choice === 3 ? 'No apology has been requested.' : 'No one has been notified.';
+    const button = controls[target+1];
+    (button.disabled ? undo : button).focus({preventScroll:true});
+  }));
+  undo.addEventListener('click',() => {
+    if (!history.length) return;
+    const prev = history.pop();
+    dates = prev.dates;
+    render();
+    status.textContent = prev.message || firstMessage;
+    if (undo.hidden) controls[prev.target+1].focus({preventScroll:true});
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@
     "the-shape-of-us",
     "take-out-earbud",
     "personal-boundaries",
+    "manage-grudges",
     "shelf-life",
     "felt-time",
     "little-moon",
@@ -166,6 +167,15 @@
       "url": "/is/writing/personal-boundaries/",
       "frame": "/is/writing/personal-boundaries/",
       "share_description": "A settings panel for managing access to your personal life."
+    },
+    "manage-grudges": {
+      "title": "Manage Grudges",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-16",
+      "url": "/is/writing/manage-grudges/",
+      "frame": "/is/writing/manage-grudges/",
+      "share_description": "Review your grudges and extend them individually or all at once. No one will be notified."
     },
     "take-out-earbud": {
       "title": "Take Out Earbud",
