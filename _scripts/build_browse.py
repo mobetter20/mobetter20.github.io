@@ -227,7 +227,13 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
     if native:
         frame = (f'<iframe id="piece" name="original" data-browse-embed title="{title}" src="{h(native)}" '
                  'referrerpolicy="no-referrer" allow="web-share; clipboard-write"></iframe>')
-        if item.get("long"):
+        if item.get("collection"):
+            collection = item["collection"]
+            label = "Browse " + h(entries[collection]["title"])
+            action = link(route(collection), f'<span>{label}</span> →', ' class="full-link"')
+            surface = (f'<main class="surface long-opening" aria-label="{title}">{frame}'
+                       f'<div class="opening-actions">{action}{actions}</div></main>')
+        elif item.get("long"):
             surface = long_opening(slug, item, frame, actions)
         else:
             fallback = '<noscript>' + link(item["url"], "Open the original") + '</noscript>'

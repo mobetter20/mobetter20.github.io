@@ -726,6 +726,14 @@
       color: #fff8f1;
     }
 
+    .intake-summary {
+      white-space: pre-line;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
     .bubble a {
       color: inherit;
       text-decoration: underline;
@@ -766,53 +774,127 @@
       outline: none;
     }
 
-    .intake-form {
-      display: grid;
-      gap: 12px;
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(242, 196, 171, 0.12);
-      background: rgba(255, 255, 255, 0.035);
-    }
+    .chat-window.intake .chat-body,
+    .chat-window.intake .chat-footer-note,
+    .chat-window.intake .chat-header h3 { display: none; }
 
-    .intake-form label {
+    .intake-heading { display: none; }
+    .intake .intake-heading {
       display: grid;
-      gap: 6px;
-      color: var(--text-soft);
-      font-size: 0.78rem;
-      line-height: 1.4;
-    }
-
-    .intake-form span {
+      gap: 3px;
       color: var(--copper-pale);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font: 500 11px/1.25 var(--font-mono);
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
-
-    .intake-form select,
-    .intake-form textarea,
-    .intake-form input {
-      width: 100%;
-      border: 1px solid rgba(242, 196, 171, 0.16);
-      border-radius: 12px;
-      background: rgba(11, 14, 18, 0.66);
+    .intake-heading strong {
       color: var(--text);
-      padding: 11px 12px;
+      font: 700 22px/1.18 var(--font-serif);
+      letter-spacing: -.035em;
+      text-transform: none;
     }
-
-    .intake-form textarea {
-      min-height: 98px;
-      resize: vertical;
+    .chat-window.intake .chat-header { flex: none; align-items: center; }
+    .intake .chat-close { width: 44px; height: 44px; font-size: 22px; }
+    .chat-window.intake .option-tray {
+      display: block;
+      border: none;
+      padding: 16px 18px 18px;
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+      background: #151920;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      color-scheme: dark;
     }
-
-    .field-foot {
+    .intake-form, .intake-result {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .intake-form label {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      color: var(--text);
+      font: 500 15px/1.25 var(--font-ui);
+    }
+    .intake-form .twig-caption, .intake-form .field-foot {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      color: var(--text-faint);
-      font-size: 0.72rem;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .twig-caption small, .field-foot {font: 400 13px/1.3 var(--font-ui);color:var(--text-soft)}
+    .field-foot [data-count] {font-variant-numeric:tabular-nums}
+    .intake-form select, .intake-form input, .intake-form textarea,
+    .selected-answer {
+      min-width: 0;
+      width: 100%;
+      min-height: 44px;
+      font: 400 16px/1.3 var(--font-ui);
+      padding: 10px 12px;
+      border: 1px solid #585654;
+      border-radius: 10px;
+      background: #0e1116;
+      color: #fff6e9;
+    }
+    .intake-form textarea { resize: vertical; }
+    .intake-form ::placeholder, .intake-form select:invalid {color:#ada9a4}
+    .intake-form option {color:var(--text);background:#161b22}
+    .select-box {display: grid; position: relative;}
+    .select-box::after {
+      position:absolute;content:"";pointer-events:none;
+      width:8px;height:8px;right:17px;top:calc(50% - 7px);
+      transform:rotate(45deg);border:solid var(--copper-pale);border-width:0 2px 2px 0;
+    }
+    .select-box select, .select-box .selected-answer {appearance:none; padding-right:36px}
+    /* Keep the native menu and wrap its selected text on narrow screens. */
+    .select-box .selected-answer {display:flex;align-items:center;}
+    .select-box .selected-answer + select {position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+    .select-box:has(select:invalid) .selected-answer {color:#ada9a4}
+    .select-box:focus-within, .intake-form :is(input, textarea):focus, .intake button:focus-visible {
+      outline:2px solid var(--copper-pale);outline-offset:2px;border-radius:10px
+    }
+    .intake .intake-submit {
+      display:flex; justify-content:center; align-items:center;gap:10px;min-height:46px;
+      border-radius:12px;background:#eb9264;color:#1b120e;border:none;
+      font:700 16px/1.3 var(--font-ui);text-align:center;
+    }
+    .intake .intake-submit:hover {background:#f7a77f}
+    .intake-result {justify-content:center;gap:22px;}
+    .case-note {
+      position: relative;
+      border-radius: 5px;
+      padding: 22px;
+      background: #f8f0e4;
+      color:#241d1a;
+      box-shadow:0 9px 21px #0003;
+    }
+    .case-note header {
+      display:flex; align-items:center; justify-content:space-between;
+      font: 500 12px/1.4 var(--font-mono);
+      text-transform:uppercase;letter-spacing:.07em;color:#694232;
+      padding-bottom:14px;border-bottom:1px solid #cfbba6;
+    }
+    .case-note header span {border:1px solid #9f5230;border-radius:3px; transform:rotate(-4deg);padding:4px 8px; color:#8f3c19}
+    .case-note p {margin:20px 0 0;font:400 21px/1.4 var(--font-serif);letter-spacing:-.02em}
+    .receipt-actions {display:flex;gap:10px}
+    .receipt-actions button {flex:1;text-align:center;padding:10px 6px;min-height:46px}
+    @media (max-height: 640px) {
+      .chat-window.intake .chat-header {padding: 8px 14px;}
+      .chat-window.intake .option-tray {padding: 12px 14px 14px}
+      .intake-form {gap:8px}
+      .intake-form label {gap:4px}
+      .intake-result {gap:16px}
+    }
+    @media (max-height: 540px) {
+      .chat-window.intake .option-tray {padding-block:8px}
+      .intake-form {gap:6px}
+      .intake-form textarea {padding-block:7px}
     }
 
     .chat-footer-note {
@@ -941,9 +1023,13 @@
         bottom: 12px;
       }
 
+      .intake-widget.open .chat-toggle {
+        display: none;
+      }
+
       .chat-window {
         width: calc(100vw - 24px);
-        height: min(72vh, 620px);
+        height: min(calc(100dvh - 24px), 620px);
         max-height: calc(100vh - 24px);
       }
 
@@ -952,7 +1038,7 @@
       }
 
       .chat-body {
-        min-height: 150px;
+        align-content: start;
         padding: 14px;
       }
 
@@ -965,6 +1051,18 @@
       .bubble {
         max-width: 94%;
       }
+    }
+    @media (max-width: 640px) and (max-height: 580px) {
+      .intake-widget.open { inset: 0; }
+      .chat-window {
+        width: 100%;
+        height: 100dvh;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+      .chat-header { align-items: center; padding: 8px 14px; }
+      .chat-body { padding: 10px 12px; gap: 8px; }
+      .bubble { max-width: 100%; padding: 10px 12px; line-height: 1.45; }
     }
   </style>
 </head>
@@ -1120,9 +1218,6 @@
         </div>
         <div class="footer-block">
           <h3>District Links</h3>
-          <a href="/is/writing/avian-district/" target="_blank">Avian Municipal District</a>
-          <a href="/is/writing/nest-court/" target="_blank">Nest Court</a>
-          <a href="/is/writing/bird-coo/" target="_blank">The Municipal Coo</a>
           <a href="/is/writing/secondnest/" target="_blank">SecondNest</a>
           <a href="/is/writing/perch-chat/" target="_blank">The Perch</a>
         </div>
@@ -1141,6 +1236,7 @@
       <div class="chat-header">
         <div>
           <h3>Pair Bond Assessment</h3>
+          <div class="intake-heading">Karen Hawk · Attorney at Law<strong tabindex="-1" id="intakeTitle"></strong></div>
         </div>
         <button class="chat-close" type="button" aria-label="Close pair bond assessment" id="chatClose">×</button>
       </div>
@@ -1168,10 +1264,11 @@
       "File, Don’t Hover."
     ];
 
+    const consultationQuestion = "Would you like to request a free consultation with Karen?";
     const chatTree = {
       beat0: {
         messages: [
-          "Welcome to Karen Hawk, Attorney at Law. This intake tool will help determine whether your nest situation requires legal attention.",
+          "Welcome to Karen Hawk, Attorney at Law. Everything you say here is confidential, including the fact that you're here.",
           "Are you currently experiencing a nest-related dispute?"
         ],
         options: [
@@ -1183,15 +1280,15 @@
       beat1A: {
         messages: ["Noted. What best describes your current nest situation?"],
         options: [
-          { label: "My partner left the nest", next: "beat2A" },
-          { label: "My partner won't leave the nest", next: "beat2B" },
+          { label: "My partner left the nest", next: "beat2Departure", whoLeft: "them" },
+          { label: "My partner won't leave the nest", next: "beat2Migration", whoLeft: "both" },
           { label: "I'd rather not say", next: "beat2C" }
         ]
       },
       beat1B: {
         messages: [
-          "That's fine. Most of Karen's current clients also said no at this stage. Some of them said it quite firmly. One of them said it in all capitals. She is now in her third month of proceedings.",
-          "Just to rule it out — has your partner done anything recently that you had to explain to someone else?"
+          "We'll put you down as a provisional no.",
+          "Have you ever looked up the average lifespan of your partner’s species?"
         ],
         options: [
           { label: "...maybe", next: "beat2A" },
@@ -1200,8 +1297,8 @@
       },
       beat1C: {
         messages: [
-          "Of course. People look around Karen Hawk's website for all sorts of reasons. Curiosity. Research. The specific kind of insomnia that follows an argument about whose mother is visiting too often.",
-          "While you're here — would you say your current nest arrangement is stable?"
+          "Of course. Birds come here for all sorts of reasons. Curiosity. Research. The particular kind of insomnia that follows an argument about whose mother visits too often.",
+          "While you're here, would you say your current nest arrangement is stable?"
         ],
         options: [
           { label: "Yes", next: "beat2D" },
@@ -1209,43 +1306,57 @@
           { label: "I don't have a nest", next: "beat2E" }
         ]
       },
-      beat2A: {
-        messages: [
-          "When did you first notice something was wrong? And I don't mean when it became wrong. I mean when you first allowed yourself to use that word."
-        ],
+      beat2Departure: {
+        messages: ["Did they leave voluntarily, or were they encouraged to do so?"],
         options: [
-          { label: "Recently", next: "beat3Main" },
-          { label: "It's been a while", next: "beat3Main" },
+          { label: "Voluntarily", next: "beat3Main" },
+          { label: "Encouraged", next: "beat3Main" },
+          { label: "It's disputed", next: "beat3Main" }
+        ]
+      },
+      beat2A: {
+        messages: ["And did you subtract their current age?"],
+        options: [
+          { label: "Yes", next: "beat3Main" },
+          { label: "No", next: "beat3Main" },
           { label: "I don't want to answer that", next: "beat3Deflect" }
+        ]
+      },
+      beat2Migration: {
+        messages: ["Have you asked them to leave, or were you hoping migration would take care of it?"],
+        options: [
+          { label: "I've asked them", next: "beat3Main" },
+          { label: "I was hoping", next: "beat3Main" },
+          { label: "We don't migrate", next: "beat3Main" }
         ]
       },
       beat2B: {
         messages: [
-          "Are they aware that you consider the arrangement unsatisfactory? Or is this one of those situations where you've said it clearly multiple times and they've responded by adjusting nothing except possibly their facial expression?"
+          "Would you still be sharing a nest if you could each afford one of your own?"
         ],
         options: [
-          { label: "I've tried talking about it", next: "beat3Main" },
-          { label: "They don't know yet", next: "beat3Secret" }
+          { label: "Yes", next: "beat2D" },
+          { label: "No", next: "beat3Main" },
+          { label: "I've never thought about it", next: "beat2D" }
         ]
       },
       beat2C: {
         messages: [
-          "Understood. Karen has noted that clients who prefer not to describe their situation in a chat widget are statistically more likely to need representation than those who do.",
-          "This is not a published statistic. It is Karen's statistic. She tracks these."
+          "Understood. Birds who select “I'd rather not say” are statistically more likely to need representation.",
+          "This is Karen's statistic. She tracks these."
         ],
         options: [
-          { label: "That's... oddly specific", next: "beat3Main" },
-          { label: "I think I'll go", next: "beat3Exit" }
+          { label: "Continue consultation", next: "beat3Main" },
+          { label: "Close chat", action: "close" }
         ]
       },
       beat2D: {
         messages: [
-          "Good. Karen is glad to hear that. Genuinely. She does not wish divorce upon anyone. She simply observes that it wishes itself upon a significant number of birds who were also, at one point, fine.",
-          "One last question. Purely for our records. Does your partner know you're on this website right now?"
+          "If your partner walked in right now, would you close this tab?"
         ],
         options: [
-          { label: "Why would that matter?", next: "beat3Main" },
-          { label: "This has been weird. Goodbye.", next: "beat3Exit" }
+          { label: "Continue consultation", next: "beat3Main" },
+          { label: "Close chat", action: "close" }
         ]
       },
       beat2E: {
@@ -1256,11 +1367,7 @@
         ]
       },
       beat3Main: {
-        messages: [
-          "Based on your responses, here is what I can tell you: something is either wrong, recently became wrong, or has been wrong for long enough that you've started browsing legal websites at [current time of day].",
-          "Karen does not judge this. Karen did not become the district's most consulted family law practitioner by judging the hour at which people seek help. She became it by answering the phone.",
-          "Would you like to request a consultation?"
-        ],
+        messages: [consultationQuestion],
         options: [
           { label: "Yes", next: "beat4Form" },
           { label: "I'm not ready", next: "beat4NotReady" }
@@ -1268,10 +1375,10 @@
       },
       beat3Deflect: {
         messages: [
-          "That's completely fine. You are under no obligation to share anything with an automated widget on a law firm's website at [current time of day]. The fact that you are still reading is between you and your browser history."
+          "That's quite all right. Karen has several other ways of asking the same question."
         ],
         options: [
-          { label: "Fine. Ask your questions.", next: "beat3Main" },
+          { label: "Request free consultation", next: "beat4Form" },
           { label: "I'm leaving", next: "beat3Exit" }
         ]
       },
@@ -1292,44 +1399,37 @@
         ],
         options: [
           { label: "No, I think I wandered into the wrong website", next: "beat4EndSolo" },
-          { label: "Actually, there is something", next: "beat3Main" }
+          { label: "Actually, there is something", next: "beat3General" }
+        ]
+      },
+      beat3General: {
+        messages: [consultationQuestion],
+        options: [
+          { label: "Yes", receipt: "general" },
+          { label: "I'm not ready", next: "beat4NotReady" }
         ]
       },
       beat3Exit: {
-        messages: [
-          "Understood. Karen's office hours are dawn plus two to dusk minus one. Evening appointments available. She does not require an appointment. She does not require a reason. She has been doing this long enough to know that the birds who say “I think I'll go” are rarely going far."
-        ],
-        status: "This intake assessment has been terminated at the visitor's request. File status: Unresolved.",
+        messages: ["For the record, we'll assume you mean the chat."],
         terminal: true
       },
-      beat4Form: {
-        messages: [
-          "Excellent. Karen will need the following:"
-        ],
-        form: true
-      },
-      beat4FormConfirm: {
-        messages: [
-          "Your intake form has been received. Karen will review it between clients.",
-          "If your situation worsens before she calls — and it may, because the period between filing an intake form and hearing back from a lawyer is, in Karen's experience, when birds make their most creative decisions — do not do anything that would require a second form."
-        ],
-        status: "File opened. Status: Pending review. Estimated response: Before he does something else.",
-        terminal: true
-      },
+      beat4Form: { messages: [], form: true },
       beat4NotReady: {
         messages: [
-          "That's fine. Karen did not build eighteen years of practice by rushing birds who aren't ready. She built it by being available when they were.",
-          "This chat will not remember you. But the next time something happens — and in Karen's professional opinion, something will happen — this website will still be here. So will Karen. She is always here. She is not going anywhere. Unlike some birds."
+          "That's fine. The next time something happens — and in Karen's professional opinion, something will happen — she'll be here.",
+          "She's not going anywhere. Unlike some birds."
         ],
-        status: "Session closed. No file opened. Karen Hawk's office remains open.",
         terminal: true
       },
       beat4EndSolo: {
         messages: [
-          "No problem. For future reference, the <a href=\"../bird-coo/\" target=\"_blank\" rel=\"noreferrer noopener\">Municipal Coo</a> is two doors down. <a href=\"../secondnest/\" target=\"_blank\" rel=\"noreferrer noopener\">SecondNest</a> is around the corner. The <a href=\"../nest-court/\" target=\"_blank\" rel=\"noreferrer noopener\">Nest Court</a> is where you go when the other two stop working. And Karen Hawk is where you go after that.",
-          "Have a good evening. Or morning. Or whatever hour a bird with no nest and no legal matter finds themselves on a divorce lawyer's website."
+          "No problem. <a href=\"/is/writing/secondnest/\" target=\"_blank\" rel=\"noreferrer noopener\">SecondNest</a>, the dating site, is just around the corner. We have an excellent referral arrangement."
         ],
-        status: "Visitor classification: Tourist. File status: None. Estimated return: Karen gives it six weeks.",
+        statusLines: [
+          "Visitor classification: Tourist.",
+          "File status: None.",
+          "Estimated return: Karen gives it six weeks."
+        ],
         terminal: true
       }
     };
@@ -1345,6 +1445,7 @@
     const compactViewport = window.matchMedia("(max-width: 640px)");
 
     const state = {
+      whoLeft: "",
       started: false,
       open: false,
       activeNode: null,
@@ -1423,21 +1524,76 @@
         button.className = "option-btn";
         button.textContent = option.label;
         button.addEventListener("click", () => {
+          if (option.action === "close") {
+            closeChat();
+            chatToggle.focus({ preventScroll: true });
+            return;
+          }
+          if (option.whoLeft) state.whoLeft = option.whoLeft;
           addBubble("visitor", option.label);
-          renderNode(option.next);
+          if (option.receipt) showReceipt(option.receipt);
+          else renderNode(option.next);
         });
         optionTray.appendChild(button);
       });
     }
 
+    const filingNotes = {
+      general: "Karen has pencilled you in under “Other”. Some of her finest work has come from this category.",
+      me: "Karen advises collecting your belongings in one visit. One twig at a time sends mixed signals.",
+      them: "Please provide a list of witnesses. If you live on a telephone wire, the first six will do.",
+      unclear: "Please submit both versions of events. Karen will begin with the parts that match.",
+      both: "Karen will call when your partner leaves. On second thought, you’d better call Karen."
+    };
+
+    function showReceipt(answer) {
+      chatWindow.classList.add("intake");
+      state.activeNode = "beat4FormConfirm";
+      state.terminal = true;
+      const title = document.getElementById("intakeTitle");
+      title.textContent = "Request received";
+      optionTray.innerHTML = `
+        <div class="intake-result">
+          <article class="case-note" role="status">
+            <header>Intake note <span>Filed</span></header>
+            <p></p>
+          </article>
+          <div class="receipt-actions">
+            <button type="button" class="option-btn" data-restart>Start over</button>
+            <button type="button" class="intake-submit" data-dismiss>Close chat</button>
+          </div>
+        </div>`;
+      optionTray.querySelector(".case-note p").textContent = filingNotes[answer];
+      optionTray.querySelector("[data-dismiss]").addEventListener("click", () => {
+        closeChat();
+        chatToggle.focus({preventScroll:true});
+      });
+      optionTray.querySelector("[data-restart]").addEventListener("click", () => {
+        state.whoLeft = "";
+        state.transcript.length = 0;
+        state.terminal = false;
+        setStatus("");
+        chatBody.replaceChildren();
+        chatWindow.classList.remove("intake");
+        renderNode("beat0");
+        chatClose.focus({preventScroll:true});
+      });
+      optionTray.scrollTop = 0;
+      title.focus({preventScroll:true});
+    }
+
     function renderForm() {
+      chatWindow.classList.add("intake");
+      const heading = document.getElementById("intakeTitle");
+      heading.textContent = "Consultation request";
       clearOptions();
       const form = document.createElement("form");
       form.className = "intake-form";
+      form.autocomplete = "off";
       form.innerHTML = `
         <label>
           <span>Species</span>
-          <select name="species" required>
+          <span class="select-box"><select name="species" required>
             <option value="">Select species</option>
             <option>Dove</option>
             <option>Sparrow</option>
@@ -1454,7 +1610,7 @@
             <option>Warbler</option>
             <option>Prefer not to disclose</option>
             <option>It's complicated</option>
-          </select>
+          </select></span>
         </label>
         <label>
           <span>Duration of pair bond</span>
@@ -1462,25 +1618,35 @@
         </label>
         <label>
           <span>Who left?</span>
-          <select name="whoLeft" required>
-            <option value="">Select one</option>
-            <option>Me</option>
-            <option>Them</option>
-            <option>It's unclear</option>
-            <option>We are both still there, which is the problem</option>
-          </select>
+          <span class="select-box">
+            <span class="selected-answer" aria-hidden="true"></span>
+            <select name="whoLeft" required>
+              <option value="">Select one</option>
+              <option value="me">Me</option>
+              <option value="them">Them</option>
+              <option value="unclear">It's unclear</option>
+              <option value="both">We are both still there, which is the problem</option>
+            </select>
+          </span>
         </label>
         <label>
-          <span>Briefly describe the twig situation</span>
-          <textarea name="twig" maxlength="280" placeholder="280 characters"></textarea>
-          <div class="field-foot">
-            <span>Be specific. Karen prefers nouns.</span>
-            <span data-count>0 / 280</span>
-          </div>
+          <span class="twig-caption">Briefly describe the twig situation <small>Optional</small></span>
+          <textarea name="twig" rows="2" maxlength="280" aria-describedby="twigHint"></textarea>
+          <span class="field-foot">
+            <span id="twigHint">Be specific. Karen prefers nouns.</span>
+            <span data-count aria-hidden="true">0 / 280</span>
+          </span>
         </label>
         <button class="intake-submit" type="submit">Submit intake form</button>
       `;
 
+      const who = form.elements.namedItem("whoLeft");
+      who.value = state.whoLeft;
+      function syncLabel() {
+        form.querySelector(".selected-answer").textContent = who.selectedOptions[0].text;
+      }
+      syncLabel();
+      who.addEventListener("change", syncLabel);
       const textarea = form.querySelector("textarea");
       const counter = form.querySelector("[data-count]");
       textarea.addEventListener("input", () => {
@@ -1489,11 +1655,12 @@
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        addBubble("visitor", "Submit intake form");
-        renderNode("beat4FormConfirm");
+        showReceipt(who.value);
       });
 
       optionTray.appendChild(form);
+      optionTray.scrollTop = 0;
+      heading.focus({preventScroll:true});
     }
 
     function renderNode(nodeId) {
@@ -1507,14 +1674,20 @@
       }
       if (node.options) {
         renderOptions(node.options);
+        chatBody.scrollTop = chatBody.scrollHeight;
         return;
       }
       if (node.terminal) {
         state.terminal = true;
-        setStatus(node.status);
-        window.setTimeout(() => {
-          closeChat();
-        }, 900);
+        if (node.statusLines) {
+          const summary = document.createElement("div");
+          summary.className = "intake-summary";
+          summary.setAttribute("role", "status");
+          summary.textContent = node.statusLines.join("\n");
+          chatBody.appendChild(summary);
+        }
+        renderOptions([{ label: "Close chat", action: "close" }]);
+        chatBody.scrollTop = chatBody.scrollHeight;
       }
     }
 

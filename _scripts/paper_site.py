@@ -233,12 +233,6 @@ def render_writing(essays, catalog=None):
             <a href="{cartoon['href']}" target="_self" aria-label="Read {escape(cartoon['title'], quote=True)}">{cartoon_displays.img(cartoon, "writing", lazy=True)}</a>
             <figcaption>{escape(cartoon['caption'])}</figcaption>
           </figure>
-          <aside class="edition-sister">
-            <p class="eyebrow">Sister publication</p>
-            <h2><a href="/is/writing/bird-coo/" target="_blank" rel="noopener">The Municipal Coo</a></h2>
-            <p>The newspaper of the Avian Municipal District.</p>
-            <a class="read-link" href="/is/writing/bird-coo/" target="_blank" rel="noopener">Read the paper ↗</a>
-          </aside>
         </aside>
       </section>
       <section id="all" class="writing-index" aria-labelledby="archive-heading" tabindex="-1">

@@ -114,6 +114,26 @@ class ArchiveNavigationTest(unittest.TestCase):
         for current in sequence:
             self.assertNotIn(slug, browse.pager(current, sequence, entries))
 
+    def test_bird_archive_and_individual_secondnest_entries(self):
+        sequence, entries = browse.catalogue()
+        archived = {slug for slug, item in entries.items()
+                    if item.get("clipping") or slug.startswith("nest-court-proceedings")}
+        self.assertEqual(len(archived), 10)
+        self.assertTrue(archived.isdisjoint(sequence))
+        archive = browse.archive(sequence, entries, "All")
+        for slug in archived:
+            self.assertTrue(entries[slug].get("archive_viewer"), slug)
+            self.assertIn(f'href="{browse.route(slug)}"', archive)
+        self.assertIn('perch-chat', sequence)
+        self.assertIn('secondnest', sequence)
+        for bird in ("pelican-55", "dove-52", "woodpecker-39", "egret-49"):
+            slug = "secondnest-" + bird
+            self.assertIn(slug, sequence)
+            page = browse.article(slug, entries[slug], sequence, entries)
+            self.assertIn(f'src="/is/writing/secondnest/?profile={bird}"', page)
+            self.assertIn('href="/browse/secondnest.html" target="_self" class="full-link"', page)
+            self.assertEqual(page.count('class="piece-share piece-engagement"'), 1)
+
     def test_full_archive_uses_a_current_label_and_accessible_heading(self):
         html = browse.archive(*browse.catalogue(), "All")
         self.assertIn('<span class="archive-current" aria-current="page">Archive</span>', html)
@@ -180,7 +200,8 @@ class LongOpeningTest(unittest.TestCase):
         self.assertNotIn('piece_continue_reading', page)
 
     def test_every_long_opening_has_one_destination_and_one_response_row(self):
-        long = {s: self.entries[s] for s in self.sequence if self.entries[s].get("long")}
+        long = {s: item for s, item in self.entries.items()
+                if item.get("long") and (s in self.sequence or item.get("archive_viewer"))}
         self.assertEqual(set(long), {
             "kenbaiki", "secondnest", "omen-ops", "passport-stamp-archive", "sky-over-seoul",
             "seoul-crushing", "seoul-every-few-years", "seoul-feed", "seoul-decode", "seoul-bakeries",
