@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "compound-regret",
+      "title": "Compound Regret",
+      "published_date": "2026-12-17",
+      "image": "/assets/paper/pieces/compound-regret.webp",
+      "width": 1254,
+      "height": 1254,
+      "alt": "A bitten sandwich on a red velvet cushion under a glass dome. The text reads: ‘I paid $20 for this sandwich. I’ve regretted it 25 times. Emotionally, I’m out $500.’",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "maternal-override",
       "title": "Maternal Override",
       "published_date": "2026-12-17",
