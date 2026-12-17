@@ -194,10 +194,6 @@ def _choice_markup(
 
 
 WORLDS = (
-    # The Coo leads. The building collections (Seoul Crushing, Instrument Bus) join
-    # these in one "Worlds" group: Ajin chose not to distinguish them (Nov 2026).
-    # Both are day rooms: the Coo is newsprint, and BIC is a dark machine on a light floor, like home.
-    Choice("The Municipal Coo", "/is/writing/bird-coo/", "Weekly newspaper", "The newspaper of the Avian Municipal District."),
     Choice("Bureau of Interior Conditions", "https://propagandaformyself.xyz", "Fictional world", "Where feelings become filings."),
 )
 

@@ -1,0 +1,40 @@
+body{background:#1b1510;display:flex;flex-direction:column;min-height:100vh}
+.page{width:100%;max-width:620px;background:#1b1510;margin:0 auto;border:0;box-shadow:none;display:flex;flex:1;flex-direction:column}
+.solo-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 19px 13px;border-bottom:1px solid #503929;background:#1a140f}
+.solo-top .logo{line-height:1.16;font-size:23px;color:#ecdcc6}
+.solo-top .logo:after{animation:none}
+.solo-top .posted{font-size:12px;color:#c5ab92}
+.solo-top .tagline{font-size:12px;color:#c7b296;letter-spacing:0;margin-top:5px}
+.profile{flex:1;display:flex;flex-direction:column;padding:19px 19px 15px;border:0}
+.profile:hover{background:none}
+.identity{font:700 25px/1.15 'Courier Prime','IBM Plex Mono',monospace;letter-spacing:-.5px;color:#f3e8d7;margin:0 0 7px}
+.details,.status{font:12px/1.55 'IBM Plex Mono',monospace;letter-spacing:0;color:#cfb89d;margin:0}
+.details{color:#dfc9ac}
+.status-sep{color:#d58a54;margin:0 5px}
+.about-text{font-size:18px;line-height:1.4;letter-spacing:0;margin:19px 0 17px;text-wrap:pretty}
+.about-text p+p{margin-top:11px}
+.looking{border-left:2px solid #b76e3d;padding:0 0 0 13px;font-size:17px;color:#f0e3d1;line-height:1.42;text-wrap:pretty}
+.looking-label{color:#f2a36b;font-size:11.5px;letter-spacing:.12em;line-height:1.35;margin:0 0 5px}
+.feather-row{padding-top:18px;margin-top:auto;justify-content:flex-end}
+@media(min-height:540px){.profile{padding-top:26px;padding-bottom:21px}.solo-top{padding-block:19px}.about-text{font-size:19px;margin-block:26px}.looking{font-size:18px}}
+@media(min-width:630px){body{background:#14100c}.page{flex:0 1 auto;margin:auto;border:1px solid #503929}.profile,.solo-top{padding-inline:32px}.feather-row{padding-top:30px}}
+.page .logo{color:#e3a66f;font-weight:500;font-size:19px}
+.page .identity{font-size:27px}
+.page .solo-top{padding-block:13px}
+.page .details{color:#dfc6a9}
+@media(max-height:530px) {
+ .long .solo-top{padding:10px 16px}
+ .long .solo-top{padding-block:10px}
+ .long .profile{padding:12px 16px}
+ .long .identity{margin-bottom:4px}
+ .long .about-text{margin:11px 0 10px;line-height:1.35}
+ .long .about-text p+p{margin-top:8px}
+ .long .looking-label{margin-bottom:3px}
+ .long .feather-row{padding-top:10px}
+}
+@media(min-height:540px){
+ body{background:#fffdf8}
+ .page{flex:0 0 auto}
+ .feather-row{margin-top:4px}
+ .page .solo-top{padding-block:18px}
+}

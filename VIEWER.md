@@ -73,3 +73,9 @@ PLAYWRIGHT_CORE=/path/to/playwright-core node _scripts/viewer_audit.js http://12
 Set `CHROME` if Playwright needs a browser executable. The audit accepts loopback only. It measures each opening at phone, tablet and desktop widths, checks the entrance image and counts tracking attempts. Also exercise the destination links, both return paths, the ticket machine and the maps. For the Department Store, try the directory and every floor at 390×844, 1280×800 and 1440×900.
 
 **Release verification, December 11, 2026.** On ajin.im, Chromium checked all 16 openings, all 11 local readers and both return paths at 390×844, 768×1024 and 1280×800. Each of the five external links opened a new tab and its destination returned HTTP 200. The other 24 embeds retained their frame dimensions. Phone-emulated taps bought and collected a Kenbaiki ticket, zoomed both maps and opened a passport stamp. The run recorded zero tracking attempts. Physical iPhone Safari and its native touch scrolling were untested. [Release PR](https://github.com/mobetter20/mobetter20.github.io/pull/308)
+
+## Avian pieces · 18 December 2026
+
+SecondNest and The Perch stay in rotation. The four single profiles use a local frame with a profile query and a collection link back to SecondNest. Keep each viewer’s own Like and Share targets. SecondNest picks a fresh opening from five profiles, preserves shared links and restores the reading order on a full-page round trip. The Perch starts with “Who left the bread?”. Karen Hawk remains a linked standalone page.
+
+The three court records and seven Coo clippings retain archive viewers outside the sequence. Keep their direct links and historical readers working. The former Clerk page, Nest Court and calendar, Municipal Coo issues and Bird Docket stay available as archives. The Coo generator maintains the historical pages only.
