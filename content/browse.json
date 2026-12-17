@@ -14,6 +14,7 @@
     "personal-boundaries",
     "manage-grudges",
     "skip-silence",
+    "outlook-on-life",
     "shelf-life",
     "felt-time",
     "secondnest-pelican-55",
@@ -162,6 +163,15 @@
       "url": "/is/writing/personal-boundaries/",
       "frame": "/is/writing/personal-boundaries/",
       "share_description": "A settings panel for managing access to your personal life."
+    },
+    "outlook-on-life": {
+      "title": "Outlook on Life",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-18",
+      "url": "/is/writing/outlook-on-life/",
+      "frame": "/is/writing/outlook-on-life/",
+      "share_description": "A weather forecast for a slice of Basque cheesecake."
     },
     "skip-silence": {
       "title": "Skip Silence",
