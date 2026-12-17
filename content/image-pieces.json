@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "intellectual-constipation",
+      "title": "Intellectual Constipation",
+      "published_date": "2026-12-17",
+      "image": "/assets/paper/pieces/intellectual-constipation.webp",
+      "width": 1122,
+      "height": 1402,
+      "alt": "Two figures sit on a sofa. The green one raises a hand and says, “Hang on. I think I’m about to have an idea.” The purple one leans in and waits. The green one lowers their hand: “It went back in.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "to-be-continued",
       "title": "To Be Continued",
       "published_date": "2026-12-16",
