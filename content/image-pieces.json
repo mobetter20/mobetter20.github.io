@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "maternal-override",
+      "title": "Maternal Override",
+      "published_date": "2026-12-17",
+      "image": "/assets/paper/pieces/maternal-override.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Two people watch TV on a sofa. A mother asks, “Do you want a tangerine?” The other replies, “No, thanks.” Her mother peels it anyway and puts a segment into her open mouth.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "unsupervised",
       "title": "Unsupervised",
       "published_date": "2026-12-17",
