@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "unsupervised",
+      "title": "Unsupervised",
+      "published_date": "2026-12-17",
+      "image": "/assets/paper/pieces/unsupervised.webp",
+      "width": 1254,
+      "height": 1254,
+      "alt": "Newspaper clipping headlined “35-year-old discovers she can leave a museum before seeing everything.” A red circle marks the woman as she walks away from the museum carrying a bag.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "intellectual-constipation",
       "title": "Intellectual Constipation",
       "published_date": "2026-12-17",
