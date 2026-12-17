@@ -13,6 +13,7 @@
     "take-out-earbud",
     "personal-boundaries",
     "manage-grudges",
+    "skip-silence",
     "shelf-life",
     "felt-time",
     "little-moon",
@@ -167,6 +168,15 @@
       "url": "/is/writing/personal-boundaries/",
       "frame": "/is/writing/personal-boundaries/",
       "share_description": "A settings panel for managing access to your personal life."
+    },
+    "skip-silence": {
+      "title": "Skip Silence",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-17",
+      "url": "/is/writing/skip-silence/",
+      "frame": "/is/writing/skip-silence/",
+      "share_description": "One podcast episode ends. The next is already queued."
     },
     "manage-grudges": {
       "title": "Manage Grudges",
