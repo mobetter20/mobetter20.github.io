@@ -14,6 +14,7 @@
     "personal-boundaries",
     "manage-grudges",
     "skip-silence",
+    "about",
     "outlook-on-life",
     "shelf-life",
     "felt-time",
@@ -1586,6 +1587,14 @@
       "day": "",
       "url": "https://propagandaformyself.xyz/obm/apparatus-4796.html",
       "frame": "/browse/original/world/bureau/obm/apparatus-4796.html"
+    },
+    "about": {
+      "title": "About",
+      "group": "Personal",
+      "kind": "Personal",
+      "day": "",
+      "url": "/about/",
+      "viewer_only": true
     },
     "running-to-the-moon": {
       "title": "Running to the Moon",

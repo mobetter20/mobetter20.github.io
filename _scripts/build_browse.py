@@ -87,6 +87,8 @@ def link(url, label, attrs=""):
 
 
 def route(slug):
+    if slug == "about":
+        return "/about/"
     return BASE + slug + ".html"
 
 
@@ -102,6 +104,7 @@ def shell(title, body, classes="", canonical="", hidden=False, image="", social=
                  '<meta name="twitter:card" content="summary_large_image">')
     head += social
     actions_assets = engagement.assets() if engagement_enabled else ""
+    random_src = engagement.asset("assets/browse/random.js") if "data-random=" in body else "/assets/browse/random.js"
     css = "".join(f'<link rel="stylesheet" href="/assets/browse/{name}.css">'
                   for name in ("style", "refinement", "editorial", "reader"))
     embedded_navigation = ""
@@ -112,7 +115,7 @@ def shell(title, body, classes="", canonical="", hidden=False, image="", social=
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{h(title)}</title>{head}<link rel="icon" href="/img/a1.png">{css}
-<script defer src="/analytics.js"></script>{actions_assets}<script defer src="/assets/browse/random.js"></script>{embedded_navigation}
+<script defer src="/analytics.js"></script>{actions_assets}<script defer src="{random_src}"></script>{embedded_navigation}
 </head><body{classes}>{body}</body></html>
 """
 
@@ -264,11 +267,6 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
 
 
 def about_page(sequence, entries):
-    previous = sequence[-1]
-    prev = link(route(previous), "← Previous",
-                f' rel="prev" aria-label="Previous, {h(entries[previous]["title"])}"')
-    random = link(route(sequence[0]), "Random", f' data-random="{h(",".join(sequence))}"')
-    nxt = link("/", "Next →", ' rel="next" aria-label="Next, homepage viewer"')
     birds = link("https://www.reddit.com/user/propagandaformyself/", "birds", ' rel="noreferrer"')
     intro = (
         f'<p>is {link("/is/running/", "running to the Moon")} since 2009.</p>'
@@ -280,10 +278,10 @@ def about_page(sequence, entries):
         '<div class="reader-head">' + header(about=True) + '</div>'
         '<main id="main" class="surface paper" tabindex="-1" aria-label="About">'
         '<div class="reading text"><div class="prose site-intro">' + intro + '</div></div></main>'
-        '<div class="reader-rail"><nav class="paging" id="browse" aria-label="Browse">'
-        + prev + random + nxt + '</nav></div>'
+        '<div class="reader-rail">' + pager("about", sequence, entries) + '</div>'
     )
-    return shell("About · ajin.im", body, ' class="steady-reader"', "https://ajin.im/about/")
+    attrs = engagement.attributes("about", entries["about"]["kind"], "viewer")
+    return shell("About · ajin.im", body, f' class="steady-reader" data-slug="about"{attrs}', "https://ajin.im/about/")
 
 
 def full_reader(slug, item):
@@ -341,6 +339,8 @@ def archive(sequence, entries, view):
     rows = defaultdict(list)
     worlds = defaultdict(list)
     for slug, p in items:
+        if p.get("viewer_only"):
+            continue
         if view != "All" and view != p["group"] and not (view == "Cartoons" and slug == "living-in-the-future-tense"):
             continue
         url = route(slug) if slug in sequence or p.get("archive_viewer") else p["url"]
@@ -389,10 +389,13 @@ def home():
 def build(check=False, output_root=ROOT):
     sequence, entries = catalogue()
     viewers = sequence + [s for s, e in entries.items() if e.get("archive_viewer") and s not in sequence]
-    outputs = {route(slug): article(slug, entries[slug], sequence, entries) for slug in viewers}
-    outputs["/about/index.html"] = about_page(sequence, entries)
+    outputs = {}
     for slug in viewers:
+        if slug == "about":
+            outputs[route(slug) + "index.html"] = about_page(sequence, entries)
+            continue
         item = entries[slug]
+        outputs[route(slug)] = article(slug, item, sequence, entries)
         if (item.get("long") and not item.get("website_link")) or "Continue reading" in item.get("opening", ""):
             outputs[f"{BASE}read/{slug}.html"] = full_reader(slug, item)
         if item.get("clipping"):
