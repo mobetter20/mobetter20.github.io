@@ -45,7 +45,7 @@
     if (!choices.length) return;
     const pool = visit(choices);
     const slug = pool[Math.floor(Math.random() * pool.length)];
-    const url = "/browse/" + encodeURIComponent(slug) + ".html";
+    const url = slug === "about" ? "/about/" : "/browse/" + encodeURIComponent(slug) + ".html";
     event.preventDefault();
     location.assign(url);
   });

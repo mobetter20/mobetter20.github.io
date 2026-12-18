@@ -88,17 +88,24 @@ class ViewingSequenceTest(unittest.TestCase):
         self.assertEqual(browse.viewing_sequence(['removed', 'essay'], {'essay': {}, 'new': {}},
                                                 {'new': {'published_date': None}}), ['new', 'essay'])
 
-    def test_about_is_linked_from_home_without_joining_the_work_sequence(self):
+    def test_about_keeps_its_home_link_and_joins_the_viewer_once(self):
         sequence, entries = browse.catalogue()
         self.assertIn('href="/about/" target="_self">About</a>', browse.home())
-        self.assertNotIn('about', sequence)
+        self.assertEqual(sequence.count('about'), 1)
+        i = sequence.index('about')
+        before, after = sequence[i-1], sequence[i+1]
+        self.assertEqual(browse.route('about'), '/about/')
+        self.assertIn('href="/about/" target="_self" rel="next"', browse.pager(before, sequence, entries))
+        self.assertIn('href="/about/" target="_self" rel="prev"', browse.pager(after, sequence, entries))
+        self.assertNotIn('id="item-about"', browse.archive(sequence, entries, "All"))
         page = browse.about_page(sequence, entries)
         self.assertIn('href="https://ajin.im/about/"', page)
         self.assertNotIn('utm_source', page)
         self.assertIn('rel="noreferrer">birds</a>', page)
-        self.assertIn(f'href="{browse.route(sequence[-1])}" target="_self" rel="prev"', page)
-        self.assertIn('href="/" target="_self" rel="next"', page)
-        self.assertIn(f'data-random="{",".join(sequence)}"', page)
+        self.assertIn('data-piece-id="about"', page)
+        self.assertIn(f'href="{browse.route(before)}" target="_self" rel="prev"', page)
+        self.assertIn(f'href="{browse.route(after)}" target="_self" rel="next"', page)
+        self.assertIn(f'data-random="{",".join(s for s in sequence if s != "about")}"', page)
 
 
 class ArchiveNavigationTest(unittest.TestCase):

@@ -52,6 +52,13 @@ function tab() {
   return { open, values, storage, wait: ms => { now += ms; } };
 }
 
+test('About uses its canonical route and counts as seen on arrival', () => {
+  const t = tab();
+  assert.equal(t.open('skip-silence').click('about,outlook-on-life'), '/about/');
+  assert.equal(t.open('about').click('skip-silence,outlook-on-life'), route('outlook-on-life'));
+  assert.equal(t.open('outlook-on-life').click('about,next'), route('next'));
+});
+
 test('each unseen rail ID gets an equal interval, including a new publication', () => {
   const t = tab();
   t.open('withdrawn');
