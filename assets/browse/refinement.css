@@ -1,8 +1,8 @@
 /* D's paper, ink, typefaces and reading measures come from style.css. */
 .head { align-items: center; padding-top: clamp(10px, 1.9vw, 26px); padding-bottom: clamp(6px, 1vw, 13px); }
 .mast { display: flex; align-items: center; }
-.main-nav a { color: var(--ink); text-decoration: underline; text-decoration-color: #a49a8d; }
-.main-nav a:hover, .main-nav a:focus-visible, .main-nav [aria-current] { text-decoration-color: currentColor; color: var(--oxide); }
+.main-nav a { color: var(--ink); font: 400 clamp(18px,1.8vw,21px)/1.15 var(--type); text-decoration: none; }
+.main-nav a:hover, .main-nav a:focus-visible, .main-nav [aria-current] { text-decoration: underline; text-underline-offset: .17em; color: var(--oxide); }
 .console-launch { display: block; width: fit-content; max-width: 100%; color: var(--ink); text-decoration: none; }
 .console-launch:hover { text-decoration: none; }
 .console-launch:is(:hover,:focus-visible) .enter { text-decoration: underline; }
@@ -29,7 +29,6 @@
 .review .desk-main > p { margin-block: .7em; }
 @media (max-width: 650px) {
   .head { padding-top: 9px; padding-bottom: 6px; }
-  .main-nav a { font-size: 14px; }
   .forms { column-gap: 12px; }
   .forms a, .year-jump summary, .year-jump a { font-size: 13px; }
   .year-jump { font-size: 13px; }
@@ -45,5 +44,5 @@
 .main-nav .archive-current {
   display: inline-flex; align-items: center; justify-content: flex-end;
   min-width: 44px; min-height: 44px;
-  font: 600 14px/1.2 var(--labels); color: var(--oxide); text-decoration: none;
+  font: 400 clamp(18px,1.8vw,21px)/1.15 var(--type); color: var(--oxide); text-decoration: none;
 }

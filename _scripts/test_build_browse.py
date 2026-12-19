@@ -164,17 +164,42 @@ class ArchiveNavigationTest(unittest.TestCase):
 
 
 class EngagementPlacementTest(unittest.TestCase):
-    def test_home_and_tall_cartoon_footer_keep_the_canonical_piece(self):
+    def test_home_and_tall_cartoon_share_the_stable_viewer(self):
         sequence, entries = browse.catalogue()
         for slug, page in ((sequence[0], browse.home()),
                            ("when-you-grow-up-poor", browse.article("when-you-grow-up-poor", entries["when-you-grow-up-poor"], sequence, entries))):
             with self.subTest(slug=slug):
                 self.assertIn(f'data-piece-id="{slug}"', page)
-                self.assertIn(f'data-share-url="https://ajin.im/is/writing/{slug}/"', page)
+                self.assertIn(f'data-share-url="https://ajin.im/browse/{slug}.html"', page)
                 self.assertLess(page.index('</article>'), page.index('piece-share piece-engagement'))
-                self.assertLess(page.index('piece-share piece-engagement'), page.index('frame foot'))
+                self.assertLess(page.index('frame foot'), page.index('piece-share piece-engagement'))
                 self.assertLess(page.index('src="/analytics.js"'), page.index('src="/assets/paper/engagement.js?'))
                 self.assertNotIn('data-share-url="https://ajin.im/"', page)
+
+    def test_each_cartoon_shares_its_own_viewer_and_artwork(self):
+        sequence, entries = browse.catalogue()
+        for slug, item in entries.items():
+            if not item.get("art"):
+                continue
+            with self.subTest(slug=slug):
+                page = browse.article(slug, item, sequence, entries)
+                url = f"https://ajin.im/browse/{slug}.html"
+                image = item["art"]["image"]
+                self.assertIn(f'property="og:url" content="{url}"', page)
+                self.assertIn(f'property="og:image" content="https://ajin.im{image}"', page)
+                self.assertEqual(page.count(f'data-share-url="{url}"'), 1)
+                self.assertIn(f'data-share-id="{slug}"', page)
+                self.assertIn('class="row-piece art-tail"', page)
+                self.assertNotIn('data-like', page)
+
+    def test_text_share_stays_next_to_the_reading_link(self):
+        sequence, entries = browse.catalogue()
+        slug = "farewell-to-the-fork"
+        page = browse.article(slug, entries[slug], sequence, entries)
+        row = page.split('class="row-piece text-tail">')[1].split('</div>')[0]
+        self.assertIn('class="continue"', row)
+        self.assertIn(f'data-share-id="{slug}"', row)
+        self.assertEqual(page.count('data-share-url='), 1)
 
     def test_interactive_share_uses_stable_wrapper_and_the_existing_frame(self):
         sequence, entries = browse.catalogue()

@@ -35,8 +35,8 @@ class WritingRouteTest(unittest.TestCase):
         self.assertLess(page.index('class="piece-share piece-engagement"'), page.index('class="site-foot"'))
         self.assertEqual(page.count('data-share-url="https://ajin.im/writes/a-piece/"'), 1)
         self.assertIn('data-share-title="A piece"', page)
-        self.assertIn('aria-label="Respond to this piece" hidden', page)
-        self.assertIn('data-like="a-piece" aria-label="Like" aria-pressed="false"', page)
+        self.assertIn('aria-label="Share this piece" data-share-id="a-piece" hidden', page)
+        self.assertNotIn('data-like=', page)
         self.assertIn('/assets/paper/share.js?v=', page)
 
     def test_share_payload_escapes_title_and_canonical_attributes(self):

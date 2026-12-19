@@ -116,14 +116,14 @@ test('piece events are allowlisted and keyed consistently, not extra page views'
   const piece = {pieceId:'dear-seoul', pieceFormat:'essay', pieceSurface:'preview'};
   const r = run({piece});
   r.window.ajinPieceEvent('page_view', 'dear-seoul');
-  r.window.ajinPieceEvent('piece_like', 'wrong-piece');
+  r.window.ajinPieceEvent('piece_share_request', 'wrong-piece');
   r.window.ajinPieceEvent('piece_continue_reading', 'dear-seoul');
   const events = Array.from(r.window.dataLayer).slice(2).map(call => Array.from(call));
   assert.equal(events.length, 1);
   assert.equal(events[0][1], 'piece_continue_reading');
   assert.deepEqual({...events[0][2]}, {piece_id:'dear-seoul',piece_format:'essay',piece_surface:'preview',transport_type:'beacon'});
   r.store.setItem('_notrack','1');
-  r.window.ajinPieceEvent('piece_like','dear-seoul');
+  r.window.ajinPieceEvent('piece_copy_link','dear-seoul');
   assert.equal(r.window.dataLayer.length,3);
   assert.equal(run({piece, webdriver:true}).window.ajinPieceEvent,undefined);
   assert.equal(run({piece, embedded:true, frameElement:{hasAttribute:()=>true}}).window.ajinPieceEvent,undefined);

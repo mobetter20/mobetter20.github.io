@@ -135,6 +135,16 @@ html { height: 100%; }
   .surface .piece-engagement { padding-inline: 12px; }
 }
 
+.surface .piece-engagement { color: var(--ink); gap: 0; padding-inline: 0; }
+.surface .row-piece { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.surface .row-piece .piece-engagement { width: auto; margin: 0 0 0 auto; flex: none; }
+.surface .row-piece.art-tail { margin-top: auto; padding: 4px 0; }
+.surface .row-piece .foot { width: auto; margin: 0; flex: 1; padding: 1px 4px; }
+.surface .row-piece .footnote { text-wrap: balance; }
+.surface .row-piece .continue { margin: 0; }
+.surface .row-piece.text-tail { margin-top: 8px; margin-right: -6px; }
+@media(max-width:354px) { .surface .row-piece.art-tail { padding-inline: 8px; } }
+
 /* Long openings reserve one row for the destination and reader actions. */
 .surface.long-opening { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .opening-actions { display: flex; justify-content: space-between; align-items: center; }
@@ -150,7 +160,7 @@ html { height: 100%; }
 .opening-actions .full-link svg { flex: none; width: 16px; height: 16px; }
 .opening-actions .full-link[target="_self"] svg { transform: rotate(45deg); }
 .surface .opening-actions .piece-engagement {
-  width: auto; min-width: 100px; flex: 1; padding-inline: 4px;
+  width: auto; min-width: 44px; flex: 1; padding-inline: 0;
 }
 .entrance-card { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr) auto auto; }
 .entrance-card picture { display: block; min-height: 0; }

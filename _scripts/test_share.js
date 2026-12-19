@@ -28,6 +28,7 @@ function harness({ share, canShare, writeText, data = FIRST, icon = false } = {}
       this.nodeType = 1;
       this.textContent = '';
     }
+    addEventListener(name, listener) { this[name] = listener; }
     get isConnected() { return !!this.group?.connected; }
     hasAttribute(name) { return Object.hasOwn(this.attrs, name); }
     dispatchEvent(event) { h.actions.push(event.detail); }
@@ -89,7 +90,7 @@ function harness({ share, canShare, writeText, data = FIRST, icon = false } = {}
     setTimeout: (fn, delay) => { const id = ++timerID; h.timers.set(id, { fn, delay }); return id; },
     clearTimeout: id => h.timers.delete(id),
   });
-  h.click = (group = h.group) => handlers.get('click')({
+  h.click = (group = h.group) => group.button.click({
     target: group.button, defaultPrevented: false,
     preventDefault() { this.defaultPrevented = true; },
   });

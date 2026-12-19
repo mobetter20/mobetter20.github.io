@@ -51,7 +51,7 @@ class CartoonDisplayTest(unittest.TestCase):
             self.assertIn('srcset=', page)
             self.assertIn(f'href="{record["image"]}"', page)
             self.assertIn(f'content="https://ajin.im{record["image"]}"', page)
-            self.assertIn(f'data-share-url="https://ajin.im{record["href"]}"', page)
+            self.assertIn(f'data-share-url="https://ajin.im/browse/{record["slug"]}.html"', page)
 
     def test_stale_source_and_stale_derived_bytes_require_a_rebuild(self):
         displays.generate(self.catalog, self.root)

@@ -191,7 +191,7 @@ def render_piece(piece: dict) -> str:
         ratio = piece['width'] / piece['height']
         body_attributes = f'class="read-page image-piece piece-with-title" style="--piece-ratio: {ratio:.8f}"'
     attrs = engagement.attributes(piece["slug"], "Cartoon", "original")
-    actions = engagement.control(piece["slug"], piece["title"], canonical)
+    actions = engagement.control(piece["slug"], piece["title"], engagement.cartoon_url(piece["slug"]))
     return f'''<!doctype html>
 {GENERATOR_MARKER}
 <html lang="en">

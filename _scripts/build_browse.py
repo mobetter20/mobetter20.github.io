@@ -173,7 +173,7 @@ def wrapper_social(slug, item):
     title = h(item["title"], quote=True)
     description = h(item.get("share_description") or f'{item["kind"]} by Ajin on ajin.im.', quote=True)
     url = engagement.ORIGIN + route(slug)
-    image = item.get("share_image")
+    image = item.get("share_image") or item.get("art", {}).get("image")
     card = "summary_large_image" if image else "summary"
     if image and (not image.startswith("/assets/") or not local_exists(image)):
         raise ValueError(f"{slug}: missing local share image")
@@ -221,10 +221,11 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
             if destination.scheme != "https" or not destination.hostname:
                 raise ValueError(f"{slug}: website link requires an HTTPS destination")
     title = h(item["title"])
+    art = item.get("art")
     native = item.get("frame")
     if item.get("clipping"):
         native = BASE + "clippings/" + slug + ".html"
-    share_path = route(slug) if native and not home else item["url"]
+    share_path = route(slug) if native or item.get("art") else item["url"]
     actions = engagement.control(slug, item["title"], engagement.ORIGIN + share_path)
     if native:
         frame = (f'<iframe id="piece" name="original" data-browse-embed title="{title}" src="{h(native)}" '
@@ -246,23 +247,33 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
             surface = (f'<main class="surface interactive{extra}"{focus} aria-label="{title}">'
                        f'{frame}{fallback}{end}</main>')
     else:
-        art = item.get("art")
         content = cartoon(art) if art else re.sub(
             r'href="[^"]+" target="_blank" rel="noopener"(?= class="continue")',
             f'href="{BASE}read/{slug}.html" target="_self" data-piece-action="piece_continue_reading"', item["opening"])
-        footer = f'<footer class="frame foot"><small class="footnote">{CREDIT}</small></footer>' if art else ""
+        if art:
+            tail = (f'<div class="row-piece art-tail"><footer class="frame foot">'
+                    f'<small class="footnote">{CREDIT}</small></footer>{actions}</div>')
+        elif 'class="continue"' in content:
+            content = re.sub(r'<a [^>]*class="continue"[^>]*>.*?</a>',
+                             lambda m: f'<div class="row-piece text-tail">{m[0]}{actions}</div>',
+                             content, count=1, flags=re.S)
+            tail = ""
+        else:
+            tail = actions
         surface = (f'<main id="main" class="surface paper" tabindex="-1" aria-label="{title}">'
                    f'<div class="page-contents"><article class="reading {"art" if art else "text"}">'
-                   f'{content}</article>{actions}{footer}</div></main>')
+                   f'{content}</article>{tail}</div></main>')
     body = ('<div class="reader-head">' + header("piece" if native and not item.get("entrance_card") else "main") + '</div>'
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
     preview = item.get("long") or "Continue reading" in item.get("opening", "")
     surface_name = "home" if home else ("preview" if preview else "viewer")
+    if native and 'interactive-with-footer' in surface:
+        body += f'<script defer src="{engagement.asset("assets/browse/piece-share.js")}"></script>'
     attrs = engagement.attributes(slug, item["kind"], surface_name)
     return shell("ajin.im" if home else item["title"] + " · ajin.im", body,
                  f' class="steady-reader" data-slug="{h(slug)}"{attrs}',
                  "https://ajin.im/" if home else "", not home, share_image if home else "",
-                 wrapper_social(slug, item) if native and not home else "", engagement_enabled=True)
+                 wrapper_social(slug, item) if (native or art) and not home else "", engagement_enabled=True)
 
 
 def about_page(sequence, entries):
