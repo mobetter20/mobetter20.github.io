@@ -103,6 +103,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .colophon .kr{font-family:var(--cjk)}
 .colophon .made{color:var(--fg);opacity:.8}
 .loading{text-align:center;color:var(--dim);font-family:var(--mono);font-size:13px;padding:80px 0}
+@media(max-height:640px) and (max-width:520px){
+ body{padding:25px 18px 60px}
+ .masthead{margin-bottom:22px}
+ .accentline{margin-top:12px}
+ .card{min-height:215px;padding:6px 0 0}
+ .dateline{margin-bottom:18px}
+ .sky{margin-bottom:10px}
+ .event{margin-top:14px;padding-top:12px}
+ .controls{margin-top:14px}
+ .step a,.jump{display:inline-flex;align-items:center;min-height:44px}
+ .jump{margin:0;color:var(--accent);padding:0;border:0}
+ .diary{margin-top:30px}
+}
 </style>
 </head>
 <body>

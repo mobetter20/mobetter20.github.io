@@ -247,11 +247,7 @@ $('b-again').addEventListener('click', () => {
 const DAY_MS = 86400000;
 const STORE_KEY = 'metro-match-daily';
 
-/* Two question forms, picked deterministically per day (D30, owner flag:
-   "which plots more stations, HK vs Shanghai" was a giveaway):
-   DUEL: head-to-head between two CLOSE systems only, never a blowout.
-   PICK: one city, four candidate values; the wrong three are other
-   cities' real figures nearest the truth. */
+// Daily comparisons (D43).
 const DUEL_Q = {
   opened: 'Which opened earlier?',
   stations: 'Which has more stations?',
@@ -268,23 +264,6 @@ const DUEL_VERB = {
   routekm: 'reports more route-km',
   ridership: 'carries more riders',
 };
-const PICK_Q = {
-  opened: 'When did %C% open?',
-  stations: 'How many stations does %C% have?',
-  span: 'How far apart are %C%\u2019s furthest stations?',
-  density: 'How many stations per square km does %C% pack?',
-  routekm: 'How many route-km does %C% report?',
-  ridership: 'How many rides a year does %C% report?',
-};
-const PICK_LEAD = {
-  opened: 'opened in',
-  stations: 'has',
-  span: 'spans',
-  density: 'packs',
-  routekm: 'reports',
-  ridership: 'reports',
-};
-
 function localDateStr(d) {
   return d.getFullYear() + '-' +
     String(d.getMonth() + 1).padStart(2, '0') + '-' +
@@ -318,37 +297,18 @@ function closePairs(stat) {
     isClose(stat, CITIES[p[0]].values[stat], CITIES[p[1]].values[stat]));
 }
 
-function dispFor(stat, value) {
-  for (const c of LIVE) {
-    if (CITIES[c].values[stat] === value) return CITIES[c].disp[stat];
-  }
-  return String(value);
-}
-
-// Deterministic per-day challenge: the stat, the form and the contestants
-// all derive from the date.
+// One comparison a day. Keep the existing pairs for days already using duels.
 function dailyChallenge(dateStr) {
   const h = hashStr(dateStr);
-  const stat = DATA.statOrder[h % DATA.statOrder.length];
-  if (Math.floor(h / 11) % 2 === 0) {
-    const pool = closePairs(stat);
-    if (pool.length) {
-      const pair = pool[Math.floor(h / 7) % pool.length].slice();
-      if (Math.floor(h / 53) % 2) pair.reverse();
-      return { mode: 'duel', stat: stat, pair: pair };
-    }
+  for(let offset=0;offset<DATA.statOrder.length;offset++){
+    const stat=DATA.statOrder[(h+offset)%DATA.statOrder.length];
+    const pool=closePairs(stat);
+    if(!pool.length)continue;
+    const pair=pool[Math.floor(h/7)%pool.length].slice();
+    if(Math.floor(h/53)%2)pair.reverse();
+    return {mode:'duel',stat,pair};
   }
-  const city = LIVE[Math.floor(h / 13) % LIVE.length];
-  const truth = CITIES[city].values[stat];
-  const others = [];
-  LIVE.forEach((c) => {
-    const v = CITIES[c].values[stat];
-    if (v !== truth && others.indexOf(v) === -1) others.push(v);
-  });
-  others.sort((x, y) => Math.abs(x - truth) - Math.abs(y - truth));
-  const values = others.slice(0, 3);
-  values.splice(Math.floor(h / 29) % 4, 0, truth);
-  return { mode: 'pick', stat: stat, city: city, values: values, truth: truth };
+  throw Error('No comparable pair available');
 }
 
 function betterCity(stat, x, y) {
@@ -361,10 +321,6 @@ function betterCity(stat, x, y) {
 function bandHTML(city) {
   return CITIES[city].lines.map((l) =>
     '<i style="background:' + l.color + '"></i>').join('');
-}
-
-function pickButtons() {
-  return Array.from(document.querySelectorAll('#d-mc .dopt'));
 }
 
 function loadStore() {
@@ -386,25 +342,15 @@ function renderDaily() {
   const ch = dailyChallenge(today);
   $('d-date').textContent = today;
   $('d-stat').textContent = 'TODAY \u00b7 ' + ch.stat.toUpperCase();
-  $('d-duel').hidden = ch.mode !== 'duel';
-  $('d-mc').hidden = ch.mode !== 'pick';
-  if (ch.mode === 'duel') {
-    $('d-q').textContent = DUEL_Q[ch.stat];
-    const btnA = $('d-a');
-    const btnB = $('d-b');
-    btnA.dataset.city = ch.pair[0];
-    btnB.dataset.city = ch.pair[1];
-    btnA.querySelector('.dname').textContent = upper(ch.pair[0]);
-    btnB.querySelector('.dname').textContent = upper(ch.pair[1]);
-    btnA.querySelector('.dpills').innerHTML = bandHTML(ch.pair[0]);
-    btnB.querySelector('.dpills').innerHTML = bandHTML(ch.pair[1]);
-  } else {
-    $('d-q').textContent = PICK_Q[ch.stat].replace('%C%', upper(ch.city));
-    $('d-mc-band').innerHTML = bandHTML(ch.city);
-    pickButtons().forEach((btn, i) => {
-      btn.querySelector('.doptval').textContent = dispFor(ch.stat, ch.values[i]);
-    });
-  }
+  $('d-q').textContent = DUEL_Q[ch.stat];
+  const btnA = $('d-a');
+  const btnB = $('d-b');
+  btnA.dataset.city = ch.pair[0];
+  btnB.dataset.city = ch.pair[1];
+  btnA.querySelector('.dname').textContent = upper(ch.pair[0]);
+  btnB.querySelector('.dname').textContent = upper(ch.pair[1]);
+  btnA.querySelector('.dpills').innerHTML = bandHTML(ch.pair[0]);
+  btnB.querySelector('.dpills').innerHTML = bandHTML(ch.pair[1]);
   const saved = loadStore();
   if (saved && saved.d === today && saved.mode === ch.mode) {
     revealDaily(saved.pick, saved.correct, saved.streak, true);
@@ -413,10 +359,6 @@ function renderDaily() {
       btn.removeAttribute('aria-disabled');
       btn.classList.remove('correct', 'wrongpick');
       btn.querySelector('.dmeta').textContent = '?';
-    });
-    pickButtons().forEach((btn) => {
-      btn.removeAttribute('aria-disabled');
-      btn.classList.remove('correct', 'wrongpick');
     });
     $('d-verdict').hidden = true;
     const streak = saved && saved.correct &&
@@ -435,11 +377,9 @@ function isYesterday(dateStr, todayStr) {
 function guessDaily(pick) {
   const today = localDateStr(new Date());
   const saved = loadStore();
-  if (saved && saved.d === today && saved.mode) return; // already played
+  if (saved && saved.d === today && saved.mode === 'duel') return; // already played
   const ch = dailyChallenge(today);
-  const correct = ch.mode === 'duel'
-    ? pick === betterCity(ch.stat, ch.pair[0], ch.pair[1])
-    : ch.values[pick] === ch.truth;
+  const correct = pick === betterCity(ch.stat, ch.pair[0], ch.pair[1]);
   const base = saved && saved.correct && isYesterday(saved.d, today)
     ? saved.streak : 0;
   const streak = correct ? base + 1 : 0;
@@ -455,30 +395,19 @@ function revealDaily(pick, correct, streak, fromStore) {
   const tail = fromStore
     ? 'You played today; new question tomorrow.'
     : 'New question tomorrow.';
-  if (ch.mode === 'duel') {
-    const winner = betterCity(ch.stat, ch.pair[0], ch.pair[1]);
-    const loser = ch.pair[0] === winner ? ch.pair[1] : ch.pair[0];
-    [$('d-a'), $('d-b')].forEach((btn) => {
-      const city = btn.dataset.city;
-      btn.setAttribute('aria-disabled', 'true');
-      btn.querySelector('.dmeta').textContent = CITIES[city].disp[ch.stat];
-      btn.classList.toggle('correct', city === winner);
-      btn.classList.toggle('wrongpick', city === pick && city !== winner);
-    });
-    v.innerHTML = (correct ? '<b>Right.</b> ' : '<b>Not this time.</b> ') +
-      upper(winner) + ' ' + DUEL_VERB[ch.stat] + ' (' +
-      CITIES[winner].disp[ch.stat] + ' vs ' + CITIES[loser].disp[ch.stat] +
-      '). ' + tail;
-  } else {
-    pickButtons().forEach((btn, i) => {
-      btn.setAttribute('aria-disabled', 'true');
-      btn.classList.toggle('correct', ch.values[i] === ch.truth);
-      btn.classList.toggle('wrongpick', i === pick && ch.values[i] !== ch.truth);
-    });
-    v.innerHTML = (correct ? '<b>Right.</b> ' : '<b>Not this time.</b> ') +
-      upper(ch.city) + ' ' + PICK_LEAD[ch.stat] + ' ' +
-      dispFor(ch.stat, ch.truth) + '. ' + tail;
-  }
+  const winner = betterCity(ch.stat, ch.pair[0], ch.pair[1]);
+  const loser = ch.pair[0] === winner ? ch.pair[1] : ch.pair[0];
+  [$('d-a'), $('d-b')].forEach((btn) => {
+    const city = btn.dataset.city;
+    btn.setAttribute('aria-disabled', 'true');
+    btn.querySelector('.dmeta').textContent = CITIES[city].disp[ch.stat];
+    btn.classList.toggle('correct', city === winner);
+    btn.classList.toggle('wrongpick', city === pick && city !== winner);
+  });
+  v.innerHTML = (correct ? '<b>Right.</b> ' : '<b>Not this time.</b> ') +
+    upper(winner) + ' ' + DUEL_VERB[ch.stat] + ' (' +
+    CITIES[winner].disp[ch.stat] + ' vs ' + CITIES[loser].disp[ch.stat] +
+    '). ' + tail;
   v.hidden = false;
   $('d-streak').textContent = correct
     ? 'streak ' + streak
@@ -489,13 +418,6 @@ function revealDaily(pick, correct, streak, fromStore) {
   btn.addEventListener('click', () => {
     if (btn.getAttribute('aria-disabled') === 'true') return;
     guessDaily(btn.dataset.city);
-  });
-});
-
-pickButtons().forEach((btn, i) => {
-  btn.addEventListener('click', () => {
-    if (btn.getAttribute('aria-disabled') === 'true') return;
-    guessDaily(i);
   });
 });
 

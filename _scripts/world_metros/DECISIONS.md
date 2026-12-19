@@ -1206,3 +1206,12 @@ should be way to ratify transition").**
   re-source when a current Commons map appears). New design rounds are
   ordinary owner-directed work, no standing gate.
 - The world-metros redirect stub stays noindexed forever by design.
+
+## 2026-12-19
+
+**D43 · Daily comparisons only (B), approved by Ajin**
+
+A close two-city comparison gives a first-time visitor something to reason
+about. Retire D30's four-number questions. Preserve the existing date seed,
+pair selection and result storage for duels. Keep all 18 cities, Battle and
+Rankings unchanged.
