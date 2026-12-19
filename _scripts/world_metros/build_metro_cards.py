@@ -429,15 +429,6 @@ def daily_panel():
             <span class="dpills" aria-hidden="true"></span>
             <span class="dmeta">?</span></button>
         </div>
-        <div class="dmc" id="d-mc" hidden>
-          <div class="dpills dmcband" id="d-mc-band" aria-hidden="true"></div>
-          <div class="dopts" role="group" aria-label="Pick the right number">
-            <button type="button" class="dopt"><span class="doptval"></span></button>
-            <button type="button" class="dopt"><span class="doptval"></span></button>
-            <button type="button" class="dopt"><span class="doptval"></span></button>
-            <button type="button" class="dopt"><span class="doptval"></span></button>
-          </div>
-        </div>
         <div class="dverdict" id="d-verdict" tabindex="-1" aria-live="polite" hidden></div>
         <div class="dstreak" id="d-streak"></div>
         <div class="dnote">the question rotates daily · the streak lives in
@@ -637,10 +628,7 @@ def method_panel(meta, alm, stats):
       at a time, with the same per-stat rank chips the cards wear. There is
       no combined score and no best metro.</p>
       <p><b>The daily.</b> One question a day, one guess, and a streak that
-      lives in your browser. Some days it is a head-to-head between two
-      close systems (never a blowout); some days you pick the right number
-      from four, where the wrong three are other cities&rsquo; real
-      figures. Your guess and streak never leave this browser.</p>
+      lives in your browser. Each question compares two closely matched systems. Your guess and streak never leave this browser.</p>
       <p><b>Win directions are fixed.</b> Opened and base fare win smaller;
       everything else wins larger.</p>
 
@@ -855,7 +843,7 @@ def main():
 
 </div>
 <script id="mm-data" type="application/json">{data_json(meta, stats)}</script>
-<script src="app.js" defer></script>
+<script src="app.js?v=duel-1" defer></script>
 </body>
 </html>
 """

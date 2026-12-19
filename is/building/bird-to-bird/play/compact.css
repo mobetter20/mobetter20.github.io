@@ -1,0 +1,10 @@
+@media (max-height:610px) and (max-width:480px){
+.game{padding-top:9px}
+.goal:not(.is-complete){margin:10px 0 8px}
+.current-meta{justify-content:flex-end;margin-bottom:8px}
+.current-meta>span:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.perch-name .name-part{min-height:68px}
+.tile-grid{margin-top:15px}
+.tile-column{gap:9px}
+.game-menu{top:55px}
+}

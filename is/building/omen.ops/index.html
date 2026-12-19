@@ -458,10 +458,11 @@
     *,*::before,*::after{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important}
   }
 </style>
+<link rel="stylesheet" media="(max-width: 600px)" href="mobile.css">
 </head>
 <body>
 
-<div id="coldopen">
+<div id="coldopen" role="dialog" aria-modal="true" aria-label="System notice">
   <div class="co-inner">
     <div class="co-head"><span class="m">☶ omen<span class="g">.</span>ops</span><span class="tag">SYSTEM NOTICE</span></div>
     <div class="co-pad">
@@ -487,12 +488,13 @@
       </div>
       <div class="hm"><span class="k">AS OF</span><span class="v" id="hClock"></span></div>
       <span class="pill crit" id="hPill"><span class="dot live"></span> <span id="hPillTxt">MANDATE</span><span class="pill-cue" id="hPillCue" aria-hidden="true" hidden>⤢</span></span>
-      <button id="replayBriefing" class="hbrief" type="button" title="briefing / system notice" aria-label="replay system notice">ⓘ</button>
+      <button id="replayBriefing" class="hbrief" type="button" title="briefing / system notice" aria-label="About this console">ⓘ</button>
     </div>
   </div>
 </header>
 
 <div class="wrap">
+  <div class="envrow" hidden><span><span class="cn">朝鮮</span> JOSEON COURT</span></div>
   <div id="dash"></div>
   <footer>
     <div>data · <span class="cn">朝鮮王朝實錄</span> Veritable Records of the Joseon Dynasty · <a href="https://sillok.history.go.kr" target="_blank">sillok.history.go.kr</a> · every entry is a real record; open any row for the translated text, original 漢文, and source link.</div>
@@ -739,6 +741,7 @@
   }
 
   var CUR='seonjo';
+  var compact=window.matchMedia('(max-width: 600px)');
 
   function renderPeriod(p){
     var inc='', offStrip='', off=null, thread='';
@@ -748,7 +751,7 @@
       var incCls=(/\bP1\b/.test(i.sev||''))?'incident':'incident inc-p2';
       inc='<div class="'+incCls+'">'
         +'<div class="inc-top"><span class="sev"><span class="dot live"></span>'+esc(i.sev)+'</span><span class="id">'+esc(i.id)+'</span>'
-        +'<div class="inc-actions"><button class="ghost">ACK</button><button class="ghost">ESCALATE</button></div></div>'
+        +(compact.matches?'':'<div class="inc-actions"><button class="ghost">ACK</button><button class="ghost">ESCALATE</button></div>')+'</div>'
         +'<div class="inc-meta"><span class="mk">on-call</span> <b class="cn">'+esc(i.oncall)+'</b><span class="msep">·</span><span class="mk">duration</span> <b>'+esc(i.duration)+'</b>'
         +((i.concurrent && !off)?'<span class="msep">·</span><span class="mk">concurrent</span> <b style="color:var(--crit)">'+esc(i.concurrent)+'</b>':'')+'</div>'
         +'<div class="desc"><b>'+esc(i.title)+'</b> <span>'+esc(i.desc)+'</span></div>'
@@ -850,6 +853,29 @@
       +'<div class="tlscroll">'+timelineSVG(p.id)+'</div>'
       +'<div class="mvb-foot">Continuous watch since <span style="color:var(--gold)">太祖 1392</span>; lit pins are the eight documented reigns — click any to load it. Below the line, on no incident and paged to no one, the event that actually broke each reign.</div>'
       +'</div>';
+    if(compact.matches){
+      if(p.id==='seonjo'){
+        inc=`<section class="ticket">
+          <div class="eyeline"><span><span class="dot live"></span> ${esc(i.sev)}</span><span class="refno">${esc(i.id)}</span></div>
+          <svg class="sighting" viewBox="0 0 98 92" fill="none" aria-hidden="true">
+            <defs><radialGradient id="haze"><stop stop-color="#ffbf76" stop-opacity=".47"/><stop offset="1" stop-color="#ff9360" stop-opacity="0"/></radialGradient></defs>
+            <g stroke="#995154" stroke-width=".7"><circle cx="54" cy="42" r="35"/><circle cx="54" cy="42" r="23" stroke-dasharray="2 3"/><path d="M10 42h88M54 0v85M23 22l15 12 17-14 27 11 6 15" opacity=".7"/></g>
+            <circle cx="54" cy="42" r="25" fill="url(#haze)"/>
+            <g fill="#e5ba87"><circle cx="23" cy="22" r="1.5"/><circle cx="38" cy="34" r="1.4"/><circle cx="55" cy="20" r="1.3"/><circle cx="82" cy="31" r="1.4"/><circle cx="88" cy="46" r="1.2"/><circle cx="39" cy="65" r="1.2"/><circle cx="67" cy="71" r="1.2"/><circle cx="76" cy="54" r="1.2"/><circle cx="10" cy="56" r="1.2"/></g>
+            <path fill="#ffe7ab" d="M54 25l2.6 14L69 42l-12.4 2.8L54 59l-2.6-14.2L39 42l12.4-3Z"/>
+          </svg>
+          <h2>Unscheduled<br>celestial object</h2>
+          <p>Night 13. Guest star<br>still visible.</p>
+          <details><summary>Incident details</summary>${inc}</details>
+        </section>`;
+        offStrip=`<section class="bypass">
+          <div class="eyeline"><span>⊘ UNMONITORED</span><span class="cn">${esc(i.offdash.cn)}</span></div>
+          <h2>${esc(i.offdash.en)}</h2>
+          <p>Capital fallen. King fled north.<br>War ongoing.</p>
+        </section>`;
+      }
+      return inc+offStrip+thread+buildWatch(p)+watchlogPanel(p)+statrow+mvbd+anomBd+tlbd+'<div class="gridtop">'+pa+pb+'</div>'+pc+kernelOverlay(p);
+    }
     return buildWatch(p)+watchlogPanel(p)+inc+thread+offStrip+statrow+mvbd+anomBd+tlbd+'<div class="gridtop">'+pa+pb+'</div>'+pc+kernelOverlay(p);
   }
 
@@ -869,7 +895,7 @@
     var b=document.createElement('button');
     b.className='ddopt'; b.type='button'; b.setAttribute('role','option'); b.setAttribute('data-id',p.id);
     b.innerHTML='<span class="sd" style="background:var(--'+statusVar(p.mandate.status)+')"></span>'+esc(optLabel(p))+'<span class="chk">✓</span>';
-    b.addEventListener('click',function(){ setPeriod(p.id); closeMenu(); trig.focus(); });
+    b.addEventListener('click',function(){ setPeriod(p.id); closeMenu(); trig.focus(); if(compact.matches) window.scrollTo(0,0); });
     menu.appendChild(b);
   });
   trig.addEventListener('click',function(e){ e.stopPropagation(); if(menu.hidden) openMenu(); else closeMenu(); });
@@ -897,7 +923,7 @@
     else { pill.removeAttribute('role'); pill.removeAttribute('tabindex'); pill.removeAttribute('aria-haspopup'); pill.removeAttribute('title'); }
     if(pcue) pcue.toggleAttribute('hidden',!drillable);
     trigDot.style.background='var(--'+sv+')';
-    trigLabel.textContent=optLabel(p);
+    trigLabel.textContent=compact.matches ? p.label.split(' ').pop()+' · '+yearOf(p) : optLabel(p);
     [].forEach.call(menu.querySelectorAll('.ddopt'),function(b){
       var on=b.getAttribute('data-id')===id; b.classList.toggle('active',on); b.setAttribute('aria-selected',on?'true':'false');
     });
@@ -908,6 +934,7 @@
   var rb=document.getElementById('replayBriefing'); if(rb) rb.addEventListener('click',showModal);
   var co=document.getElementById('coldopen');
   if(co){
+    if(compact.matches) co.classList.add('gone');
     try{ if(localStorage.getItem('omen_seen_v3')==='1') co.classList.add('gone'); }catch(e){}
     var dismissModal=function(){ co.classList.add('gone'); try{localStorage.setItem('omen_seen_v3','1');}catch(e){} var r=document.getElementById('replayBriefing'); if(r) r.focus(); };
     var enter=document.getElementById('coEnter'); if(enter) enter.addEventListener('click',dismissModal);
@@ -1034,6 +1061,15 @@
   });
 
 
+  function layout(){
+    var row=document.querySelector('.envrow');
+    row.hidden=!compact.matches;
+    if(compact.matches) row.appendChild(hPill);
+    else document.getElementById('replayBriefing').before(hPill);
+    enter.textContent=compact.matches?'Back to console →':'open console →';
+  }
+  layout();
+  compact.addEventListener('change',function(){ layout(); setPeriod(CUR); });
   // init
   setPeriod('seonjo');
   applyGlossary(co);

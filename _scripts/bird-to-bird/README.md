@@ -19,3 +19,7 @@ The beta uses the existing all-puzzles mode and keeps its optional finite daily 
 `is/building/bird-to-bird/index.html`, `daily/index.html`, `credits.html` and `redirect.js` are authored compatibility files, outside the generated export. They forward to the matching `/is/building/b2b/` page with query and fragment intact, using history replacement. Native links and a no-JavaScript meta refresh provide a fallback. Do not overwrite these pages with a new game export.
 
 The remaining assets at the old prefix are retained unchanged so cached pages and existing asset links still work. The old manifest is removed because its HTML hashes would no longer describe that compatibility directory. The canonical manifest and integrity check live at the new prefix. All saved-state keys remain unchanged on the same origin. The redirect contract is covered by `_scripts/test_bird_to_bird_redirect.js`; CI watches both URL trees.
+
+## Collection interface
+
+The viewer and Building link to `/is/building/bird-to-bird/play/`. This site-owned interface uses the verified export's session and route engine, puzzle data, imagery, credits and base CSS. Keep the export and its existing bookmark routes intact. Before upgrading the export, check module imports and data paths in the collection, saved routes in both namespaces, puzzle selection and completion, and all 30 openings in the short viewer. The collection imports Daily progress once without deleting the original records.
