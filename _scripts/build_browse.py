@@ -120,14 +120,13 @@ def shell(title, body, classes="", canonical="", hidden=False, image="", social=
 """
 
 
-def header(skip="main", archive=False, about=False, show_about=False):
+def header(skip="main", archive=False):
     archive_label = ('<span class="archive-current" aria-current="page">Archive</span>'
                      if archive else link(BASE + "archive.html", "Archive"))
-    intro = link("/about/", "About", ' aria-current="page"' if about else "") if about or show_about else ""
     return (f'<a class="skip" href="#{skip}">Skip to content</a><header class="frame head">'
             + link("/", '<span class="name">ajin<span class="dot">.</span>im</span>', ' class="mast" aria-label="ajin.im, home"')
             + '<nav class="main-nav" aria-label="Main">'
-            + archive_label + intro + '</nav></header>')
+            + archive_label + '</nav></header>')
 
 
 def pager(slug, sequence, entries):
@@ -255,7 +254,7 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
         surface = (f'<main id="main" class="surface paper" tabindex="-1" aria-label="{title}">'
                    f'<div class="page-contents"><article class="reading {"art" if art else "text"}">'
                    f'{content}</article>{actions}{footer}</div></main>')
-    body = ('<div class="reader-head">' + header("piece" if native and not item.get("entrance_card") else "main", show_about=home) + '</div>'
+    body = ('<div class="reader-head">' + header("piece" if native and not item.get("entrance_card") else "main") + '</div>'
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
     preview = item.get("long") or "Continue reading" in item.get("opening", "")
     surface_name = "home" if home else ("preview" if preview else "viewer")
@@ -275,7 +274,7 @@ def about_page(sequence, entries):
         f"<p>is {link('/is/building/', 'building')} things that didn't particularly need to exist.</p>"
     )
     body = (
-        '<div class="reader-head">' + header(about=True) + '</div>'
+        '<div class="reader-head">' + header() + '</div>'
         '<main id="main" class="surface paper" tabindex="-1" aria-label="About">'
         '<div class="reading text"><div class="prose site-intro">' + intro + '</div></div></main>'
         '<div class="reader-rail">' + pager("about", sequence, entries) + '</div>'

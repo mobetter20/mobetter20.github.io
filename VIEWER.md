@@ -47,7 +47,7 @@ For a new embed, try the piece in the viewer. If its main content fits one scree
 
 ## Source and navigation
 
-- **About (December 19, 2026).** The existing introduction at `/about/` is both a Home masthead link and one stop in the sequence, initially after Skip Silence. Route Previous, Next, swipes and Random to that same page. Keep the three lines intact and leave About out of the archive.
+- **About (December 20, 2026).** The introduction at `/about/` appears once in the sequence, initially after Skip Silence. Omit it from the masthead on every page. Route Previous, Next, swipes and Random to that same page. Keep the three lines intact and leave About out of the archive.
 
 - **Better Judgment pair (December 15, 2026).** In `content/browse.json`, `cartoon_followups` puts **Without My Better Judgment** after **Against My Better Judgment**, with three intervening works where there is room. The lead moves with normal release order; the follow-up keeps the gap as future cartoons are added. Both are independent pieces in the archives and are equally eligible for Random. Do not add a link, label, or special Random rule between them.
 
