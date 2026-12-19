@@ -6,6 +6,7 @@
   "sequence": [
     "the-other-bird",
     "negative-id",
+    "an-accidental-education",
     "wireless-charging",
     "unobstructed-views",
     "comfort-engineering",
@@ -156,6 +157,15 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "an-accidental-education": {
+      "title": "An Accidental Education",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-19",
+      "url": "/is/writing/an-accidental-education/",
+      "frame": "/is/writing/an-accidental-education/",
+      "share_description": "You’ve burnt your finger on the air fryer. What do you do?"
     },
     "wireless-charging": {
       "title": "Wireless Charging",
