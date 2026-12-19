@@ -7,9 +7,7 @@
 <link rel="apple-touch-icon" href="/img/a3.png">
 <title>Who's Asking</title>
 <meta name="description" content="A game about what people are actually saying.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="/browse/original/bus/font/questions.css" rel="stylesheet">
 <style>
   :root {
     --bg: #f6f3ed;
@@ -38,6 +36,11 @@
     align-items: center;
     justify-content: center;
     padding: 32px 20px 60px;
+  }
+
+  @media (max-height: 680px) {
+    body { padding: 18px 15px; }
+    body .back-link { margin-top: 12px; min-height: 44px; display: grid; align-items: center; }
   }
 
   main {
@@ -136,8 +139,10 @@
     perspective: 1200px;
   }
 
+  /* Both faces contribute their full height, including expanded explanations. */
   .card-inner {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     min-height: 220px;
     transform-style: preserve-3d;
@@ -147,8 +152,9 @@
   .card.flipped .card-inner { transform: rotateY(180deg); }
 
   .card-face {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     border: 1px solid var(--ink);
@@ -161,7 +167,8 @@
     text-align: center;
   }
 
-  .card-back { transform: rotateY(180deg); }
+  .card-back { transform: rotateY(180deg); padding: 18px 20px; }
+  .card-back .answer-sub { margin-top: 7px; }
 
   .card-text {
     font-family: var(--serif);
@@ -190,18 +197,22 @@
   }
 
   .why-wrap {
-    margin-top: 22px;
+    margin-top: 3px;
+    max-width: 100%;
     position: relative;
     display: inline-block;
   }
 
   .why-link {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
+    min-width: 52px;
+    min-height: 44px;
     color: var(--muted);
     letter-spacing: 0.06em;
-    text-decoration: none;
-    border-bottom: 1px dotted var(--muted);
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    border: 0;
     cursor: pointer;
     user-select: none;
     background: transparent;
@@ -220,13 +231,18 @@
     color: var(--ink);
     background: transparent;
     border: 1px solid var(--ink);
-    padding: 12px 14px;
-    margin-top: 12px;
+    padding: 10px 12px;
+    margin-top: 0;
     max-width: 360px;
     text-align: left;
   }
+  .why-wrap[hidden] { display: none; }
   .why-wrap.open .why-text { display: block; }
-  .why-wrap:hover .why-text { display: block; }
+  .why-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+  .actions .btn-mono { min-height: 46px; }
+  @media (prefers-reduced-motion: reduce) {
+    .card-inner { transition: none; }
+  }
 
   /* Action area below the card */
 
@@ -280,7 +296,9 @@
   @media (max-width: 460px) {
     .actions .btn { min-width: 100%; flex: 1 1 100%; }
     .card-inner { min-height: 200px; }
-    .card-face { padding: 28px 20px; }
+    .card-front { padding: 22px 18px; }
+    .card-back { padding: 15px 16px; }
+    .actions { margin-top: 16px; }
     .why-text { max-width: 100%; }
   }
 </style>
@@ -308,11 +326,11 @@
         <div class="card-face card-front">
           <p class="card-text" id="card-text"></p>
         </div>
-        <div class="card-face card-back">
-          <p class="answer-label" id="answer-label"></p>
+        <div class="card-face card-back" inert>
+          <p class="answer-label" id="answer-label" tabindex="-1" aria-describedby="answer-sub"></p>
           <p class="answer-sub" id="answer-sub"></p>
           <span class="why-wrap" id="why-wrap">
-            <button type="button" class="why-link" id="why-link">Why?</button>
+            <button type="button" class="why-link" id="why-link" aria-expanded="false" aria-controls="why-text">Why?</button>
             <div class="why-text" id="why-text"></div>
           </span>
         </div>
@@ -321,8 +339,8 @@
 
     <div class="actions" id="actions">
       <div class="action-set" id="answer-set">
-        <button class="btn" id="btn-yes"></button>
-        <button class="btn" id="btn-no"></button>
+        <button class="btn" id="btn-yes" aria-describedby="prompt card-text"></button>
+        <button class="btn" id="btn-no" aria-describedby="prompt card-text"></button>
       </div>
       <div class="action-set hidden" id="next-set">
         <button class="btn btn-mono" id="btn-next">Next</button>
@@ -507,6 +525,9 @@
   }
 
   function renderCard() {
+    btnNext.disabled = false;
+    cardEl.querySelector('.card-front').inert = false;
+    cardEl.querySelector('.card-back').inert = true;
     cardLocked = false;
     cardEl.classList.remove('flipped');
     closeWhy();
@@ -525,19 +546,19 @@
     nextSet.classList.add('hidden');
 
     // Pre-fill the back face so the flip reveals it instantly.
-    if (isPositive(card)) {
+    whyWrap.hidden = isPositive(card);
+    if (whyWrap.hidden) {
       answerLabelEl.textContent = labels.positiveLabel;
       answerSubEl.textContent = '';
       answerSubEl.style.display = 'none';
       whyText.textContent = '';
-      whyWrap.style.visibility = 'hidden';
     } else {
       answerLabelEl.textContent = card.label;
       answerSubEl.textContent = labels.negativeSub;
       answerSubEl.style.display = '';
       const explanation = explanations[card.label] || '';
       whyText.textContent = explanation;
-      whyWrap.style.visibility = explanation ? 'visible' : 'hidden';
+      whyWrap.hidden = !explanation;
     }
   }
 
@@ -550,9 +571,14 @@
     cardEl.classList.add('flipped');
     answerSet.classList.add('hidden');
     nextSet.classList.remove('hidden');
+    cardEl.querySelector('.card-front').inert = true;
+    cardEl.querySelector('.card-back').inert = false;
+    answerLabelEl.focus({preventScroll: true});
   }
 
   function next() {
+    if (!cardLocked || btnNext.disabled) return;
+    btnNext.disabled = true;
     idx++;
     if (idx >= total) {
       finishRun();
@@ -569,16 +595,19 @@
     }, 140);
     setTimeout(() => {
       renderCard();
+      btnYes.focus({preventScroll: true});
     }, 280);
   }
 
   function finishRun() {
     scoreLine.textContent = `You got ${score} of ${total}.`;
     showScreen('end');
+    btnAgain.focus({preventScroll: true});
   }
 
   function closeWhy() {
     whyWrap.classList.remove('open');
+    whyLink.setAttribute('aria-expanded', 'false');
   }
 
   // ============================================================
@@ -598,10 +627,10 @@
     showScreen('start');
   });
 
-  // Why? toggle (tap on mobile, hover on desktop via CSS)
+  // Keep the visible state in sync with the button, including on touchscreens.
   whyLink.addEventListener('click', (e) => {
     e.stopPropagation();
-    whyWrap.classList.toggle('open');
+    whyLink.setAttribute('aria-expanded', String(whyWrap.classList.toggle('open')));
   });
   document.addEventListener('click', (e) => {
     if (!whyWrap.contains(e.target)) closeWhy();
@@ -609,7 +638,7 @@
 
   // Optional keyboard support
   document.addEventListener('keydown', (e) => {
-    if (!screens.game.classList.contains('active')) return;
+    if (!screens.game.classList.contains('active') || e.target === whyLink || e.repeat) return;
     const answerVisible = !answerSet.classList.contains('hidden');
     if (answerVisible) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); btnYes.click(); }
@@ -620,5 +649,6 @@
   });
 </script>
 <script src="/analytics.js" defer></script>
+<noscript><p>Enable JavaScript to use this piece.</p></noscript>
 </body>
 </html>
