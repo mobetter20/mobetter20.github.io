@@ -6,6 +6,7 @@
   "sequence": [
     "the-other-bird",
     "negative-id",
+    "wireless-charging",
     "unobstructed-views",
     "comfort-engineering",
     "a-life-in-seasons",
@@ -155,6 +156,15 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "wireless-charging": {
+      "title": "Wireless Charging",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-19",
+      "url": "/is/writing/wireless-charging/",
+      "frame": "/is/writing/wireless-charging/",
+      "share_description": "Two friends catch up over coffee, from ten to noon."
     },
     "personal-boundaries": {
       "title": "Personal Boundaries",
