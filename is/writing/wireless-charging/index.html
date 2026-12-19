@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless Charging · ajin.im</title>
+<link rel="canonical" href="https://ajin.im/is/writing/wireless-charging/">
+<meta name="description" content="Two friends catch up over coffee, from ten to noon.">
+<meta property="og:title" content="Wireless Charging">
+<meta property="og:url" content="https://ajin.im/is/writing/wireless-charging/">
+<meta property="og:image" content="https://ajin.im/is/writing/wireless-charging/coffee.png">
+<style>
+main{position:relative}
+.home{position:absolute;right:0;bottom:0;min-width:48px;width:14%;height:6%;min-height:32px}
+.home:focus-visible{outline:2px dotted #306549;outline-offset:-2px}
+[data-browse-opening] .home{display:none}
+[data-browse-opening] button::after{content:"";position:absolute;right:0;bottom:0;width:13%;height:5%;background:white}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;background:white;height:100vh;height:100dvh}
+button{margin:0;display:block;position:relative;width:min(100vw,66.6666vh,860px);width:min(100vw,66.6666dvh,860px);padding:0;border:none;background:white;color:black;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px dotted #306549;outline-offset:-2px}
+img,canvas{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;pointer-events:none}canvas{position:absolute;inset:0}
+</style>
+<main>
+<button type="button" aria-label="Replay charging" aria-describedby="description">
+<img src="coffee.png" draggable="false" width="1024" height="1536" alt="">
+<canvas width="1024" height="1536" aria-hidden="true"></canvas>
+</button>
+<a class="home" href="/" aria-label="ajin.im home"></a>
+</main>
+<div hidden id="description">Three panels of two friends happily chatting over coffee. At ten, Introvert is at 98% and Extrovert at 2%. At eleven a wireless charging symbol appears. Both have 50%. At noon, both are still laughing. Introvert rests their head on folded arms at zero percent while Extrovert throws both arms in the air at 100%.</div>
+<script>
+const btn=document.querySelector('button'), c=document.querySelector('canvas').getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const cut=n=>Math.min(1,Math.max(0,n)),ease=x=>(x=cut(x),x*x*(3-2*x)),pi=Math.PI;
+const glyphs=[
+'M16 1C-2 1 -2 41 16 41C34 41 34 1 16 1Z',
+'M5 9L17 1V41M5 41H29',
+'M3 10C7 -3 30 -2 29 12Q28 20 3 41H30',
+'M4 5C19 -7 44 9 15 20C38 20 31 50 3 38',
+'M17 1L3 28H31M25 11V42',
+'M28 2L7 2L5 19C32 5 41 47 11 41L3 38',
+'M24 2C3 -4 -6 41 16 41C34 41 33 18 18 18Q8 18 4 26',
+'M2 2H30Q15 22 12 41',
+'M16 20C-2 18 3 1 16 1C30 1 34 18 16 20C-4 23 2 41 16 41C31 41 37 23 16 20Z',
+'M8 40C30 47 40 1 17 1C-1 1 -1 25 15 25Q25 25 29 16',
+'M6 41L27 1M4 1C-5 1 -5 15 4 15C14 15 14 1 4 1ZM30 27C20 27 20 41 30 41C39 41 39 27 30 27Z'
+].map(d=>new Path2D(d));
+function label(x,y,n){
+ const d=[...String(n)].map(Number);d.push(10);
+ c.save();c.translate(x-(d.length*37-5)/2,y-21);
+ c.strokeStyle='#09090a';c.lineWidth=7.6;
+ for(let k of d){c.stroke(glyphs[k]);c.translate(37,0)}c.restore()
+}
+function meter(x,y,n){
+ c.save();c.beginPath();c.roundRect(x-121,y-36,242,72,18);c.clip();
+ c.fillStyle='white';c.fillRect(x-122,y-37,244,74);
+ c.beginPath();c.roundRect(x-119,y-35,238,70,17);c.clip();
+ c.fillStyle=n<10?'#f45156':'#8af7a5';
+ if(n)c.fillRect(x-119,y-35,Math.max(6,n*2.38),70);
+ label(x,y,n);c.restore()
+}
+function icon(y,p,opacity){
+ c.save();c.translate(512,y);c.fillStyle='#fff';c.fillRect(-75,-45,150,90);
+ c.globalAlpha=opacity;c.strokeStyle='#080809';c.lineWidth=5.2;
+ let r=1+.065*Math.sin(2*pi*p);c.scale(r,r);
+ c.fillStyle='#ffdc50';let bolt=new Path2D('M9 -33 L-20 3 L-2 3 L-8 33 L21 -6 L3 -6Z');c.fill(bolt);c.stroke(bolt);
+ for(let i=0;i<4;i++){
+  let side=i<2?-1:1, ix=Math.abs(1.5-i)-.5, x=side*(35+15*ix), h=19+10*ix;
+  c.globalAlpha=opacity*(.18+.82*Math.pow((1+Math.cos(2*pi*(p-.19*i)))/2,1.35));
+  c.beginPath();c.moveTo(x,-h);c.quadraticCurveTo(x+side*h*.8,0,x,h);c.stroke()
+ }
+ c.restore()
+}
+const lengthMs=4200;
+function draw(t){
+ c.clearRect(0,0,1024,1536);c.lineCap=c.lineJoin='round';
+ if(t>=lengthMs)return;
+ const mid=ease((t-250)/1680),low=ease((t-1900)/1900);
+ if(t<2020){
+  let left=98-Math.round(48*mid);c.save();c.globalAlpha=1-ease((t-1920)/100);
+  meter(272,564,left);meter(747,564,100-left);
+  icon(563,t/550,1);c.restore()
+ }
+ const left=50-Math.round(50*low);
+ c.save();c.globalAlpha=1-ease((t-3790)/100);
+ meter(273,1031,left);meter(748,1031,100-left);c.restore();
+ if(t<3780){icon(1030,t/550,ease((t-1840)/200))}
+ else{
+  const q=cut((t-3780)/420),s=ease(q*2)+.11*Math.sin(q*pi)*ease(q*2);
+  c.fillStyle='#fff';c.fillRect(455,987,114,86);
+  if(s>0)c.drawImage(document.querySelector('img'),456,991,112,78,512-56*s,1030-39*s,112*s,78*s);
+ }
+}
+let id=0,started=0,elapsed=0,visible=false,playing=false,first=true;
+function frame(now){
+ elapsed=Math.max(0,now-started);draw(elapsed);
+ if(elapsed<lengthMs)id=requestAnimationFrame(frame);
+ else {playing=false;btn.setAttribute('aria-label','Replay charging')}
+}
+function wake(){
+ cancelAnimationFrame(id);
+ if(!visible||document.hidden)return;
+ if(first){first=false;if(!reduce.matches){playing=true;btn.setAttribute('aria-label','Show completed cartoon')}}
+ if(playing){started=performance.now()-elapsed;id=requestAnimationFrame(frame)}
+}
+function finish(){playing=false;cancelAnimationFrame(id);draw(lengthMs);btn.setAttribute('aria-label','Replay charging')}
+function play(){if(playing){finish();return}
+ elapsed=0;playing=true;first=false;btn.setAttribute('aria-label','Show completed cartoon');wake()
+}
+let down;
+btn.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+btn.addEventListener('pointercancel',()=>down=null);
+btn.addEventListener('click',e=>{
+ if(e.detail&&down&&Math.hypot(down[0]-e.clientX,down[1]-e.clientY)>12)return;
+ play()
+});
+document.addEventListener('visibilitychange',wake);reduce.addEventListener('change',finish);
+const obs=new IntersectionObserver(([e])=>{visible=e.intersectionRatio>.55;wake()},{threshold:[0,.56]});
+if(!reduce.matches)draw(0);
+const art=document.querySelector('img');
+if(art.complete)obs.observe(btn);else art.onload=()=>obs.observe(btn);
+</script>
+</html>
