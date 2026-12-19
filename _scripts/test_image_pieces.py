@@ -71,7 +71,7 @@ class ImagePiecesTest(unittest.TestCase):
         self.assertEqual(page.count('href="/is/writing/cartoons/#first" target="_self"'), 1)
         self.assertEqual(page.count('href="/is/writing/#all" target="_self"'), 1)
         self.assertIn('<footer class="site-foot piece-actions"><a class="back" href="/is/writing/#all"', page)
-        self.assertEqual(page.count('data-share-url="https://ajin.im/is/writing/first/"'), 1)
+        self.assertEqual(page.count('data-share-url="https://ajin.im/browse/first.html"'), 1)
         self.assertIn('data-share-title="First piece"', page)
         self.assertNotIn('mailto:', page)
         self.assertNotIn('View full size</a>', page)

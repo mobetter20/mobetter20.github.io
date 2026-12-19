@@ -34,6 +34,8 @@
       const status = group.querySelector('.share-status');
       if (!button || !status) continue;
       initialized.add(group);
+      // Keep the binding when the viewer moves this button into an embedded document.
+      button.addEventListener('click', onShareClick);
       const state = { status, busy: false, operation: 0, timer: null };
       states.set(button, state);
       // A slide restored from a cloned template must not inherit a pending action.
@@ -54,7 +56,7 @@
   }
 
   function manualCopy(group, state, url) {
-    const field = document.createElement('input');
+    const field = (group.ownerDocument || document).createElement('input');
     field.className = 'share-url';
     field.type = 'text';
     field.readOnly = true;
@@ -129,6 +131,5 @@
   }
 
   initShareControls(document);
-  document.addEventListener('click', onShareClick);
   new MutationObserver(onShareMutations).observe(document.body, { childList: true, subtree: true });
 })();

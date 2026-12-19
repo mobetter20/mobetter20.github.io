@@ -14,11 +14,9 @@
   outline: 2px solid currentColor; outline-offset: -3px;
 }
 .piece-engagement svg {
-  width: 20px; height: 20px; fill: none; stroke: currentColor;
-  stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
+  width: 22px; height: 22px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
 }
-.piece-engagement [aria-pressed=true] { color: #834d4a; }
-.piece-engagement [aria-pressed=true] svg { fill: currentColor; }
 .piece-engagement .share-status { font: 13px/1.2 system-ui,sans-serif; }
 .piece-engagement .share-url { width: min(235px, 100%); min-width: 0; box-sizing: border-box; font: 13px system-ui,sans-serif; }
 .piece-engagement:has(.share-url) { flex-wrap: wrap; }

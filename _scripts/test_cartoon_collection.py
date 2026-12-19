@@ -68,20 +68,20 @@ class CartoonCollectionTest(unittest.TestCase):
                 self.assertIn('aria-labelledby="slide-title"', slide)
                 for page in (reader, slide):
                     self.assertIn(f'data-share-title="{title}"', page)
-                    self.assertIn(f'data-share-url="https://ajin.im{piece["href"]}"', page)
+                    self.assertIn(f'data-share-url="https://ajin.im/browse/{piece["slug"]}.html"', page)
                     self.assertIn(f'<meta property="og:title" content="{title}', page)
                 for page in (reader, overview, slide):
                     self.assertIn(piece['caption'], page)
                     self.assertIn(piece['image'], page)
 
-    def test_every_slide_shares_its_canonical_piece_not_the_collection(self):
+    def test_every_slide_shares_its_viewer(self):
         pieces = cartoon_collection.ordered(image_pieces.load_catalog())
         for index, piece in enumerate(pieces):
             page = cartoon_collection.slide_page(pieces, index)
             self.assertEqual(page.count('data-share-url='), 1)
-            self.assertIn(f'data-share-url="https://ajin.im{piece["href"]}"', page)
+            self.assertIn(f'data-share-url="https://ajin.im/browse/{piece["slug"]}.html"', page)
             self.assertIn(f'data-share-title="{escape(piece["title"], quote=True)}"', page)
-            self.assertIn('aria-label="Respond to this piece" hidden', page)
+            self.assertIn('aria-label="Share this piece" data-share-id=', page)
             self.assertLess(page.index('/share.js?'), page.index('/cartoons.js?'))
         overview = cartoon_collection.overview_page(pieces)
         self.assertNotIn('data-share-url=', overview)
