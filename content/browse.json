@@ -8,6 +8,7 @@
     "negative-id",
     "an-accidental-education",
     "wireless-charging",
+    "breakfast-reading",
     "unobstructed-views",
     "comfort-engineering",
     "a-life-in-seasons",
@@ -157,6 +158,15 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "breakfast-reading": {
+      "title": "Breakfast Reading",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-20",
+      "url": "/is/writing/breakfast-reading/",
+      "frame": "/is/writing/breakfast-reading/",
+      "share_description": "You’ve read the entire milk carton. Even the bottom?"
     },
     "an-accidental-education": {
       "title": "An Accidental Education",
