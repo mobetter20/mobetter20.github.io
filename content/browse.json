@@ -22,6 +22,7 @@
     "intellectual-constipation",
     "personal-boundaries",
     "of-my-own-making",
+    "a-long-way-back",
     "i-know-mum",
     "skip-silence",
     "about",
@@ -197,6 +198,15 @@
       "day": "2026-12-08",
       "url": "/is/building/shelf-life/",
       "frame": "/is/building/shelf-life/#browse-view"
+    },
+    "a-long-way-back": {
+      "title": "A Long Way Back",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2026-12-20",
+      "url": "/is/writing/a-long-way-back/",
+      "frame": "/is/writing/a-long-way-back/",
+      "share_description": "I rarely notice my depression coming back."
     },
     "breakfast-reading": {
       "title": "Breakfast Reading",
