@@ -181,6 +181,9 @@ def check() -> None:
     run([sys.executable, '_scripts/build_root.py', '--check-home'])
     links = run([sys.executable, '_scripts/check_links.py'])
     print(next((line for line in links.splitlines() if line.startswith('OK:')), links.strip()))
+    timing = run([sys.executable, '_scripts/check_interactive.py'])
+    if timing:
+        print(timing.rstrip())
     run(['git', 'diff', '--check'])
     print('PASS: generated pages, sources and sitemap rebuilt. Review changed artwork before publishing.')
 

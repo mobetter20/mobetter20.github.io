@@ -91,6 +91,8 @@ Choose the permanent home by what the reader does, not by whether the page conta
 
 Preview the canonical page and any requested viewer placement together. For a viewer placement, add the piece to the existing browsing sequence in `content/browse.json`; don't add interactive work to the still-image catalog just to make it show up. The viewer supplies the masthead and navigation, so hide duplicate site branding inside the embed while retaining the standalone page's own discreet way home. Prefer a still fallback when a cartoon needs interaction to reveal its full artwork.
 
+Run `python3 _scripts/piece.py check` before committing. It includes the [cold mobile opening check](MAINTENANCE.md#mobile-performance) for new and edited interactive pieces. Review the first drawing and first interaction in the phone viewer. Record the mobile results and explain any slow opening in the release PR.
+
 Use the [maintainer checks for interactive work](MAINTENANCE.md#interactive-release-checks) and the [manual release steps](#manual-exception-path) after approval. Do not run the cartoon app or drop anything into the prose release folder to test this path.
 
 ## Fixed defaults for images

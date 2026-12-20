@@ -13,6 +13,7 @@
 <meta property="og:title" content="A Long Way Back">
 <meta property="og:url" content="https://ajin.im/is/writing/a-long-way-back/">
 <meta property="og:description" content="I rarely notice my depression coming back.">
+<link rel="preload" as="image" href="morning.webp" fetchpriority="high">
 <style>
 
 /* Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora". Lora-Italic[wght].ttf: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
@@ -214,6 +215,7 @@ p{font:400 clamp(18px,5.8cqw,31px)/1.38 Book,Georgia,serif;text-wrap:balance}
 section{padding-bottom:clamp(40px,12cqw,82px)}
 section p{padding:1.45em .48em 1.48em}
 section:first-child p{padding-top:1.9em}
+canvas{visibility:hidden}
 canvas,figure>img{display:block;width:100%;height:auto}
 figcaption{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font:400 clamp(14px,4.23cqw,24px)/1.21 Hand,Arial,sans-serif;letter-spacing:-.012em;margin-top:.72em;color:#27212f;min-height:3.7em}
 figcaption span{display:block;text-align:center;min-width:0;overflow-wrap:anywhere;opacity:0;text-wrap:balance;padding:0 .15em}
@@ -236,7 +238,7 @@ html:not([data-browse-opening]) .ending{width:min(100%,calc(75svh - 33px))}
 </style>
 </head>
 <body>
-<div hidden><img alt="" src="morning.webp"><img alt="" src="evening.webp"><img alt="" src="bedroom.webp"></div>
+<div hidden><img alt="" src="morning.webp"><img alt="" data-src="evening.webp"><img alt="" data-src="bedroom.webp" width="1254" height="1672"></div>
 <article aria-label="A Long Way Back"><noscript><section><p>I rarely notice my depression coming back.</p><figure><img alt="Four mornings. I drink coffee at an open window. Then coffee sitting up in bed. Then I sit on the edge of the bed. Finally, I lie awake with the curtains shut." src="still-1.webp" width="1254" height="403"><figcaption><span style="opacity: 1;">It’s nice out.</span><span style="opacity: 1;">Another ten minutes.</span><span style="opacity: 1;">I really should get up.</span><span style="opacity: 1;"></span></figcaption></figure></section><section><p>I do things a little differently.<br>So I have different days.</p><figure><img alt="I stride up to a fork in the path in my red trainers. I take my usual route. I look down at the shoes from my bed. I turn towards the wall, the shoes untouched." src="still-2.webp" width="1254" height="403"><figcaption><span style="opacity: 1;">I wonder where this goes.</span><span style="opacity: 1;">Just a short one today.</span><span style="opacity: 1;">I’ll feel better if I go.</span><span style="opacity: 1;">I’ve never really liked walking.</span></figcaption></figure></section><section><p>And because I have different days, I think about different things.</p><figure><img alt="In the afternoon I write in a notebook, read a book, stare at the television or scroll in bed." src="still-3.webp" width="1254" height="403"><figcaption><span style="opacity: 1;">Oh, I have an idea.</span><span style="opacity: 1;"></span><span style="opacity: 1;">I can’t seem to concentrate.</span><span style="opacity: 1;"></span></figcaption></figure></section><section><p>Which changes how I feel.</p><figure><img alt="In the evening I talk animatedly on the phone, type a message, hesitate over a reply or leave the phone face down on the table." src="still-4.webp" width="1254" height="403"><figcaption><span style="opacity: 1;">You’ll never guess what I saw today.</span><span style="opacity: 1;">How was your day?</span><span style="opacity: 1;">I’ll reply tomorrow.</span><span style="opacity: 1;">I don’t have anything nice to say.</span></figcaption></figure></section><section><p>Which changes how I am.</p><figure><img alt="The first two versions of me are asleep. The third and fourth are still wide awake." src="still-5.webp" width="1254" height="403"><figcaption class="clock"><span style="opacity: 1;">2<b>:</b>30<small>am</small></span><span style="opacity: 1;">2<b>:</b>30<small>am</small></span><span style="opacity: 1;">2<b>:</b>30<small>am</small></span><span style="opacity: 1;">2<b>:</b>30<small>am</small></span></figcaption></figure></section><p class="who" style="opacity: 1;">And gradually,<br>who I am.</p><footer><figure class="ending"><img alt="Seen from behind, I sit on the edge of the bed, looking across an enormous expanse of floor at the red shoes by the door." src="bedroom.webp"><p class="first" style="opacity: 1;">She’d be back from her walk by now.</p></figure></footer></noscript></article>
 <a class="home" href="/" target="_self" aria-label="ajin.im home">ajin.im</a>
 <script>
@@ -574,6 +576,7 @@ function draw(delta){
   const {i,cap,figure,spans}=panel
   const r=figure.getBoundingClientRect(), y=cap.getBoundingClientRect()
   const visible=r.top<h&&r.bottom>0
+  if(i>=3&&!eveningReady)continue
   if(!panel.started&&y.top<=h*.79&&!pending){panel.started=true}
   if(quiet.matches||y.bottom<0){panel.started=true;panel.finished=true;panel.age=max(panel.age,6.3)}
   if(panel.started&&visible&&!panel.finished){
@@ -585,7 +588,10 @@ function draw(delta){
   }else if(panel.finished&&visible)panel.age+=delta
   if(panel.started&&!panel.finished)pending=true
   if(initial||visible||r.bottom<=0&&!panel.resolved){
-   if(visible||initial)paint(panel,quiet.matches?3.16:panel.age)
+   if(visible||initial){
+    paint(panel,quiet.matches?3.16:panel.age)
+    if(panel.ctx.canvas.style.visibility!=="visible")panel.ctx.canvas.style.visibility="visible"
+   }
    spans.forEach((s,j)=>{
     const a=quiet.matches||panel.finished?1:u(panel.age,delays[i][j],delays[i][j]+.43)
     s.style.opacity=a
@@ -599,7 +605,7 @@ function draw(delta){
  if(quiet.matches||wy.top<0)readerAge=2
  who.style.opacity=quiet.matches?1:u(readerAge,.14,.85)
  const er=room.getBoundingClientRect()
- if(er.top+er.height*.72<h*.95&&readerAge>.77)endBegun=true
+ if(bedroomReady&&er.top+er.height*.72<h*.95&&readerAge>.77)endBegun=true
  if(endBegun&&er.top+er.height*.55<h)endingAge+=delta
  final1.style.opacity=quiet.matches?1:u(endingAge,1.4,2.28)
  initial=false
@@ -626,7 +632,23 @@ addEventListener('message',e=>{
  if(e.data==='stop')active(false)
  if(e.data==='go')active(true)
 })
-window.ready=Promise.all([...art.map(x=>x.decode()),document.fonts.load('20px Book'),document.fonts.load('16px Hand')]).then(()=>{loaded=true;draw(0);resume()})
+// Draw the morning first. Later scenes can load as the reader starts reading.
+let eveningReady=false,bedroomReady=false
+async function nextScene(i){
+ const img=art[i]
+ img.src=img.dataset.src
+ try{await img.decode()}catch{
+  if(!img.naturalWidth)return
+ }
+ if(i===1)eveningReady=true
+ else bedroomReady=true
+ initial=true
+ draw(0)
+}
+window.ready=Promise.all([art[0].decode(),document.fonts.load('20px Book'),document.fonts.load('16px Hand')]).then(()=>{
+ loaded=true;draw(0);resume()
+ requestAnimationFrame(()=>{nextScene(1);nextScene(2)})
+})
 </script>
 </body>
 </html>

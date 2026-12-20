@@ -126,11 +126,18 @@ ridge('#285961',[0,384,82,416,171,437,232,468,381,492,487,504,900,509],28)
 ridge('#204854',[0,529,332,514,558,501,655,478,752,445,801,449,900,409],38)
 rect(0,514,900,386,grad(514,873,'#96c7bc','#4fa2a4','#257985','#205b63'))
 c.save();c.beginPath();c.rect(0,514,900,386);c.clip()
+// Each water ripple reads from the same mountains above the waterline.
+// Take one snapshot instead of copying the drawing surface into itself 173 times.
+const reflection=document.createElement('canvas')
+reflection.width=layers[0].width
+reflection.height=layers[0].height
+reflection.getContext('2d').drawImage(layers[0],0,0)
 c.globalAlpha=.49
 for(let i=0;i<345;i+=2){
  let off=(rnd()-.5)*(5+i*.07)
- c.drawImage(layers[0],0,(511-i*1.18)*1.2,1080,3.2,off,514+i,900,2.2)
+ c.drawImage(reflection,0,(511-i*1.18)*1.2,1080,3.2,off,514+i,900,2.2)
 }
+reflection.width=0
 c.globalAlpha=1
 for(let i=0;i<1250;i++){
  let x=rnd()*900,y=514+rnd()*340,w=(2+42*rnd())*(.45+(y-514)/210)
