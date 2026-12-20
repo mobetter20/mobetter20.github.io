@@ -47,6 +47,12 @@ For a new embed, try the piece in the viewer. If its main content fits one scree
 
 ## Source and navigation
 
+**December 20, 2026 · Browsing order.** Home still opens on the newest cartoon. The first interactive invitation is Unobstructed Views. Keep Skip Silence → About → Pelican, 55 together. The three quieter pieces now open at separate points in the sequence. Previous, Next and swipes share this order. The archive still sorts by date and each unseen work retains equal eligibility for Random.
+
+- In `content/browse.json`, each ordinary cartoon in `sequence` marks a slot. Fill slots newest first, preserving catalog order on ties. The viewer-only `cartoon_swaps` exchanges Of My Own Making and To Be Continued while both are available and neither opens Home. The swap moves with these works on future releases.
+- As the catalog grows, `spread_after` preserves the opening mix through Pelican. Add extra cartoon slots between later non-cartoon works, starting where cartoons are sparsest and spacing new slots apart when tied. Keep the last transition back to Home clear. The Better Judgment follow-up is inserted separately after spacing.
+- Place new interactive pieces and writing deliberately in `sequence`. Check the nearby phone openings for similar prompts and repeated setups. For example, keep Idle Mode apart from Little Moon because both start with a counter. Archive-only pages get updated navigation without joining the rotation.
+
 - **About (December 20, 2026).** The introduction at `/about/` appears once in the sequence, initially after Skip Silence. Omit it from the masthead on every page. Route Previous, Next, swipes and Random to that same page. Keep the three lines intact and leave About out of the archive.
 
 - **Better Judgment pair (December 15, 2026).** In `content/browse.json`, `cartoon_followups` puts **Without My Better Judgment** after **Against My Better Judgment**, with three intervening works where there is room. The lead moves with normal release order; the follow-up keeps the gap as future cartoons are added. Both are independent pieces in the archives and are equally eligible for Random. Do not add a link, label, or special Random rule between them.

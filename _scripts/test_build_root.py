@@ -201,7 +201,9 @@ class HomeBuildTest(unittest.TestCase):
         self.assertEqual(piece['frame'], '/is/building/felt-time/#browse-view')
         cabinet = [c.title for c in paper_site.load_building()]
         self.assertEqual(cabinet[cabinet.index('Shelf Life') + 1], 'Felt Time')
-        self.assertEqual(seq[seq.index('shelf-life') + 1], 'felt-time')
+        # Cabinet neighbors stay together there, but the viewer spaces these activities out.
+        self.assertEqual(seq.count('felt-time'), 1)
+        self.assertGreater(seq.index('felt-time'), seq.index('shelf-life') + 1)
         self.assertIn('id="item-felt-time"', build_browse.archive(seq, entries, 'Interactive'))
         self.assertNotIn('id="item-felt-time"', build_browse.archive(seq, entries, 'Cartoons'))
 

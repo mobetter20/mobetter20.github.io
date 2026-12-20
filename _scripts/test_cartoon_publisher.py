@@ -101,6 +101,13 @@ class CartoonPublisherTest(unittest.TestCase):
         with self.assertRaisesRegex(publisher.PublishError, 'Writing selection'):
             publisher.validate_changes(*bad)
 
+    def test_pager_paths_include_archive_viewers_without_adding_unrelated_entries(self):
+        runner = self.runner()
+        data = {'sequence': ['opener'], 'entries': {
+            'retired': {'archive_viewer': True}, 'other': {'archive_viewer': False}}}
+        with patch.object(runner, 'git', return_value=result(json.dumps(data))):
+            self.assertEqual(runner.curated_at('HEAD'), ['opener', 'retired'])
+
     def test_viewer_release_covers_generated_pages_not_curated_source_or_other_assets(self):
         base = {'pieces': [{'slug': 'opener'}]}
         title, alt = 'New', 'A scene'

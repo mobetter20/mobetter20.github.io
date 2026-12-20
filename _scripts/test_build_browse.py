@@ -25,8 +25,13 @@ class ViewingSequenceTest(unittest.TestCase):
         sequence, entries = browse.catalogue()
         self.assertEqual([slug for slug in sequence if not entries[slug].get('art')],
                          [slug for slug in curated if slug in entries and not entries[slug].get('art')])
-        ordinary_dates = [entries[slug]['day'] or "" for slug in sequence
-                          if entries[slug].get('art') and slug not in saved.get('cartoon_followups', {})]
+        ordinary = [slug for slug in sequence if entries[slug].get('art')
+                    and slug not in saved.get('cartoon_followups', {})]
+        for left, right in saved.get('cartoon_swaps', []):
+            if left in ordinary[1:] and right in ordinary[1:]:
+                i, j = ordinary.index(left), ordinary.index(right)
+                ordinary[i], ordinary[j] = ordinary[j], ordinary[i]
+        ordinary_dates = [entries[slug]['day'] or "" for slug in ordinary]
         self.assertEqual(ordinary_dates, sorted(ordinary_dates, reverse=True))
         self.assertEqual(set(sequence) & {s for s, e in entries.items() if e.get('art')},
                          {s for s, e in entries.items() if e.get('art')})
@@ -48,7 +53,8 @@ class ViewingSequenceTest(unittest.TestCase):
         future = 'unpublished-test-fixture'
         art[future] = {'published_date': '2099-01-01'}
         entries[future] = {'title': 'Fixture'}
-        added = browse.viewing_sequence(curated, entries, art, saved.get("cartoon_followups"))
+        added = browse.viewing_sequence(curated, entries, art, saved.get("cartoon_followups"),
+                                        cartoon_swaps=saved['cartoon_swaps'], spread_after=saved['spread_after'])
         self.assertEqual(added[0], future)
         self.assertEqual(set(added), set(sequence) | {future})
         self.assertEqual([slug for slug in added if slug in art][:2], [future, sequence[0]])
@@ -65,15 +71,16 @@ class ViewingSequenceTest(unittest.TestCase):
         original, entries = browse.catalogue()
         art = {slug: entry['art'] for slug, entry in entries.items() if entry.get('art')}
         lead, follower = 'against-my-better-judgment', 'without-my-better-judgment'
-        for added in (0, 1, 5, 18):
+        options = dict(cartoon_swaps=saved['cartoon_swaps'], spread_after=saved['spread_after'])
+        for added in (0, 1, 5, 10, 18):
             with self.subTest(added=added):
                 extra = {f'future-{i}': {'published_date': '2099-01-01'} for i in range(added)}
                 complete_art = {**extra, **art}
                 complete_entries = entries | {slug: {'title': slug} for slug in extra}
                 seq = browse.viewing_sequence(saved['sequence'], complete_entries, complete_art,
-                                               saved['cartoon_followups'])
+                                               saved['cartoon_followups'], **options)
                 ordinary = browse.viewing_sequence(saved['sequence'], complete_entries,
-                                                    {k: v for k, v in complete_art.items() if k != follower})
+                                                    {k: v for k, v in complete_art.items() if k != follower}, **options)
                 self.assertEqual([slug for slug in seq if slug != follower], ordinary)
                 self.assertEqual(seq.index(follower) - seq.index(lead), 4)
                 self.assertEqual(set(seq), set(original) | set(extra))
@@ -82,6 +89,19 @@ class ViewingSequenceTest(unittest.TestCase):
             self.assertIn(surviving, browse.viewing_sequence(
                 saved['sequence'], entries, {k: v for k, v in art.items() if k != removed},
                 saved['cartoon_followups']))
+
+    def test_spread_preserves_opening_and_places_extras_between_other_work(self):
+        slots = ['a', 'story', 'b', 'about', 'bird', 'game', 'essay', 'c', 'end']
+        art = {s: {'published_date': None} for s in 'abcde'}
+        entries = dict.fromkeys([*slots, *art])
+        order = browse.viewing_sequence(slots, entries, art, spread_after='bird',
+                                        cartoon_swaps=[('b', 'c')])
+        self.assertEqual(order, ['a', 'story', 'c', 'about', 'bird', 'b', 'game', 'd', 'essay', 'e', 'end'])
+        # Missing or withdrawn swap partners must never hide a cartoon or replace Home.
+        plain = browse.viewing_sequence(slots, entries, art, spread_after='bird')
+        for pair in [('b', 'withdrawn'), ('a', 'b')]:
+            self.assertEqual(browse.viewing_sequence(slots, entries, art, spread_after='bird',
+                                                      cartoon_swaps=[pair]), plain)
 
     def test_withdrawn_former_opener_and_empty_art_catalog(self):
         self.assertEqual(browse.viewing_sequence(['removed', 'essay'], {'essay': {}}, {}), ['essay'])
