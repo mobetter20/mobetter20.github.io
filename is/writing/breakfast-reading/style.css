@@ -24,7 +24,7 @@ footer button,#close{font-size:.9rem;font-weight:400;min-width:44px}
 footer button:first-child{text-align:left}
 footer button:last-child{text-align:right}
 footer button:only-child{margin-left:auto}
-.table{position:relative;width:calc(100% + 14px);background:white url(breakfast.png) center top/100% auto no-repeat;aspect-ratio:2/1;margin:0 -7px}
+.table{position:relative;width:calc(100% + 14px);background:white url(breakfast.webp) center top/100% auto no-repeat;aspect-ratio:2/1;margin:0 -7px}
 .table.finished{background-position:center bottom}
 .table .lineup{position:absolute;left:43%;width:56%;height:77%;bottom:10.9%;display:flex;align-items:end;gap:1.5%}
 .table.finished .lineup{bottom:13%}

@@ -1,0 +1,33 @@
+name: Check mobile interactive openings
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Find changed works relative to the base of the PR merge
+        id: pieces
+        run: |
+          python3 _scripts/check_interactive.py --base HEAD^1 --list > "$RUNNER_TEMP/interactive.txt"
+          if test -s "$RUNNER_TEMP/interactive.txt"; then
+            cat "$RUNNER_TEMP/interactive.txt"
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Measure cold starts in the viewer and standalone
+        if: steps.pieces.outputs.changed == 'yes'
+        run: |
+          python3 -m pip install playwright==1.55.0
+          export AJIN_CHROME="$(command -v google-chrome)"
+          python3 _scripts/check_interactive.py --base HEAD^1

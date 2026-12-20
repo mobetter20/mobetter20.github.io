@@ -21,7 +21,7 @@ img,canvas{display:block;width:100%;height:auto;user-select:none;-webkit-user-se
 </style>
 <main>
 <button type="button" aria-label="Replay charging" aria-describedby="description">
-<img src="coffee.png" draggable="false" width="1024" height="1536" alt="">
+<img fetchpriority="high" src="coffee.webp" draggable="false" width="1024" height="1536" alt="">
 <canvas width="1024" height="1536" aria-hidden="true"></canvas>
 </button>
 <a class="home" href="/" aria-label="ajin.im home"></a>
@@ -115,8 +115,11 @@ btn.addEventListener('click',e=>{
 });
 document.addEventListener('visibilitychange',wake);reduce.addEventListener('change',finish);
 const obs=new IntersectionObserver(([e])=>{visible=e.intersectionRatio>.55;wake()},{threshold:[0,.56]});
-if(!reduce.matches)draw(0);
 const art=document.querySelector('img');
-if(art.complete)obs.observe(btn);else art.onload=()=>obs.observe(btn);
+function begin(){
+ if(!reduce.matches)draw(0);
+ obs.observe(btn)
+}
+if(art.complete&&art.naturalWidth)begin();else art.onload=begin;
 </script>
 </html>
