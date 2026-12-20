@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Shape of Us</title>
 <link rel="canonical" href="https://ajin.im/is/writing/the-shape-of-us/">
-<meta name="description" content="A relationship told in ten graphs.">
+<meta name="description" content="A relationship told in seven graphs.">
 <meta property="og:title" content="The Shape of Us">
-<meta property="og:description" content="A relationship told in ten graphs.">
+<meta property="og:description" content="A relationship told in seven graphs.">
 <meta property="og:url" content="https://ajin.im/is/writing/the-shape-of-us/">
 <meta property="og:type" content="article">
   <style>
@@ -81,14 +81,31 @@
       h1 { margin-bottom: 10px; }
       .controls { padding-top: 4px; }
     }
-  </style>
+
+    main {padding: 12px 15px 10px;}
+    h1 {margin-bottom:4px; letter-spacing:-.026em;}
+    .sub {text-align:center;font:italic 16px Georgia,serif;margin:0 0 13px;color:#615b4e;}
+    #graph {touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:pointer;}
+    .labels {font-size:17.25px;}
+    .controls{gap:6px;justify-content:space-between;padding-top:9px;}
+    #previous {width:44px;flex:none}
+    #previous svg{width:25px}
+    #figure-number{font-size:16px;min-width:54px;color:#635c4d;}
+    #next {display:flex;gap:10px;justify-content:center;width:auto;min-width:128px;padding:0 14px;background:#35332b;color:#fffef8;border-radius:4px;font:16px Georgia,serif;height:44px}
+    #next svg{width:21px}
+    [data-browse-opening] .credit {display:none}
+    @media(max-width:335px){main{padding-inline:9px}.controls{gap:2px}#next{padding:0 9px;min-width:119px}}
+    @media(max-height:475px){.sub{margin-bottom:8px}main{padding-block:8px}}
+    @media(min-width:420px) and (max-height:560px){main{max-width:390px}}
+</style>
 </head>
 <body>
   <main>
     <h1>The Shape of Us</h1>
+    <p class="sub">A relationship in seven graphs</p>
     <div class="rule"></div>
-    <svg viewBox="0 0 340 300" role="img" aria-labelledby="description">
-      <title id="description">Interest in your anecdotes rises with how well our first date is going.</title>
+    <svg data-no-viewer-swipe id="graph" viewBox="0 0 340 290" role="img" aria-labelledby="description">
+      <title id="description">The better our first date is going, the more charming I find your laugh.</title>
       <path d="M17 102h5 M17 143h5 M17 184h5 M17 225h5 M79 232v5 M139 232v5 M199 232v5 M259 232v5"
             stroke="#a5a094" stroke-width=".7"/>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -97,7 +114,7 @@
         <path d="M28 225C98 225 149 210 190 153S258 70 310 60" stroke="#27251f" stroke-width="2.2"/>
       </g>
       <g class="labels">
-        <text id="ylabel" x="20" y="42">Interest in your anecdotes</text>
+        <text id="ylabel" x="20" y="42">How charming your laugh is</text>
         <text id="xlabel" x="324" y="263" text-anchor="end">How well our first date is going</text>
       </g>
     </svg>
@@ -108,28 +125,17 @@
         </svg>
       </button>
       <span id="figure-number" aria-live="polite" aria-atomic="true">Fig. 1</span>
-      <button type="button" id="next" aria-label="Next figure">
+      <button type="button" id="next" aria-label="Next figure"><span id="advance">Next figure</span>
         <svg viewBox="0 0 30 18" aria-hidden="true">
           <path d="M3 9H27M20 2L27 9L20 16" fill="none" stroke="currentColor" stroke-width="1.25"/>
         </svg>
       </button>
     </div>
-    <div class="credit"><a href="/" target="_self">ajin.im</a></div>
+    <div class="credit"><a href="/">ajin.im</a></div>
   </main>
   <script>
     (() => {
-      const scenes = [
-        ["How well our first date is going", ["Interest in your anecdotes"]],
-        ["Hope for a shared future", ["Interest in your past"]],
-        ["How much I like you", ["How charming your laugh is"]],
-        ["Sense of belonging", ["Interest in your family gossip"]],
-        ["How serious we're getting", ["Time spent looking at houses"]],
-        ["How settled we are", ["Excitement over a", "new washing machine"]],
-        ["Years of living together", ["How annoying your laugh is"]],
-        ["How badly we argued", ["Appeal of your family", "visiting without me"]],
-        ["How close we are to separating", ["Time spent looking at apartments"]],
-        ["Time since our separation", ["Interest in your life since we parted"]]
-      ];
+      const scenes = [["How well our first date is going",["How charming your laugh is"]],["Hope for a shared future",["Interest in your past"]],["How serious we're getting",["Time spent looking at houses"]],["How settled we are",["Excitement over a","new washing machine"]],["Years of living together",["How annoying your laugh is"]],["How close we are to separating",["Time spent looking at apartments"]],["Time since our separation",["Interest in your life since we parted"]]];
 
       let step = 0;
       const previous = document.getElementById("previous");
@@ -158,19 +164,41 @@
         number.textContent = "Fig. " + (step + 1);
         number.setAttribute("aria-label", "Figure " + (step + 1) + ". " + description.textContent);
         previous.disabled = step === 0;
-        next.disabled = step === scenes.length - 1;
+        const end=step===scenes.length-1;
+        const label=end?"Start over":"Next figure";
+        document.getElementById('advance').textContent=label;
+        next.setAttribute('aria-label',label);
+        next.querySelector('svg').style.transform=end?'rotate(180deg)':'none';
 
-        if (!reducedMotion.matches && xLabel.animate) {
+        if (delta && !reducedMotion.matches && xLabel.animate) {
           [xLabel, yLabel].forEach((label, i) => {
             label.getAnimations().forEach(animation => animation.cancel());
             label.animate([{ opacity: 0, filter: "blur(1.6px)" }, { opacity: 1, filter: "blur(0)" }],
-              { duration: 480, delay: i * 100, easing: "ease-out", fill: "backwards" });
+              { duration: 230, delay: i * 30, easing: "ease-out", fill: "backwards" });
           });
         }
       }
 
       previous.addEventListener("click", () => move(-1));
-      next.addEventListener("click", () => move(1));
+
+      const graph=document.getElementById('graph');
+      function advance(){move(step===scenes.length-1?-step:1)}
+      let start=null;
+      graph.addEventListener('pointerdown',e=>{
+        if(!e.isPrimary||e.button!==0){start=null;return}
+        start={x:e.clientX,y:e.clientY,id:e.pointerId};
+        graph.setPointerCapture(e.pointerId);
+      });
+      graph.addEventListener('pointercancel',()=>start=null);
+      graph.addEventListener('pointerup',e=>{
+        if(!start||start.id!==e.pointerId)return;
+        let dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+        if(Math.abs(dx)>35&&Math.abs(dx)>1.6*Math.abs(dy))move(dx<0?1:-1);
+        else if(Math.hypot(dx,dy)<10&&step<scenes.length-1)move(1);
+      });
+      next.addEventListener("click", advance);
+      move(0);
+
       document.addEventListener("keydown", event => {
         if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;

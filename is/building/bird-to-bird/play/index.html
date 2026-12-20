@@ -8,8 +8,8 @@
   <meta name="description" content="Connect bird names in as few moves as you can.">
   <title>Bird to Bird</title><link rel="icon" href="data:,">
   <link rel="stylesheet" href="/is/building/b2b/daily/styles.css?v=daily-9">
-  <link rel="stylesheet" href="compact.css">
-  <script type="module" src="boot.js"></script>
+  <link rel="stylesheet" href="compact.css?v=photos-1">
+  <script type="module" src="boot.js?v=photos-1"></script>
 </head>
 <body class="natural perch">
 <main id="game" class="game" aria-label="Bird to Bird" aria-busy="true">
@@ -35,12 +35,12 @@
   <section id="puzzle-screen" aria-label="Current puzzle" hidden>
     <p id="goal" class="goal"><span id="goal-state"><span id="goal-reach">Reach</span><span id="goal-complete" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span class="sr-only">Completed</span></span></span> <strong id="goal-name"></strong></p>
     <section id="play" class="play" aria-label="Build your route">
-      <div class="current-meta"><span>Current bird</span><span id="moves">0 moves</span></div>
-      <div class="name-board">
+      <div id="flight"><div id="from-bird"></div><div id="bridge" aria-hidden="true">→</div><div id="to-bird"></div></div><div class="current-meta"><span id="nudge">Change one word at a time.</span><span id="moves">0 moves</span></div>
+      <div class="name-board" hidden>
         <svg id="perch-bird" class="perch-bird" viewBox="0 0 52 45" aria-hidden="true" focusable="false"><path class="bird-feet" d="M21 32v9m9-9v9"/><path class="bird-body" d="M3 26c13 0 14-19 25-21 13-3 20 9 14 20-6 12-22 14-34 7-4-2-6-4-5-6Z"/><path class="bird-beak" d="m43 11 9 4-9 3Z"/><circle class="bird-eye" cx="35" cy="13" r="2"/></svg>
         <h2 id="current-name" class="perch-name"></h2>
       </div>
-      <div id="word-box" class="tile-grid" role="group" aria-label="Reusable words"></div>
+      <div id="word-box" class="tile-grid" role="group" aria-label="Change one word"></div>
     </section>
     <details id="history" class="history"><summary id="history-label">Your route</summary><small id="best" hidden></small><ol id="history-path" class="route-list"></ol></details>
     <section id="result" class="result" aria-labelledby="result-title" hidden>
@@ -57,7 +57,7 @@
         <p id="bird-copy" class="name-copy"></p><details id="bird-source-details" class="bird-sources"><summary>Sources</summary><div id="bird-sources" class="source-links"></div></details>
       </article>
     </section>
-  </section>
+  <details id="board-credits" class="thumbnail-credits"><summary>Photo credits</summary><ul id="on-board" class="credit-list"></ul></details></section>
   <section id="archive-screen" aria-labelledby="archive-heading" hidden>
     <div class="archive-head"><h2 id="archive-heading" class="library-heading" tabindex="-1">Puzzles</h2><button type="button" id="archive-back" class="link-button" data-action="archive">Back to puzzle</button></div>
     <p id="archive-description" class="archive-description">All 30 puzzles are available to play.</p>

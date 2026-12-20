@@ -129,14 +129,14 @@ function makePath(path,withDetails=false){
     frame.append(photo);
     const label=document.createElement('span');label.className='bird-label';label.textContent=bird.name;
     button.append(frame,label);row.append(button);
-    // A thumbnail is created only for a completed route.
+    // Route thumbnails open the full bird detail.
     photo.src=thumbnailUrl(bird.id);
     return row;
   });
 }
-function renderThumbnailCredits(path){
+function renderThumbnailCredits(path,board=false){
   const unique=[...new Map(path.filter(b=>hasBirdDetail(b.id)).map(b=>[b.id,b])).values()];
-  els['thumbnail-credits'].hidden=!unique.length;
+  if(!board)els['thumbnail-credits'].hidden=!unique.length;
   const rows=unique.map(bird=>{
     const media=NAME_NOTE_IMAGES[bird.id],row=document.createElement('li');
     row.className='credit-row';row.dataset.birdId=bird.id;
@@ -154,7 +154,7 @@ function renderThumbnailCredits(path){
     actions.append(link('Source photo',media.sourcePage),link(media.license,media.licenseUrl),details);
     row.append(heading,creator,actions);return row;
   });
-  els['thumbnail-credit-list'].replaceChildren(...rows);
+  els[board?'on-board':'thumbnail-credit-list'].replaceChildren(...rows);
 }
 function clearPhoto(){
   currentPhoto?.removeAttribute('src');currentPhoto=null;mediaBirdId=null;
@@ -244,6 +244,10 @@ function renderBoard(view){
       button.textContent=part.charAt(0)+part.slice(1).toLowerCase();tiles.set(part,button);
       columns[firstWords.has(part)?0:1].append(button);
     }
+    // Keep the opening choices first and all tile positions stable across moves.
+    const initial = LEXICON.filter(b=>b.parts.length===2&&b.parts.every(w=>words.has(w))&&b.parts.filter((p,i)=>p!==view.start.parts[i]).length===1);
+    const starters=new Set(initial.flatMap(b=>b.parts.filter((p,i)=>p!==view.start.parts[i])));
+    columns.forEach(col=>col.replaceChildren(...[...col.children].sort((a,b)=>Number(starters.has(b.dataset.part))-Number(starters.has(a.dataset.part)))));
     els['word-box'].replaceChildren(...columns);
   }
   text(els['goal-name'],view.target.name);text(els.moves,moveText(view.moves));
@@ -272,6 +276,31 @@ function renderBoard(view){
   const history=`${view.round.id}|${view.path.map(b=>b.id).join('|')}`;
   if(history!==historySignature){historySignature=history;els['history-path'].replaceChildren(...makePath(view.path));}
   renderResult(view);
+  els['board-credits'].hidden=view.won;
+  if(!view.won){
+    function portrait(id,b,label){
+      const card=els[id];if(card.dataset.id===b.id)return;
+      const photo=document.createElement('img'),caption=document.createElement('strong'),tag=document.createElement('small');
+      photo.src=thumbnailUrl(b.id);photo.alt='';photo.style.objectPosition=NAME_NOTE_IMAGES[b.id].objectPosition||'50% 50%';
+      tag.textContent=label;caption.textContent=b.name;card.dataset.id=b.id;const holder=document.createElement("div");holder.className="photo-frame";holder.append(photo);card.replaceChildren(tag,holder,caption);
+    }
+    portrait('from-bird',view.current,'Current');portrait('to-bird',view.target,'Goal');
+    renderThumbnailCredits([view.current,view.target],true);
+    const [first,second]=view.current.name.split(' ');
+    const parts=view.current.parts;
+    const col=new Set(view.replacements.map(r=>r.index));
+    text(els.nudge,!view.moves&&col.size===1?'Swap “'+(col.has(0)?first:second)+'” for…':'Change one word at a time.');
+    for(const [word,tile] of tiles){
+      const action=view.replacements.find(r=>r.part===word);
+      const bird=action&&LEXICON.find(b=>b.parts[action.index]===word&&b.parts[1-action.index]===parts[1-action.index]);
+      if(bird)tile.setAttribute('aria-label',tile.textContent+'. Change '+(action.index===0?first:second)+' to make '+bird.name);
+      else tile.removeAttribute('aria-label');
+    }
+    if(view.round.id!==els.play.dataset.round){
+      els.play.dataset.round=view.round.id;
+      els['board-credits'].open=false;
+    }
+  }
   updateNameLayout();
   requestAnimationFrame(updateNameLayout);
 }
