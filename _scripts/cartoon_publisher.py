@@ -184,7 +184,11 @@ class Publisher:
 
     def curated_at(self, revision):
         browse = self.git('show', revision + ':content/browse.json', work=True)
-        return json.loads(browse.stdout)['sequence']
+        saved = json.loads(browse.stdout)
+        # Archive-only viewers also carry the updated pager and Random pool.
+        archived = [slug for slug, entry in saved.get('entries', {}).items()
+                    if entry.get('archive_viewer')]
+        return [*saved['sequence'], *archived]
 
     def restore_owned_changes(self):
         """Rebuild an interrupted attempt from its immutable upload, never from edits."""
