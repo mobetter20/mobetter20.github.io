@@ -33,6 +33,8 @@ python3 _scripts/build_comedy.py
 python3 _scripts/build_essays.py
 python3 _scripts/build_writes.py
 python3 _scripts/build_wrote.py
+python3 _scripts/build_browse.py --check
+python3 _scripts/build_root.py --check-home
 # Metro Match (is/building/metro-match/): offline + deterministic over the
 # committed snapshots. The geometry refresh (build_page_geometry.py) hits
 # the network and stays a MANUAL step, never part of publish.

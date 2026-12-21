@@ -77,7 +77,8 @@ def cartoon_paths(catalog, slug, curated=()):
     # A new cartoon rewrites pager links throughout the generated viewing ring.
     # Keep this list exact: never include the browse/ directory wholesale.
     if curated:
-        paths.update({'index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html'})
+        paths.update({'index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html',
+                      'browse/rotation.js'})
         sequences = {*curated, slug, *(p['slug'] for p in catalog['pieces'])}
         paths.update(f'browse/{item}.html' for item in sequences)
     return paths
@@ -187,7 +188,18 @@ class Publisher:
         saved = json.loads(browse.stdout)
         # Archive-only viewers also carry the updated pager and Random pool.
         archived = [slug for slug, entry in saved.get('entries', {}).items()
-                    if entry.get('archive_viewer')]
+                    if entry.get('archive_viewer') or
+                    (saved.get('categories', {}).get(slug) == 'archive' and
+                     any(entry.get(k) for k in ('frame', 'opening', 'clipping')))]
+        # The committed rail also includes post-review work from the prose publisher.
+        # Read exact IDs only. A whole-directory allowance could hide unrelated edits.
+        if 'categories' in saved:
+            import re
+            home = self.git('show', revision + ':index.html', work=True).stdout
+            ids = re.search(r'data-random="([a-z0-9,-]+)"', home)
+            if not ids:
+                raise PublishError('Could not read the published viewer sequence.')
+            return sorted(set(saved['sequence']) | set(archived) | set(ids[1].split(',')))
         return [*saved['sequence'], *archived]
 
     def restore_owned_changes(self):

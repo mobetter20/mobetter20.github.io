@@ -108,6 +108,15 @@ class CartoonPublisherTest(unittest.TestCase):
         with patch.object(runner, 'git', return_value=result(json.dumps(data))):
             self.assertEqual(runner.curated_at('HEAD'), ['opener', 'retired'])
 
+    def test_cartoon_after_a_new_essay_includes_that_viewer(self):
+        runner = self.runner()
+        config = dict(sequence=['opener'], categories={'held':'archive'},
+                      entries={'held':{'frame':'/held/'},'retired':{'archive_viewer':True}})
+        pages = [result(json.dumps(config)), result('<a data-random="new-essay,another">')]
+        with patch.object(runner, 'git', side_effect=pages):
+            self.assertEqual(runner.curated_at('HEAD'),
+                             ['another','held','new-essay','opener','retired'])
+
     def test_viewer_release_covers_generated_pages_not_curated_source_or_other_assets(self):
         base = {'pieces': [{'slug': 'opener'}]}
         title, alt = 'New', 'A scene'
@@ -115,7 +124,7 @@ class CartoonPublisherTest(unittest.TestCase):
                               *base['pieces']]}
         old_writing = '<ol></ol>'
         writing = '<ol><li data-kind="image"><a href="/is/writing/new/" target="_self">New</a></li></ol>'
-        allowed = ['index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html',
+        allowed = ['index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html', 'browse/rotation.js',
                    'browse/opener.html', 'browse/essay.html', 'browse/new.html']
         args = (base, catalog, old_writing, writing)
         publisher.validate_changes(*args, allowed, 'new', title, alt, ['opener', 'essay'])

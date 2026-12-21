@@ -48,9 +48,25 @@ The app launcher points to that checkout's script, so ordinary source updates ta
 
 ## What gets featured
 
-Routine prose and still-cartoon releases update the Writing archive and the main Archive, ordered by publication date. Other work appears where it is explicitly listed. The Home viewer opens on the newest cataloged still cartoon. Other cartoons normally follow publication order in the existing mixed-format viewer, with extra slots spread beyond the opening. Approved exchanges and follow-ups apply only to viewer order and preserve the archives and Random eligibility. See [VIEWER.md](VIEWER.md#source-and-navigation). Previous and Next are consistent until the next release; Random is for discovery. The order of essays and interactive work relative to each other, the homepage share card, and the hand-picked Writing selection are separate.
+Publish the work once. Its category sets where it may appear during a visit. **Regular** is automatic for a new still, a published essay or comedy, and a viewer-ready interactive entry. The Writing selection and Home share card stay independent. The archive keeps publication order.
 
-Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The mixed-format viewer slots are set in `content/browse.json`; routine releases do not edit them.
+| Category | Placement |
+|---|---|
+| Opener (`opener`) | Can start a return visit. A newcomer can understand the premise immediately. |
+| Regular (`regular`) | Main sequence, including early release slots. |
+| Deep discovery (`deep`) | Give it room later in a visit. Use for work that needs time or context. |
+| Archive only (`archive`) | Publicly available through the archive and its own links. Excluded from Previous, Next, swipes and Random. |
+
+Use the same decision across formats. For an agent-assisted release, mention the proposed category with the preview and carry through any choice Ajin has made. A piece can be revised later. The private review is an editorial snapshot. Changes go live through this repository's release process.
+
+- **Ordinary releases** need no extra file or prompt. The cartoon app and prose folder use Regular. The prose builder uses the published excerpt or opening paragraph when no custom introduction exists. Check the opening and Continue reading link.
+- **Other placements** use the manual release path below. After adding the source on the feature branch, run `python3 _scripts/piece.py category SLUG opener` (or `regular`, `deep`, `archive`), then the usual batch check. This command changes only the editorial source. To use an exception from day one, prepare it before publication instead of triggering the automatic uploader first.
+- **New interactive work** needs a viewer entry in `content/browse.json`. Leave the reviewed `sequence` alone. The release builder slots the piece automatically. Check both a fresh visit and a return on a phone, including how the piece sits next to other work.
+- **Retiring from rotation** keeps the archive and published reader. Withdrawal from the site is separate. Remove the category and old sequence references when removing a work entirely.
+
+[Viewer ordering and tests](VIEWER.md#source-and-navigation) describe how a batch accumulates and how a returning reader catches up.
+
+Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The editorial baseline in `content/browse.json` stays fixed during routine releases.
 
 A plain request such as “Replace the top essay with Dear Seoul; keep Randall Flagg below” is enough. No code instructions are needed. [The source map](MAINTENANCE.md#where-to-make-changes) identifies the exact controls for another session.
 
@@ -89,7 +105,7 @@ Share the canonical live link only when the command confirms the deployment and 
 
 Choose the permanent home by what the reader does, not by whether the page contains code. An interactive cartoon whose main job is to tell a joke or story belongs in **Writing** ([A Life in Seasons](https://github.com/mobetter20/mobetter20.github.io/pull/273)). A game or tool whose main job is to be played or used belongs in **Building** ([Shelf Life](https://github.com/mobetter20/mobetter20.github.io/pull/274)). Archive filters describe the work; they are not a second home. Confirm placement if it isn't clear. A URL under Writing does not by itself add a piece to the Writing section index or the still-cartoon collection.
 
-Preview the canonical page and any requested viewer placement together. For a viewer placement, add the piece to the existing browsing sequence in `content/browse.json`; don't add interactive work to the still-image catalog just to make it show up. The viewer supplies the masthead and navigation, so hide duplicate site branding inside the embed while retaining the standalone page's own discreet way home. Prefer a still fallback when a cartoon needs interaction to reveal its full artwork.
+Preview the canonical page and any requested viewer placement together. For a viewer placement, add its entry under `entries` in `content/browse.json`; don't add interactive work to the still-image catalog just to make it show up. The viewer supplies the masthead and navigation, so hide duplicate site branding inside the embed while retaining the standalone page's own discreet way home. Prefer a still fallback when a cartoon needs interaction to reveal its full artwork.
 
 Run `python3 _scripts/piece.py check` before committing. It includes the [cold mobile opening check](MAINTENANCE.md#mobile-performance) for new and edited interactive pieces. Review the first drawing and first interaction in the phone viewer. Record the mobile results and explain any slow opening in the release PR.
 
@@ -98,7 +114,7 @@ Use the [maintainer checks for interactive work](MAINTENANCE.md#interactive-rele
 ## Fixed defaults for images
 
 - New cartoons get their own reader and a newest-first Writing entry. Date defaults to today in Asia/Seoul; confirm it if a preview spans days. Future publication dates are rejected.
-- New cartoons enter the archives and the Home viewer automatically. Same-date releases use catalog order (new additions first); undated cartoons come after dated work within the cartoon ordering.
+- New cartoons enter the archives and the viewing sequence automatically as Regular. Same-date releases use catalog order (new additions first); undated cartoons come after dated work within the cartoon ordering.
 - Every catalog cartoon is surfaced through Writing, the overview and native slides. The viewer swaps prepared slides in place and warms only neighbouring artwork. Swipe is an optional touch enhancement; native arrows must remain sufficient without JavaScript or when enhanced loading fails.
 - Preserve the complete image in lossless WebP with a clean filename, actual dimensions and pixel verification. The same batch check generates smaller screen copies automatically. Opening the art full size still uses the lossless original. Publish the intended artwork as supplied; the workflow does not add a byline to an unsigned image.
 - Hide external titles on readers, slides and the cartoon overview by default, even when a title adds context. Use `--show-title` only when Ajin explicitly requests a visible heading. Supplying a title alone does not opt in. Keep titles in Writing, URLs, sharing metadata and accessible headings; preserve separate captions. Never infer panel divisions from aspect ratio.

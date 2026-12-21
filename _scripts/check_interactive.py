@@ -21,8 +21,14 @@ CATALOG = 'content/browse.json'
 
 def selected(catalog, previous, files):
     """Ignore regenerated pagers and pure reordering. Watch each work's own directory."""
-    viewers = set(catalog['sequence'])
-    existing = set(previous['sequence'])
+    def active(data):
+        # New viewer-ready works join through their category, outside the baseline.
+        if "categories" not in data:
+            return set(data["sequence"])
+        return {s for s, item in data["entries"].items()
+                if data["categories"].get(s, "archive" if item.get("archive_viewer") else "regular") != "archive"}
+    viewers = active(catalog)
+    existing = active(previous)
     for slug, item in catalog['entries'].items():
         frame = item.get('frame')
         if not frame or not (slug in viewers or item.get('archive_viewer')):

@@ -22,6 +22,7 @@ from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
 import build_comedy
+import browse_order
 import cartoon_displays
 import image_pieces
 
@@ -175,7 +176,8 @@ def check() -> None:
         run([sys.executable, f'_scripts/{script}'])
     report = run([sys.executable, '-m', 'unittest', 'discover', '-s', '_scripts', '-p', 'test_*.py'])
     print(next((line for line in report.splitlines() if line.startswith('Ran ')), 'Tests passed'))
-    run(['node', '--test', '_scripts/test_cartoon_swipe.js', '_scripts/test_cartoon_navigation.js', '_scripts/test_analytics.js', '_scripts/test_share.js'])
+    run(['node', '--test', '_scripts/test_cartoon_swipe.js', '_scripts/test_cartoon_navigation.js', '_scripts/test_analytics.js', '_scripts/test_share.js',
+         '_scripts/test_browse_random.js', '_scripts/test_browse_visits.js'])
     run([sys.executable, '_scripts/build_sections.py', '--check'])
     run([sys.executable, '_scripts/build_browse.py', '--check'])
     run([sys.executable, '_scripts/build_root.py', '--check-home'])
@@ -246,6 +248,32 @@ def verify_live(routes: list[str], *, root: Path = ROOT, reader=fetch, cartoon_s
     return len(paths)
 
 
+def set_category(slug, role):
+    """Record one editorial choice. Leave the publication date and opener order alone."""
+    import build_browse
+    if role not in browse_order.CATEGORIES or slug == 'about':
+        raise ValueError('Expected a work and an editorial category')
+    path = ROOT / 'content/browse.json'
+    original = path.read_text()
+    saved = json.loads(original)
+    _, entries = build_browse.catalogue()
+    if slug not in entries:
+        raise ValueError(f'Unknown work: {slug}. Add the source first.')
+    item = entries[slug]
+    saved['categories'][slug] = role
+    # Keep a former prose reader address even when its preview was auto-generated.
+    if role == 'archive' and item.get('opening') and slug not in saved['entries']:
+        saved['entries'][slug] = {k: item[k] for k in ('title','kind','group','day','url')}
+        saved['entries'][slug]['archive_viewer'] = True
+    if role != 'archive' and not any(item.get(k) for k in ('frame','opening','art','clipping')) and not item['url'].startswith(('/writes/', '/wrote/')):
+        raise ValueError('Prepare this piece’s viewer opening before promoting it.')
+    saved['categories'] = dict(sorted(saved['categories'].items()))
+    if path.read_text() != original:
+        raise ValueError('Browse settings changed during preparation. Retry.')
+    path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + '\n')
+    print(f'{slug} — {role}. Run piece.py check to rebuild and validate.')
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     commands = result.add_subparsers(dest='mode', required=True)
@@ -260,6 +288,9 @@ def parser() -> argparse.ArgumentParser:
             command.add_argument('--caption', default='')
             command.add_argument('--show-title', action='store_true', help='show the external title only when Ajin explicitly requests it')
             command.add_argument('--mobile-panels', type=int, choices=[2])
+    edit = commands.add_parser('category', help='record a viewer category before the batch check')
+    edit.add_argument('slug')
+    edit.add_argument('role', choices=browse_order.CATEGORIES)
     commands.add_parser('check', help='rebuild and validate once for the entire batch')
     live = commands.add_parser('verify-live', help='read-only public page and asset checks')
     live.add_argument('routes', nargs='+')
@@ -271,11 +302,14 @@ def parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = parser().parse_args()
     try:
-        if args.mode in ('add', 'illustrate'):
+        if args.mode in ('add', 'illustrate', 'category'):
             branch = run(['git', 'branch', '--show-current']).strip()
             if not branch or branch in ('master', 'main'):
-                raise ValueError('prepare images on a feature branch, not the live checkout')
-            print(prepare(args))
+                raise ValueError('prepare changes on a feature branch, not the live checkout')
+            if args.mode == 'category':
+                set_category(args.slug, args.role)
+            else:
+                print(prepare(args))
         elif args.mode == 'check':
             check()
         else:

@@ -15,6 +15,13 @@ class MobileChecks(unittest.TestCase):
         self.assertEqual(list(perf.selected(catalog(), old, [])), ['story'])
         self.assertEqual(list(perf.selected(catalog('/new/'), catalog(), [])), ['story'])
 
+    def test_new_frames_outside_baseline_are_measured(self):
+        old = catalog()
+        new = catalog()
+        new['categories'] = {'extra':'deep'}
+        new['entries']['extra'] = {'frame':'/is/building/extra/'}
+        self.assertEqual(list(perf.selected(new, old, [])), ['extra'])
+
     def test_asset_only_change_with_fragment(self):
         data = catalog('/is/writing/story/#browse-view')
         self.assertEqual(list(perf.selected(data, data, ['is/writing/story/art/one.webp'])), ['story'])

@@ -27,11 +27,15 @@ class HomeBuildTest(unittest.TestCase):
                                   order=100, date="2026-12-08", excerpt="A thought.")
         with patch.object(build_essays, "load_posts", return_value=original + [fixture]):
             added = build_root.expected_root()
-        self.assertEqual(added, baseline)
+        self.assertIn('fixture-essay', added)
+        self.assertNotIn('fixture-essay', baseline)
+        self.assertNotIn('A <new> essay', added)
         with patch.object(build_essays, "load_posts", return_value=[]):
             without_essays = build_root.expected_root()
-        self.assertEqual(without_essays.split('<div class="reader-rail">')[0],
-                         baseline.split('<div class="reader-rail">')[0])
+        def home_art(doc):
+            return doc.split('<body', 1)[1].split('<div class="reader-rail">')[0]
+        self.assertEqual(home_art(without_essays), home_art(baseline))
+        self.assertEqual(home_art(added), home_art(baseline))
         self.assertIn('dear-seoul', baseline)
         self.assertNotIn('dear-seoul', without_essays)
         self.assertEqual(home_catalog.essay_choices([]), [])   # essays may all be retracted
@@ -71,12 +75,12 @@ class HomeBuildTest(unittest.TestCase):
                 with self.assertRaises(build_root.StatsError):
                     build_root.check_home()
 
-    def test_home_opens_with_the_latest_cartoon(self):
+    def test_home_opens_with_an_approved_opener(self):
         output = build_root.expected_root()
         self.assertIn('class="steady-reader"', output)
         sequence, entries = build_browse.catalogue()
         self.assertIn(f'data-slug="{sequence[0]}"', output)
-        self.assertEqual(entries[sequence[0]]["day"], max(e["day"] or "" for e in entries.values() if e.get("art")))
+        self.assertEqual(entries[sequence[0]]["category"], "opener")
         self.assertIn('href="/browse/archive.html" target="_self"', output)
         self.assertIn(f'href="{build_browse.route(sequence[1])}" target="_self" rel="next"', output)
         self.assertIn('Illustrations generated with AI.', output)
