@@ -7,106 +7,109 @@ import build_browse as browse
 
 
 class ViewingSequenceTest(unittest.TestCase):
-    def test_cartoons_use_dates_and_catalog_ties_instead_of_curated_rank(self):
-        curated = ['opener', 'essay', 'pinned-comic', 'game']
-        art = {slug: {'published_date': stamp} for slug, stamp in (
-            ('older', '2026-12-07'), ('newer', '2026-12-08'),
-            ('same-day', '2026-12-08'), ('undated', None),
-            ('opener', '2026-11-28'), ('pinned-comic', '2026-11-30'),
-        )}
-        entries = dict.fromkeys([*curated, *art, 'archive-only-essay'])
-        self.assertEqual(browse.viewing_sequence(curated, entries, art),
-                         ['newer', 'essay', 'same-day', 'game', 'older', 'pinned-comic', 'opener', 'undated'])
-        self.assertEqual(curated, ['opener', 'essay', 'pinned-comic', 'game'])
-
-    def test_home_uses_the_same_catalog_sequence_as_the_viewer(self):
+    def test_reviewed_membership_and_permalinks(self):
+        seq, entries = browse.catalogue()
         saved = json.loads((browse.ROOT / 'content/browse.json').read_text())
-        curated = saved['sequence']
+        self.assertEqual(set(saved['categories']) - set(entries), set(), "Unknown category ID")
+        self.assertEqual(set(seq), {s for s, p in entries.items() if p.get('category') != 'archive'})
+        self.assertEqual(len(seq), len(set(seq)))
+        self.assertEqual(entries[seq[0]]['category'], 'opener')
+        self.assertNotIn('about', saved['categories'])
+        self.assertIn('data-home-visit', browse.home())
+        self.assertIn('data-piece-id="' + seq[0] + '"', browse.home())
+        for slug in seq:
+            page = browse.pager(slug, seq, entries)
+            self.assertIn('rel="prev"', page)
+            self.assertIn(f'href="{browse.route(seq[(seq.index(slug)+1) % len(seq)])}" target="_self" rel="next"', page)
+            self.assertIn('data-random="' + ','.join(s for s in seq if s != slug) + '"', page)
+        for slug in ('the-open-house', 'farewell-to-the-fork',
+                     'new-finding-on-animal-intelligence-politician-can-t-perceive-time-beyond-term-limit'):
+            self.assertTrue(entries[slug]['archive_viewer'])
+            self.assertIn(f'href="{browse.route(slug)}"', browse.archive(seq, entries, 'All'))
+        for slug in ('who-is-mom-s-friend-s-son', 'book-a-romantic-trip-out-of-my-hair'):
+            self.assertNotIn(slug, seq)
+
+    def test_new_cartoon_and_prose_join_without_moving_the_first_four(self):
+        original, _ = browse.catalogue()
+        catalog = browse.image_pieces.load_catalog()
+        cartoon = dict(catalog['pieces'][0], slug='fresh-cartoon', published_date='2099-02-01')
+        article = dict(slug='fresh-article', title='A </script> test', date='2099-01-01',
+                       excerpt='Read <this> & that.', order=10000)
+        records = browse.build_writes.collect_items()
+        with patch.object(browse.image_pieces, 'load_catalog', return_value=dict(
+                catalog, pieces=[cartoon, *catalog['pieces']])), patch.object(
+                browse.build_writes, 'collect_items', return_value=[article, *records]):
+            seq, entries = browse.catalogue()
+            self.assertEqual(seq[:4], original[:4])
+            self.assertEqual((seq[4], seq[8]), ('fresh-cartoon', 'fresh-article'))
+            self.assertEqual(set(seq), set(original) | {'fresh-cartoon', 'fresh-article'})
+            self.assertEqual(entries['fresh-cartoon']['category'], 'regular')
+            self.assertNotIn('A </script> test', browse.home())
+            page = browse.article('fresh-article', entries['fresh-article'], seq, entries)
+            self.assertIn('Read &lt;this&gt; &amp; that.', page)
+            self.assertIn('href="/browse/read/fresh-article.html"', page)
+
+    def test_many_releases_and_withdrawals(self):
+        import browse_order as policy
+        current, items = browse.catalogue()
+        saved = {'sequence': current}
+        for n in (0, 1, 5, 10, 18, 55, 160):
+            extra = {f'future-{i}': dict(category=('regular','opener','deep','archive')[i%4],
+                                        day='2099-01-01', release_order=i) for i in range(n)}
+            seq, new = policy.first_visit(saved, items | extra)
+            self.assertEqual(seq[:4], current[:4])
+            self.assertEqual(seq.index(policy.PAIR[1])-seq.index(policy.PAIR[0]), 4)
+            i = seq.index(policy.INTRO[0])
+            self.assertEqual(tuple(seq[i:i+3]), policy.INTRO)
+            expected = {s for s in extra if extra[s]['category'] != 'archive'}
+            self.assertEqual(set(seq), set(current) | expected)
+            self.assertEqual(len(seq), len(set(seq)))
+            self.assertFalse(any(s in extra and extra[s]['category']=='deep' for s in seq[:10]))
+            self.assertEqual(set(new), expected)
+        del items[current[0]]
+        seq, _ = policy.first_visit(saved, items)
+        self.assertNotIn(current[0], seq)
+        self.assertEqual(items[seq[0]]['category'], 'opener')
+
+    def test_invalid_roles_and_unviewable_additions_are_rejected(self):
+        import browse_order as policy
+        with self.assertRaisesRegex(ValueError, 'category'):
+            policy.assign({'categories':{'x':'openner'}}, {'x':{}}, {})
+        with self.assertRaisesRegex(ValueError, 'opening'):
+            policy.assign({'categories':{}}, {'x':{}}, {})
+
+    def test_ten_mixed_releases_from_the_publishing_catalogue(self):
+        import browse_order as policy
         sequence, entries = browse.catalogue()
-        self.assertEqual([slug for slug in sequence if not entries[slug].get('art')],
-                         [slug for slug in curated if slug in entries and not entries[slug].get('art')])
-        ordinary = [slug for slug in sequence if entries[slug].get('art')
-                    and slug not in saved.get('cartoon_followups', {})]
-        for left, right in saved.get('cartoon_swaps', []):
-            if left in ordinary[1:] and right in ordinary[1:]:
-                i, j = ordinary.index(left), ordinary.index(right)
-                ordinary[i], ordinary[j] = ordinary[j], ordinary[i]
-        ordinary_dates = [entries[slug]['day'] or "" for slug in ordinary]
-        self.assertEqual(ordinary_dates, sorted(ordinary_dates, reverse=True))
-        self.assertEqual(set(sequence) & {s for s, e in entries.items() if e.get('art')},
-                         {s for s, e in entries.items() if e.get('art')})
-        self.assertEqual(len(sequence), len(set(sequence)))
-        with patch.object(browse, 'article', return_value='Opening piece') as article:
-            self.assertEqual(browse.home(), 'Opening piece')
-        article.assert_called_once_with(sequence[0], entries[sequence[0]], sequence, entries,
-                                        home=True, share_image=entries["the-other-bird"]["art"]["image"])
-        pager = browse.pager(sequence[0], sequence, entries)
-        self.assertIn(f'href="{browse.route(sequence[1])}" target="_self" rel="next"', pager)
-        self.assertIn(f'data-random="{",".join(sequence[1:])}"', pager)
-        self.assertIn(f'rel="prev" data-piece-action="piece_previous" aria-label="Previous, {browse.h(entries[sequence[-1]]["title"])}"', pager)
-
-    def test_synthetic_future_cartoon_is_reachable_without_editing_curated_source(self):
-        sequence, entries = browse.catalogue()
-        art = {s: e['art'] for s, e in entries.items() if e.get('art')}
-        saved = json.loads((browse.ROOT / 'content/browse.json').read_text())
-        curated = saved['sequence']
-        future = 'unpublished-test-fixture'
-        art[future] = {'published_date': '2099-01-01'}
-        entries[future] = {'title': 'Fixture'}
-        added = browse.viewing_sequence(curated, entries, art, saved.get("cartoon_followups"),
-                                        cartoon_swaps=saved['cartoon_swaps'], spread_after=saved['spread_after'])
-        self.assertEqual(added[0], future)
-        self.assertEqual(set(added), set(sequence) | {future})
-        self.assertEqual([slug for slug in added if slug in art][:2], [future, sequence[0]])
-        self.assertEqual([slug for slug in added if slug not in art],
-                         [slug for slug in sequence if slug not in art])
-        for index, slug in enumerate(added):
-            pager = browse.pager(slug, added, entries)
-            prev_slug, next_slug = added[index - 1], added[(index + 1) % len(added)]
-            self.assertIn(f'href="{browse.route(prev_slug)}" target="_self" rel="prev"', pager)
-            self.assertIn(f'href="{browse.route(next_slug)}" target="_self" rel="next"', pager)
-
-    def test_better_judgment_gap_survives_future_cartoons(self):
-        saved = json.loads((browse.ROOT / 'content/browse.json').read_text())
-        original, entries = browse.catalogue()
-        art = {slug: entry['art'] for slug, entry in entries.items() if entry.get('art')}
-        lead, follower = 'against-my-better-judgment', 'without-my-better-judgment'
-        options = dict(cartoon_swaps=saved['cartoon_swaps'], spread_after=saved['spread_after'])
-        for added in (0, 1, 5, 10, 18):
-            with self.subTest(added=added):
-                extra = {f'future-{i}': {'published_date': '2099-01-01'} for i in range(added)}
-                complete_art = {**extra, **art}
-                complete_entries = entries | {slug: {'title': slug} for slug in extra}
-                seq = browse.viewing_sequence(saved['sequence'], complete_entries, complete_art,
-                                               saved['cartoon_followups'], **options)
-                ordinary = browse.viewing_sequence(saved['sequence'], complete_entries,
-                                                    {k: v for k, v in complete_art.items() if k != follower}, **options)
-                self.assertEqual([slug for slug in seq if slug != follower], ordinary)
-                self.assertEqual(seq.index(follower) - seq.index(lead), 4)
-                self.assertEqual(set(seq), set(original) | set(extra))
-                self.assertIn(follower, browse.pager(lead, seq, complete_entries).split('data-random="')[1].split('"')[0].split(','))
-        for removed, surviving in ((lead, follower), (follower, lead)):
-            self.assertIn(surviving, browse.viewing_sequence(
-                saved['sequence'], entries, {k: v for k, v in art.items() if k != removed},
-                saved['cartoon_followups']))
-
-    def test_spread_preserves_opening_and_places_extras_between_other_work(self):
-        slots = ['a', 'story', 'b', 'about', 'bird', 'game', 'essay', 'c', 'end']
-        art = {s: {'published_date': None} for s in 'abcde'}
-        entries = dict.fromkeys([*slots, *art])
-        order = browse.viewing_sequence(slots, entries, art, spread_after='bird',
-                                        cartoon_swaps=[('b', 'c')])
-        self.assertEqual(order, ['a', 'story', 'c', 'about', 'bird', 'b', 'game', 'd', 'essay', 'e', 'end'])
-        # Missing or withdrawn swap partners must never hide a cartoon or replace Home.
-        plain = browse.viewing_sequence(slots, entries, art, spread_after='bird')
-        for pair in [('b', 'withdrawn'), ('a', 'b')]:
-            self.assertEqual(browse.viewing_sequence(slots, entries, art, spread_after='bird',
-                                                      cartoon_swaps=[pair]), plain)
-
-    def test_withdrawn_former_opener_and_empty_art_catalog(self):
-        self.assertEqual(browse.viewing_sequence(['removed', 'essay'], {'essay': {}}, {}), ['essay'])
-        self.assertEqual(browse.viewing_sequence(['removed', 'essay'], {'essay': {}, 'new': {}},
-                                                {'new': {'published_date': None}}), ['new', 'essay'])
+        saved = json.loads((browse.ROOT / "content/browse.json").read_text())
+        # Test a new publishing run against the current catalogue as its starting point.
+        saved["sequence"] = sequence
+        batch = ["regular", "regular", "deep", "opener", "archive",
+                 "deep", "regular", "regular", "opener", "regular"]
+        records = {}
+        for n, role in enumerate(batch, 1):
+            slug = f"example-{n}"
+            if role != "regular":
+                saved["categories"][slug] = role
+            item = dict(title=slug, day=f'2099-01-{n:02d}', url=f'/example/{slug}/')
+            if n in (1, 4, 9):
+                item["art"] = {"slug": slug}
+            elif n in (5, 7):
+                records[slug] = "Words"
+            else:
+                item["frame"] = item["url"]
+            entries[slug] = item
+        policy.assign(saved, entries, records)
+        order, releases = policy.first_visit(saved, entries)
+        self.assertEqual(order[:4], sequence[:4])
+        self.assertEqual((order[4], order[8]), ("example-10", "example-9"))
+        self.assertEqual(releases, [f"example-{n}" for n in range(10, 0, -1) if n != 5])
+        self.assertEqual(len(order), len(sequence)+9)
+        self.assertNotIn("example-5", order)
+        self.assertEqual(entries["example-5"]["category"], "archive")
+        self.assertIn("Continue reading", entries["example-7"]["opening"])
+        self.assertIn("example-6", order[10:])
+        self.assertIn("example-3", order[10:])
 
     def test_about_appears_once_in_viewer_and_stays_out_of_masthead(self):
         sequence, entries = browse.catalogue()
