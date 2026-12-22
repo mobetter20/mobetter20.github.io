@@ -131,9 +131,16 @@ test('piece events are allowlisted and keyed consistently, not extra page views'
 
 test('swipes stay separate from taps and respect owner exclusion', () => {
   const r = run({piece: {pieceId:'thin-walls', pieceFormat:'cartoon', pieceSurface:'home'}});
-  const names = ['piece_swipe_next', 'piece_swipe_previous'];
+  const names = ['piece_swipe_next', 'piece_swipe_previous',
+                 'piece_swipe_up_no_scroll', 'piece_swipe_down_no_scroll'];
+  r.window.ajinPieceEvent('piece_swipe_up_no_scroll', 'inactive-piece');
   for (const name of names) r.window.ajinPieceEvent(name);
   r.store.setItem('_notrack', '1');
   for (const name of names) r.window.ajinPieceEvent(name);
-  assert.deepEqual(Array.from(r.window.dataLayer).slice(2).map(call => call[1]), names);
+  const events = Array.from(r.window.dataLayer).slice(2);
+  assert.deepEqual(events.map(call => call[1]), names);
+  for (const event of events) {
+    assert.deepEqual({...event[2]}, {piece_id:'thin-walls', piece_format:'cartoon',
+                                     piece_surface:'home', transport_type:'beacon'});
+  }
 });

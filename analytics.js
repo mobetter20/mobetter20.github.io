@@ -67,7 +67,8 @@
   if (window.self === window.top) {
     var allowed = new Set(['piece_view',
       'piece_share_request', 'piece_copy_link', 'piece_previous', 'piece_random',
-      'piece_next', 'piece_swipe_next', 'piece_swipe_previous', 'piece_continue_reading']);
+      'piece_next', 'piece_swipe_next', 'piece_swipe_previous', 'piece_continue_reading',
+      'piece_swipe_up_no_scroll', 'piece_swipe_down_no_scroll']);
     window.ajinPieceEvent = function (name, expectedId) {
       if (!allowed.has(name)) return;
       try { if (localStorage.getItem('_notrack')) return; } catch (_) { return; }
