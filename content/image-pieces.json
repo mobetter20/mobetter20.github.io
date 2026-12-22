@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "floaters",
+      "title": "Floaters",
+      "published_date": "2026-12-22",
+      "image": "/assets/paper/pieces/floaters.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "“Do eye floaters ever settle?” Translucent squiggles drift against a blue sky. In close-up, two little floaters hold a clothesline between them. One cradles a potted plant while the other silently hangs the washing, then looks up, peg in hand. “We thought we would by thirty.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "compound-regret",
       "title": "Compound Regret",
       "published_date": "2026-12-17",
