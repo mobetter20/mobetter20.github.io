@@ -9,6 +9,20 @@ html:has(> body.turning) { overflow: hidden; }
 .turning .turn-cover {
   position: absolute; inset: 0; z-index: 1; touch-action: pan-y pinch-zoom;
   display: grid; place-content: center; text-align: center; padding: 1rem;
-  background: var(--paper); color: var(--soft); font: italic 22px/1.35 var(--type);
+  background: var(--paper); color: var(--soft);
 }
 .turning .turn-cover[hidden] { display: none; }
+/* Start the delay on arrival, even if the neighbour has been waiting offscreen. */
+.turning > .surface:not([inert]) > .turn-cover:empty::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%;
+  background: currentColor; box-shadow: -9px 0, 9px 0;
+  opacity: 0; animation: turn-wait 180ms ease-out 600ms forwards;
+}
+@keyframes turn-wait { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .turning > .surface:not([inert]) > .turn-cover:empty::before { animation-duration: 0s; }
+}
+.turning .turn-cover button {
+  background: none; border: 0; color: var(--ink); cursor: pointer; min-height: 44px;
+  font: 18px/1.3 var(--type); text-decoration: underline; text-underline-offset: .17em;
+}

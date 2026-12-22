@@ -141,6 +141,31 @@ def run(browser, origin, full=False, slow=False, targets=()):
         assert vertical_events() == still, vertical_events()
         check(seq[0])
         print('PASS vertical edge swipes, scroll to bottom, short and diagonal drags, reserved areas',flush=True)
+        # Inspect the transition itself. READY intentionally waits until any
+        # placeholder has disappeared, so it cannot catch a title flashing.
+        for id, path in [('maternal-override', '/assets/paper/cartoon-display/maternal-override/*'),
+                         ('unobstructed-views', '/is/writing/unobstructed-views/')]:
+            if id not in seq:
+                continue
+            held = []
+            page.route(origin+path, lambda route: held.append(route), times=1)
+            open_at(seq[seq.index(id)-1])
+            swipe(cdp)
+            cover = page.locator(ACTIVE+' .turn-cover')
+            cover.wait_for(state='visible')
+            assert cover.evaluate('c=>c.parentElement.dataset.turn') == id
+            assert cover.text_content() == ''
+            page.wait_for_timeout(850)
+            assert cover.is_visible() and cover.text_content() == ''
+            assert len(held) == 1, (id,held)
+            if id == 'maternal-override':
+                held[0].abort()
+                cover.get_by_role('button',name='Try again').tap()
+            else:
+                held[0].continue_()
+            check(id)
+            assert page.evaluate("views.filter(e=>e[0]==='piece_view').length") == 2
+            print('PASS delayed opening without a title flash',id,flush=True)
         for id in targets:
             if id in seq:
                 open_at(seq[seq.index(id)-1])

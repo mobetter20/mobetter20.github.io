@@ -70,6 +70,25 @@
     }
   }
 
+  // Retry just this opening. The visitor already turned to it, so keep
+  // both neighbours, the history entry and the recorded view intact.
+  function offerRetry({id, cover}) {
+    if (cover.hidden || !cover.isConnected || cover.firstChild) return;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', () => {
+      if (current !== id) return;
+      discard(slots.get(id));
+      const fresh = mount(id,0);
+      focusSlot(fresh,true);
+      attach(fresh);
+      fresh.node.focus({preventScroll:true});
+    });
+    cover.removeAttribute('aria-hidden');
+    cover.append(retry);
+  }
+
   function attach(slot) {
     const {frame, node, cover} = slot;
     if (!frame || frame.isConnected) return;
@@ -80,6 +99,10 @@
       const doc = frame.contentDocument;
       if (!doc?.head || !doc.body || doc.URL === 'about:blank') return false;
       if (!bound.has(doc)) {
+        if (doc.defaultView.performance.getEntriesByType('navigation')[0]?.responseStatus >= 400) {
+          offerRetry(slot);
+          return true;
+        }
         const style = doc.createElement('style');
         style.textContent = 'html[data-viewer-paused] * {animation-play-state:paused!important}';
         doc.head.append(style);
@@ -93,11 +116,17 @@
           !doc.querySelector('#ajin-e12-view[aria-busy]')) cover.hidden = true;
       return doc.readyState === 'complete' && cover.hidden;
     };
-    frame.addEventListener('load', connect);
+    frame.addEventListener('load', () => {
+      if (!frame.contentDocument) offerRetry(slot);
+      else connect();
+    });
     const started = performance.now();
     const watch = () => {
-      if (!node.isConnected || connect()) return;
-      if (performance.now() - started > 10000) { cover.hidden = true; return; }
+      if (!node.isConnected || cover.firstChild || connect()) return;
+      // A slow connection alone isn't an error. Keep waiting for the
+      // load event, but let an existing document show if its own signal stalls.
+      if (performance.now() - started > 10000 && frame.contentDocument?.body &&
+          frame.contentDocument.URL !== 'about:blank') { cover.hidden = true; return; }
       slot.timer = setTimeout(watch,48);
     };
     watch();
@@ -116,7 +145,8 @@
     const image = node.querySelector('.drawing img.whole');
     const cover = document.createElement('div');
     cover.className = 'turn-cover';
-    cover.textContent = piece.title;
+    // A title on the paper looks like the piece itself. Keep it in
+    // the accessible labels and the status announcement only.
     cover.setAttribute('aria-hidden','true');
     cover.hidden = true;
     const slot = {id,node,frame,cover,side};
@@ -134,7 +164,7 @@
         image.fetchPriority = side ? 'low' : 'high';
         const ready = () => { cover.hidden = true; };
         image.addEventListener('load',ready,{once:true});
-        image.addEventListener('error',ready,{once:true});
+        image.addEventListener('error',() => offerRetry(slot),{once:true});
       }
       rail.before(node);
       node.dispatchEvent(new Event('ajin:mount', {bubbles:true}));
