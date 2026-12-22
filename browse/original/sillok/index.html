@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sillok</title>
+<noscript><style>.turn-cover{display:none!important}</style></noscript>
+<link rel="preconnect" href="https://sillok.ajin.im">
+<link rel="stylesheet" href="/assets/browse/turns.css">
+<style>
+  html,body,iframe{display:block;width:100%;height:100%;margin:0;border:0}
+  body{background:#fffefa;color:#282522;overflow:hidden}
+  .turn-cover{--paper:#fffefa;--soft:#605b54}
+  .turn-cover a{color:inherit;padding:12px;font:18px Georgia,serif;text-underline-offset:4px}
+</style>
+</head>
+<body class="turning">
+<main class="surface">
+  <div class="turn-cover" aria-hidden="true"></div>
+</main>
+<noscript><a href="https://sillok.ajin.im/" target="_blank" rel="noopener noreferrer">Open Sillok ↗</a></noscript>
+<script>
+(() => {
+  'use strict';
+  // Keep this local boundary for the viewer. The child owns all content,
+  // dates and bookmarks, and ships with the standalone site's release.
+  const origin = 'https://sillok.ajin.im';
+  const child = document.createElement('iframe');
+  child.title = 'Sillok · 조선왕조실록';
+  child.allow = 'web-share; clipboard-write';
+  child.referrerPolicy = 'no-referrer';
+  const cover = document.querySelector('.turn-cover');
+  const fallback = setTimeout(() => {
+    const link = document.createElement('a');
+    link.textContent = 'Open Sillok ↗';
+    link.href = origin + '/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    cover.removeAttribute('aria-hidden');
+    cover.append(link);
+  }, 12000);
+
+  // Forward the horizontal gesture to the same recognizer as other works.
+  // No native control events, story text or bookmark state cross origins.
+  const types = {start:'touchstart',move:'touchmove',end:'touchend',cancel:'touchcancel'};
+  const actions = new Set(['piece_share_request','piece_copy_link','piece_continue_reading']);
+  let active = false;
+  addEventListener('message', event => {
+    const data = event.data;
+    if (event.origin !== origin || event.source !== child.contentWindow ||
+        data?.channel !== 'sillok-day-v1') return;
+    if (data.kind === 'ready') {
+      clearTimeout(fallback);
+      cover.hidden = true;
+      cover.replaceChildren();
+      return;
+    }
+    const host = window.frameElement;
+    if (!host?.hasAttribute('data-browse-embed') || host.closest('[inert]')) return;
+    if (data.kind === 'action') {
+      if (actions.has(data.name)) parent.ajinPieceEvent?.(data.name,'sillok');
+      return;
+    }
+    if (!Object.hasOwn(types,data.kind) || (data.kind !== 'start' && !active)) return;
+    const {dx=0,dy=0,time=0} = data;
+    if (![dx,dy,time].every(Number.isFinite)) return;
+    active = data.kind === 'start' || data.kind === 'move';
+    const point = {screenX:dx,screenY:dy,clientX:innerWidth/2};
+    const touch = new Event(types[data.kind], {bubbles:true,cancelable:true});
+    Object.defineProperties(touch, {
+      touches:{value:active?[point]:[]},changedTouches:{value:[point]},timeStamp:{value:time}
+    });
+    document.body.dispatchEvent(touch);
+  });
+  child.src = origin + '/day.html';
+  document.body.append(child);
+})();
+</script>
+</body>
+</html>

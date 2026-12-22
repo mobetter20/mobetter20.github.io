@@ -212,7 +212,8 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
             surface = long_opening(slug, item, frame, actions)
         else:
             fallback = '<noscript>' + link(item["url"], "Open the original") + '</noscript>'
-            inline_footer = slug in IN_CONTENT
+            # Sillok owns its Share control at the end of the selected day.
+            inline_footer = slug in IN_CONTENT or slug == "sillok"
             extra = '' if inline_footer else ' interactive-with-footer'
             focus = '' if inline_footer else ' tabindex="0"'
             end = '' if inline_footer else actions
@@ -237,7 +238,7 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
                    f'{content}</article>{tail}</div></main>')
     body = ('<div class="reader-head">' + header("piece" if native and not item.get("entrance_card") else "main") + '</div>'
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
-    preview = item.get("long") or "Continue reading" in item.get("opening", "")
+    preview = slug == "sillok" or item.get("long") or "Continue reading" in item.get("opening", "")
     surface_name = "home" if home else ("preview" if preview else "viewer")
     attrs = engagement.attributes(slug, item["kind"], surface_name)
     return shell("ajin.im" if home else item["title"] + " · ajin.im", body,

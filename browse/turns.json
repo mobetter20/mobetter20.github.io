@@ -12,6 +12,7 @@
   "intellectual-constipation",
   "breakfast-reading",
   "personal-boundaries",
+  "sillok",
   "of-my-own-making",
   "a-long-way-back",
   "i-know-mum",
@@ -216,6 +217,14 @@
    "format": "interactive-cartoon",
    "surface": "viewer",
    "warm": true
+  },
+  "sillok": {
+   "title": "Sillok",
+   "url": "/browse/sillok.html",
+   "html": "<main class=\"surface interactive\" aria-label=\"Sillok\"><iframe id=\"piece\" name=\"original\" data-browse-embed title=\"Sillok\" src=\"/browse/original/sillok/\" referrerpolicy=\"no-referrer\" allow=\"web-share; clipboard-write\"></iframe><noscript><a href=\"https://sillok.ajin.im/\" target=\"_self\">Open the original</a></noscript></main>",
+   "format": "interactive",
+   "surface": "preview",
+   "warm": false
   },
   "of-my-own-making": {
    "title": "Of My Own Making",
