@@ -186,7 +186,9 @@ def run(browser, origin, full=False, slow=False, targets=()):
             i = seq.index('sillok')
             open_at(seq[i-1])
             step('sillok')
-            bridge = page.frame(name='original')
+            # The previous interactive frame may still be mounted under the same name.
+            bridge = page.locator(ACTIVE + ' iframe#piece').element_handle().content_frame()
+            assert bridge and bridge.url == origin + '/browse/original/sillok/', bridge
             bridge.wait_for_selector('.turn-cover[hidden]', state='attached')
             child = next(f for f in bridge.child_frames if f.url == daily)
             child.evaluate('drag(-20)')
