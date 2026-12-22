@@ -196,6 +196,12 @@ def run(browser, origin, full=False, slow=False, targets=()):
             check(seq[(i+1)%len(seq)])
             click('[rel=prev]')
             check('sillok')
+            # The active ID changes at the start of the turn. A drag in the
+            # returning frame is only possible once it has slid into view.
+            page.wait_for_function("""() => {
+              const box = document.querySelector('#piece').getBoundingClientRect();
+              return Math.abs(box.left + box.width/2 - innerWidth/2) < 1;
+            }""")
             child.evaluate('drag(155)')
             check(seq[i-1])
             page.unroute(daily, mock_day)
