@@ -419,7 +419,8 @@
     "wife-evolves-into-a-scarier-pokemon": "deep",
     "winter-flowers": "opener",
     "wireless-charging": "opener",
-    "without-my-better-judgment": "regular"
+    "without-my-better-judgment": "regular",
+    "sillok": "deep"
   },
   "entries": {
     "unobstructed-views": {
@@ -2022,6 +2023,15 @@
       "url": "/is/writing/secondnest/#egret-49",
       "frame": "/is/writing/secondnest/?profile=egret-49",
       "collection": "secondnest"
+    },
+    "sillok": {
+      "title": "Sillok",
+      "group": "Interactive",
+      "kind": "Interactive",
+      "day": "2026-12-22",
+      "url": "https://sillok.ajin.im/",
+      "frame": "/browse/original/sillok/",
+      "share_description": "People glimpsed in nearly five centuries of Korea’s royal annals."
     }
   }
 }

@@ -25,6 +25,22 @@ class ViewingSequenceTest(unittest.TestCase):
                     self.assertIn('data-browse-embed', piece['html'])
                     self.assertNotIn(slug, ('idle-mode', 'little-moon'))
 
+    def test_sillok_day_has_one_canonical_reader(self):
+        sequence, entries = browse.catalogue()
+        item = entries["sillok"]
+        self.assertEqual(item["url"], "https://sillok.ajin.im/")
+        self.assertEqual(item["frame"], "/browse/original/sillok/")
+        page = browse.article("sillok", item, sequence, entries)
+        self.assertNotIn("opening-actions", page)
+        self.assertNotIn("interactive-with-footer", page)
+        self.assertNotIn("piece-share piece-engagement", page)
+        source = browse.ROOT / item["frame"].lstrip("/")
+        bridge = (source / "index.html").read_text()
+        self.assertIn("https://sillok.ajin.im", bridge)
+        self.assertIn("/day.html", bridge)
+        self.assertFalse(list(source.glob("edition.*")))
+        self.assertFalse(list(source.glob("records-*")))
+
     def test_reviewed_membership_and_permalinks(self):
         seq, entries = browse.catalogue()
         saved = json.loads((browse.ROOT / 'content/browse.json').read_text())

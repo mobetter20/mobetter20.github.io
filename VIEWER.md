@@ -82,6 +82,14 @@ For a new embed, try the piece in the viewer. If its main content fits one scree
 - `assets/browse/reader.css` keeps long openings at one screen height. One 44px row above the rail holds the destination on the left and Share on the right. Share uses the individual viewer URL. The local full reader gives the work the window width below a 44px return bar. The work itself can scroll.
 - `assets/browse/embedded-navigation.js` sets `data-browse-opening` on the inner document of the viewer iframe (ID `piece`). It hides duplicate home signatures in that document. The full reader and standalone documents retain their way home. The ten light-ground adjustments apply to openings only. Shelf Life keeps the contrast between its table and answer cards. Felt Time keeps its dark mode. The Department Store keeps its cream artwork and a directory that fits the shared floor slot.
 
+### Sillok
+
+The [viewer piece](https://ajin.im/browse/sillok.html) embeds [the day view](https://sillok.ajin.im/day.html). The private Sillok Pages build makes this view and the standalone feed together. They load the same edition files and reader and use the same origin for Saved. Change stories, dates, labels, presentation and reader behaviour in that build. Keep the generated day.html in every release to mobetter20/sillok. No second export into this repository is needed.
+
+The ajin.im frame at `/browse/original/sillok/` handles the viewer connection. Only the embedded Sillok window on its exact origin may announce readiness, relay horizontal gestures or report the three permitted actions. Vertical scrolling, dates, source panels and bookmarks belong to Sillok. The end of the reading day contains Continue and Share. An empty date keeps its notice and shows the preceding populated date under its own heading. Continue opens the following unread date in feed order.
+
+For a release check, compare the versioned assets on the Sillok homepage and day.html. Test a first visit, opening a source, the link after the last story, and a date with no selection. Verify a cancelled drag and a turn in both directions inside the reader. Local PR tests block external requests, so their size and timing measurements cover only the viewer shell. Check the hosted reader separately.
+
 ## Checking a change
 
 Run the publication checks in [AGENTS.md](AGENTS.md). The renderer tests cover route membership, destinations, reader sources and malformed catalog data. The maintenance guide describes [browser analytics isolation](MAINTENANCE.md#analytics-and-test-traffic).

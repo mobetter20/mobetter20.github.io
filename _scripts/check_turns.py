@@ -166,6 +166,40 @@ def run(browser, origin, full=False, slow=False, targets=()):
             check(id)
             assert page.evaluate("views.filter(e=>e[0]==='piece_view').length") == 2
             print('PASS delayed opening without a title flash',id,flush=True)
+        if full and 'sillok' in seq:
+            # Exercise the viewer side of the origin boundary without a network
+            # request or a second copy of the Sillok reader in this repository.
+            daily = 'https://sillok.ajin.im/day.html'
+            def mock_day(route):
+                route.fulfill(content_type='text/html', body="""<!doctype html><body>
+                  <script>
+                  const send = (kind, extra = {}) => parent.postMessage(
+                    {channel:'sillok-day-v1', kind, ...extra}, '*');
+                  send('ready');
+                  function drag(dx) {
+                    send('start', {time: 0});
+                    send('move', {time: 100, dx, dy: 0});
+                    send('end', {time: 180});
+                  }
+                  </script></body>""")
+            page.route(daily, mock_day)
+            i = seq.index('sillok')
+            open_at(seq[i-1])
+            step('sillok')
+            bridge = page.frame(name='original')
+            bridge.wait_for_selector('.turn-cover[hidden]', state='attached')
+            child = next(f for f in bridge.child_frames if f.url == daily)
+            child.evaluate('drag(-20)')
+            page.wait_for_timeout(310)
+            check('sillok')
+            child.evaluate('drag(-155)')
+            check(seq[(i+1)%len(seq)])
+            click('[rel=prev]')
+            check('sillok')
+            child.evaluate('drag(155)')
+            check(seq[i-1])
+            page.unroute(daily, mock_day)
+            print('PASS Sillok viewer bridge, short drag and both directions',flush=True)
         for id in targets:
             if id in seq:
                 open_at(seq[seq.index(id)-1])
