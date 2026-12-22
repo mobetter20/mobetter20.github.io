@@ -117,6 +117,8 @@ Run `python3 _scripts/piece.py check` before committing. It includes the [cold m
 
 Use the [maintainer checks for interactive work](MAINTENANCE.md#interactive-release-checks) and the [manual release steps](#manual-exception-path) after approval. Do not run the cartoon app or drop anything into the prose release folder to test this path.
 
+For Sillok, use the [shared reader release](VIEWER.md#sillok). The one-day opening updates with the standalone Sillok Pages build. Keep a single catalogue entry and leave the manuscript and reader assets in the Sillok project.
+
 ## Fixed defaults for images
 
 - New cartoons get their own reader and a newest-first Writing entry. Date defaults to today in Asia/Seoul; confirm it if a preview spans days. Future publication dates are rejected.
