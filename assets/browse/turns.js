@@ -10,7 +10,7 @@
   const pageWidth = () => document.documentElement.clientWidth;
   const homeTitle = document.title;
   const bound = new WeakSet();
-  let current = initial, drag = null, cleanup, serial = 0, ready = false;
+  let current = initial, drag = null, vertical = null, cleanup, serial = 0, ready = false;
   // The initial page is usable while catalogue data is in flight. If that
   // request fails, even touch turns can use the ordinary document links.
   bindDrag(document);
@@ -235,7 +235,7 @@
         if (slot.id !== current && slot.id !== id && Math.abs(slot.side) > 1) discard(slot);
       }
     }
-    drag = null;
+    drag = vertical = null;
     const side = id === offset(current,-1) ? -1 : 1;
     for (const slot of slots.values()) {
       if (slot.id !== current && slot.id !== id && slot.side === side) discard(slot);
@@ -269,28 +269,72 @@
     drag = null;
   }
 
+  // Observe only. A finger moving up needs room BELOW the reading position.
+  // Check every scroller, including the outer sheet around a same-origin frame.
+  function edges(target) {
+    let top = true, bottom = true;
+    for (let el = target; el; el = el.parentElement || el.ownerDocument.defaultView.frameElement) {
+      const room = el.scrollHeight - el.clientHeight;
+      if (room <= 1) continue;
+      const doc = el.ownerDocument;
+      if (el !== doc.scrollingElement && !/auto|scroll/.test(doc.defaultView.getComputedStyle(el).overflowY)) continue;
+      if (el.scrollTop > 1) top = false;
+      if (el.scrollTop < room - 1) bottom = false;
+    }
+    return {top, bottom};
+  }
+
+  function observeStart(target, start) {
+    if (!window.ajinPieceEvent || document.hidden ||
+        target.closest('button,[role=button],a:not(.enlarge),canvas,summary,.turn-cover,[inert]')) return null;
+    const host = target.ownerDocument.defaultView.frameElement || target;
+    if (!host.closest('main.surface:not([inert])')) return null;
+    return {...start, target, id:current, ...edges(target)};
+  }
+
+  function observeEnd(e, start) {
+    if (e.defaultPrevented || e.touches.length || e.changedTouches.length !== 1 ||
+        e.target !== start.target || !e.target.isConnected || current !== start.id ||
+        document.hidden || e.timeStamp - start.time > 700) return;
+    const t = e.changedTouches[0];
+    const dy = t.screenY - start.y;
+    if (Math.abs(dy) < 60 || Math.abs(dy) < 2 * Math.abs(t.screenX - start.x)) return;
+    const edge = dy < 0 ? 'bottom' : 'top';
+    if (!start[edge] || !edges(e.target)[edge]) return;
+    window.ajinPieceEvent?.(dy < 0 ? 'piece_swipe_up_no_scroll' : 'piece_swipe_down_no_scroll', start.id);
+  }
+
   function bindDrag(doc) {
     if (bound.has(doc)) return;
     bound.add(doc);
     let blocked = 0;
     const reading = () => window.visualViewport?.scale > 1 || !doc.getSelection()?.isCollapsed;
+    // Native scrolling can continue after the horizontal recognizer lets go.
+    doc.addEventListener('scroll', () => { vertical = null; }, {capture:true, passive:true});
     doc.addEventListener('touchstart', e => {
       cancel();
+      vertical = null;
       blocked = 0;
       if (e.touches.length !== 1 || reading() || e.defaultPrevented || reserved(e.target)) return;
       const t = e.touches[0];
       const x = t.clientX + (doc.defaultView.frameElement?.getBoundingClientRect().left || 0);
       if (x <= 21 || x >= pageWidth()-21) return;
       drag = {x:t.screenX,y:t.screenY,time:e.timeStamp,dx:0};
+      vertical = observeStart(e.target, drag);
     }, {passive:true});
     doc.addEventListener('touchmove', e => {
+      if (!drag && !vertical) return;
+      if (e.touches.length !== 1 || e.defaultPrevented || reading()) {
+        vertical = null;
+        return cancel();
+      }
       if (!drag) return;
-      if (e.touches.length !== 1 || e.defaultPrevented || reading()) return cancel();
       const t = e.touches[0];
       const dx = t.screenX - drag.x, dy = t.screenY - drag.y;
       if (!drag.moving) {
         if (Math.abs(dy) > 8 && Math.abs(dy)*1.35 > Math.abs(dx)) return cancel();
         if (Math.abs(dx) < 8 || Math.abs(dx) < 1.45*Math.abs(dy)) return;
+        vertical = null;
         if (ready) finish();
         drag.moving = true;
       }
@@ -301,8 +345,10 @@
       mount(offset(current,side),side);
       if (!reduced.matches) move(drag.dx);
     }, {passive:false});
-    doc.addEventListener('touchcancel',cancel);
+    doc.addEventListener('touchcancel', () => { vertical = null; cancel(); });
     doc.addEventListener('touchend', e => {
+      if (vertical && !reading()) observeEnd(e, vertical);
+      vertical = null;
       const start = drag;
       drag = null;
       if (!start?.moving) return;
@@ -339,9 +385,12 @@
   });
   let width = pageWidth();
   window.addEventListener('resize',() => {
-    if (width !== pageWidth()) { width=pageWidth(); drag=null; finish(); }
+    if (width !== pageWidth()) { width=pageWidth(); drag=vertical=null; finish(); }
   });
-  document.addEventListener('visibilitychange',() => { if (!document.hidden && !drag) finish(); });
+  document.addEventListener('visibilitychange',() => {
+    vertical = null;
+    if (!document.hidden && !drag) finish();
+  });
   document.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey ||
         !['ArrowLeft','ArrowRight'].includes(e.key) || reserved(e.target)) return;

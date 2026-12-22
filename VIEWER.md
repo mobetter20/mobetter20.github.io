@@ -20,6 +20,14 @@ The normal build generates `browse/turns.json` from the exact openings and order
 - **December 22 review.** Both swipe and session-aware Random shipped on December 14. Compare December 15–21 with December 7–13 in the GA4 property’s time zone, excluding launch day. For ajin.im mobile viewer sessions, report sample sizes, piece views per session and the share reaching a second distinct work if available. Treat changes in depth as a combined observation. Neither feature’s individual effect can be isolated by this comparison.
 - Measure swipe adoption directly against button taps by direction on all viewer openings, separating interactive pieces if possible. There is no pre-launch swipe baseline. If available, compare the share of sessions using Random and check depth separately for sessions with and without a recorded `piece_random` event. These groups are self-selected. Flag small samples, incomplete data, traffic mix changes and exclusion limits.
 
+### Vertical swipes with no scroll
+
+From the December 22, 2026 tracking release, `piece_swipe_up_no_scroll` and `piece_swipe_down_no_scroll` describe the **finger direction**. Up starts and ends at the bottom of every relevant scroller. Down starts and ends at the top. A work that fits on screen qualifies in either direction. The gesture must start on the active work, move at least 60 CSS pixels within 700 ms and travel at least twice as far vertically as horizontally. A scroll during the gesture disqualifies it, including inside a viewer frame or its outer sheet. Test both directions when adding custom controls. Mark gesture owners with `data-no-viewer-swipe`.
+
+Each qualifying gesture produces one event using only the usual piece fields and analytics exclusions. Repeated gestures count separately. No coordinates or touch paths are sent. Ordinary scrolling, reserved gestures, controls and the navigation rail are excluded. Browser cancellations and controls covering the artwork can reduce coverage.
+
+For the January 19 review, count first-time mobile viewer sessions with at least one upward event on the first piece before moving on. Compare the share reaching a second distinct piece and distinguish repeated attempts when event order is available. Keep downward swipes separate because pull-to-refresh is plausible. These events can also reflect checking for more content inside a piece. They do not establish intent or a preference for vertical navigation.
+
 ## Random during a visit
 
 **[Issue and decision #329](https://github.com/mobetter20/mobetter20.github.io/issues/329) · December 14, 2026.** Random could return to a piece the reader had just seen. Give every unseen work an equal chance. Keep Likes independent and leave out topic matching and format quotas. A match can miss the reason someone enjoyed a piece, and new work should have the same chance without extra editorial steps. Revisit the mix if one format comes to dominate.

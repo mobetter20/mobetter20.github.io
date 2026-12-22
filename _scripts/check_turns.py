@@ -87,6 +87,8 @@ def run(browser, origin, full=False, slow=False, targets=()):
     def step(id):
         click('[rel=next]')
         check(id)
+    def vertical_events():
+        return page.evaluate("views.filter(([name])=>name.endsWith('_no_scroll'))")
     try:
         open_at()
         swipe(cdp,dx=-22)
@@ -105,6 +107,40 @@ def run(browser, origin, full=False, slow=False, targets=()):
         assert chosen in seq and chosen not in seq[:2]
         check(chosen)
         print('PASS cancel, swipe, Back, Forward, Random, rail geometry and views',flush=True)
+        open_at(seq[0])
+        # A controlled nested scroller keeps this independent of the chosen opener.
+        page.locator(ACTIVE).evaluate("""a => {
+          a.style.overflow = 'auto';
+          a.style.display = 'block';
+          a.innerHTML = '<div id="scroll-check" style="height:100%;overflow:auto">' +
+            '<div style="height:100%"></div></div>';
+        }""")
+        def vertical_swipe(dy, dx=0):
+            swipe(cdp,x=180,y=320,dx=dx,dy=dy)
+            page.wait_for_timeout(160)
+        vertical_swipe(-28)
+        vertical_swipe(-110,85)
+        assert not vertical_events()
+        vertical_swipe(-150)
+        vertical_swipe(150)
+        still = [['piece_swipe_up_no_scroll',seq[0]],['piece_swipe_down_no_scroll',seq[0]]]
+        assert vertical_events() == still, vertical_events()
+        box = page.locator('#scroll-check')
+        box.evaluate("el=>el.firstChild.style.height='115%'")
+        vertical_swipe(-150)
+        page.wait_for_function("""() => {
+            const el = document.querySelector('#scroll-check');
+            return el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop <= 1;
+        }""")
+        assert vertical_events() == still, vertical_events()
+        vertical_swipe(-150)
+        still.append(['piece_swipe_up_no_scroll', seq[0]])
+        assert vertical_events() == still, vertical_events()
+        box.evaluate("el=>el.setAttribute('data-no-viewer-swipe','')")
+        vertical_swipe(-150)
+        assert vertical_events() == still, vertical_events()
+        check(seq[0])
+        print('PASS vertical edge swipes, scroll to bottom, short and diagonal drags, reserved areas',flush=True)
         for id in targets:
             if id in seq:
                 open_at(seq[seq.index(id)-1])
