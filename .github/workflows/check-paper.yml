@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: "22"
       - name: Test client navigation and privacy gates
-        run: node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js _scripts/test_analytics.js _scripts/test_share.js _scripts/test_bird_to_bird_redirect.js
+        run: node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js _scripts/test_analytics.js _scripts/test_share.js _scripts/test_browse_random.js _scripts/test_browse_visits.js _scripts/test_bird_to_bird_redirect.js
       - name: Rebuild without private exports
         run: |
           python3 _scripts/build_sections.py --check
@@ -55,6 +55,11 @@ jobs:
           python3 _scripts/build_root.py --check-home
           python3 _scripts/build_browse.py --check
           git diff --exit-code -- browse index.html is/running/index.html is/reading/index.html is/learning/index.html is/building/index.html is/writing wrote writes
+      - name: Check every viewer turn in mobile Chrome
+        run: |
+          python3 -m pip install playwright==1.55.0
+          export AJIN_CHROME="$(command -v google-chrome)"
+          python3 _scripts/check_turns.py --all
       - name: Check internal links
         run: python3 _scripts/check_links.py
       - name: Verify the audited Bird to Bird release

@@ -7,6 +7,24 @@ import build_browse as browse
 
 
 class ViewingSequenceTest(unittest.TestCase):
+    def test_turns_match_every_standalone_opening(self):
+        sequence, entries = browse.catalogue()
+        manifest = json.loads((browse.ROOT / 'browse/turns.json').read_text())
+        self.assertEqual(sequence, manifest['sequence'])
+        self.assertEqual(set(manifest['pieces']), set(sequence) |
+                         {s for s, e in entries.items() if e.get('archive_viewer')})
+        for slug, piece in manifest['pieces'].items():
+            with self.subTest(slug=slug):
+                path = browse.ROOT / piece['url'].lstrip('/')
+                wrapper = (path / 'index.html' if path.is_dir() else path).read_text()
+                self.assertIn(piece['html'], wrapper)
+                self.assertIn('assets/browse/turns.js?', wrapper)
+                self.assertEqual(piece['url'], browse.route(slug))
+                self.assertNotIn('<script', piece['html'])
+                if piece['warm']:
+                    self.assertIn('data-browse-embed', piece['html'])
+                    self.assertNotIn(slug, ('idle-mode', 'little-moon'))
+
     def test_reviewed_membership_and_permalinks(self):
         seq, entries = browse.catalogue()
         saved = json.loads((browse.ROOT / 'content/browse.json').read_text())

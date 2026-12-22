@@ -75,7 +75,12 @@ def shell(title, body, classes="", canonical="", hidden=False, image="", social=
     css = "".join(f'<link rel="stylesheet" href="/assets/browse/{name}.css">'
                   for name in ("style", "refinement", "editorial", "reader"))
     embedded_navigation = ""
-    if "data-browse-embed" in body:
+    if "data-random=" in body:
+        css += f'<link rel="stylesheet" href="{engagement.asset("assets/browse/turns.css")}">'
+        embedded_navigation = "".join(
+            f'<script defer src="{engagement.asset("assets/browse/" + name + ".js")}"></script>'
+            for name in ("embedded-navigation", "piece-share", "turns"))
+    elif "data-browse-embed" in body:
         embedded_navigation = '<script defer src="/assets/browse/embedded-navigation.js"></script>'
     return f"""<!doctype html>
 {GENERATED}
@@ -234,8 +239,6 @@ def article(slug, item, sequence, entries, home=False, share_image=""):
             + surface + '<div class="reader-rail">' + pager(slug, sequence, entries) + '</div>')
     preview = item.get("long") or "Continue reading" in item.get("opening", "")
     surface_name = "home" if home else ("preview" if preview else "viewer")
-    if native and 'interactive-with-footer' in surface:
-        body += f'<script defer src="{engagement.asset("assets/browse/piece-share.js")}"></script>'
     attrs = engagement.attributes(slug, item["kind"], surface_name)
     return shell("ajin.im" if home else item["title"] + " · ajin.im", body,
                  f' class="steady-reader" data-slug="{h(slug)}"{attrs}',
@@ -260,7 +263,7 @@ def about_page(sequence, entries):
     )
     attrs = engagement.attributes("about", entries["about"]["kind"], "viewer")
     return shell("About · ajin.im", body, f' class="steady-reader" data-slug="about"{attrs}', "https://ajin.im/about/",
-                 visits=browse_order.head(entries["about"]))
+                 engagement_enabled=True, visits=browse_order.head(entries["about"]))
 
 
 def full_reader(slug, item):
@@ -383,6 +386,22 @@ def build(check=False, output_root=ROOT):
         for url in (item["url"], item.get("frame")):
             if url and url.startswith("/") and not local_exists(url):
                 raise ValueError(f"Missing source for {slug}: {url}")
+    # Use the exact same generated openings, without running a second renderer
+    # or maintaining another copy of the editorial order in the browser.
+    pieces = {}
+    for slug in viewers:
+        page = outputs[route(slug) + ("index.html" if slug == "about" else "")]
+        surface = re.search(r"<main\b.*?</main>", page, re.S).group()
+        if re.search(r"<script\b", surface, re.I):
+            raise ValueError(f"{slug}: put interactive code in its own viewer frame")
+        pieces[slug] = {
+            "title": entries[slug]["title"], "url": route(slug), "html": surface,
+            "format": re.search(r'data-piece-format="([^"]+)"', page).group(1),
+            "surface": re.search(r'data-piece-surface="([^"]+)"', page).group(1),
+            "warm": entries[slug].get("warm") is True or bool(entries[slug].get("clipping")),
+        }
+    outputs[BASE + "turns.json"] = json.dumps(
+        dict(sequence=sequence, pieces=pieces), ensure_ascii=False, indent=1) + "\n"
     for name, view in (("archive", "All"), ("cartoons", "Cartoons"), ("writing", "Writing"), ("interactive", "Interactive")):
         outputs[route(name)] = archive(sequence, entries, view)
     expected = {output_root / path.lstrip("/") for path in outputs}

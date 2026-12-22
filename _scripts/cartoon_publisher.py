@@ -78,7 +78,7 @@ def cartoon_paths(catalog, slug, curated=()):
     # Keep this list exact: never include the browse/ directory wholesale.
     if curated:
         paths.update({'index.html', 'about/index.html', 'browse/archive.html', 'browse/cartoons.html',
-                      'browse/rotation.js'})
+                      'browse/rotation.js', 'browse/turns.json'})
         sequences = {*curated, slug, *(p['slug'] for p in catalog['pieces'])}
         paths.update(f'browse/{item}.html' for item in sequences)
     return paths

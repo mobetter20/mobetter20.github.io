@@ -1,0 +1,14 @@
+/* All three sheets occupy the original reader row. Only the paper moves. */
+html:has(> body.turning) { overflow: hidden; }
+.steady-reader.turning { grid-template-columns: minmax(0,1fr); overflow: clip; contain: paint; }
+.turning .reader-head { grid-area: 1 / 1; }
+.turning > .surface { grid-area: 2 / 1; }
+.turning .reader-rail { grid-area: 3 / 1; }
+.turning > .surface[inert] { pointer-events: none; }
+.turning > .surface.paper, .turning > .reader-rail { touch-action: pan-y pinch-zoom; }
+.turning .turn-cover {
+  position: absolute; inset: 0; z-index: 1; touch-action: pan-y pinch-zoom;
+  display: grid; place-content: center; text-align: center; padding: 1rem;
+  background: var(--paper); color: var(--soft); font: italic 22px/1.35 var(--type);
+}
+.turning .turn-cover[hidden] { display: none; }

@@ -183,6 +183,7 @@ def check() -> None:
     run([sys.executable, '_scripts/build_root.py', '--check-home'])
     links = run([sys.executable, '_scripts/check_links.py'])
     print(next((line for line in links.splitlines() if line.startswith('OK:')), links.strip()))
+    print(run([sys.executable, '_scripts/check_turns.py', '--changed']).rstrip())
     timing = run([sys.executable, '_scripts/check_interactive.py'])
     if timing:
         print(timing.rstrip())
@@ -231,7 +232,10 @@ def verify_live(routes: list[str], *, root: Path = ROOT, reader=fetch, cartoon_s
         if not route.endswith(('/', '.html')):
             raise ValueError('supply reader routes ending in / or .html')
         parser = Assets()
-        parser.feed(local_path(route, root).read_text())
+        source = local_path(route, root).read_text()
+        parser.feed(source)
+        if '/assets/browse/turns.js?' in source:
+            paths.update(('/browse/rotation.js', '/browse/turns.json'))
         paths.update(url for url in parser.paths if
                      not cartoon_slug or not url.startswith(f'/{cartoon_displays.BASE}/') or
                      url.startswith(f'/{cartoon_displays.BASE}/{cartoon_slug}/'))

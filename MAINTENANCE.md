@@ -138,6 +138,15 @@ Then open `http://127.0.0.1:8745/is/writing/`. Use an available port and stop th
 
 ### Mobile performance
 
+The standard build and `build_browse.py --check` cover every generated opening and the horizontal viewer catalogue. The batch command runs `check_turns.py --changed` for edited interactives. The release PR runs the full traversal even for a still cartoon or a change of order. The tests use a loopback server and block external traffic. Run the following for a viewer change.
+
+```sh
+python3 _scripts/check_turns.py --all
+python3 _scripts/check_turns.py --slow
+```
+
+The first walks the ring by touch and checks each archive-only viewer. The second exercises a shorter route at 4 Mbps with 120 ms latency and a 2× CPU slowdown. Both test reversals, rapid turns, Share, history, reduced motion and interaction state. Check the [viewer instructions](VIEWER.md#adding-a-piece-to-the-horizontal-viewer) on a phone as well. A complete document can still be waiting for artwork. The preview picker must stay out of the release.
+
 Run the batch check before committing. It measures changed interactive pieces registered in `content/browse.json` in both the 375 × 620 viewer and the standalone page. It detects added or changed frame paths and changes inside a piece’s directory. A change only to navigation order or generated wrappers doesn’t trigger a run. For shared assets, custom routes or a change already committed, name each affected slug explicitly.
 
 Install Playwright in the Python environment used for publication. Use installed Chrome or Chromium, set `AJIN_CHROME` to a browser executable, or install the matching browser with Playwright. Ordinary cartoon and prose checks need no browser installation.

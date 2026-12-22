@@ -98,8 +98,9 @@ function update(){
  moon.textContent=(t*moonRate).toFixed(3);
 }
 let interval;
-function resume(){clearInterval(interval);update();if(!document.hidden)interval=setInterval(update,200);}
+function resume(){clearInterval(interval);update();if(!document.hidden&&!window.frameElement?.closest('[inert]'))interval=setInterval(update,200);}
 document.addEventListener('visibilitychange',resume);
+document.addEventListener('ajin:active',resume);
 resume();
 })();
 </script>

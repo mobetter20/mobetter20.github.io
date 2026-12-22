@@ -75,7 +75,8 @@ python3 _scripts/build_root.py --check-home
 python3 _scripts/build_sections.py --check
 python3 _scripts/check_links.py
 python3 _scripts/build_sitemap.py
-node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js _scripts/test_analytics.js _scripts/test_share.js
+node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js _scripts/test_analytics.js _scripts/test_share.js _scripts/test_browse_random.js _scripts/test_browse_visits.js
+python3 _scripts/check_turns.py --all
 ```
 
 The PR workflow `check-paper.yml` repeats the deterministic build without private files and rejects generated drift, missing social artwork, and stale sitemap routes. Sitemap `lastmod` dates follow Git commits and are refreshed by the root workflow after merge. The existing root/stats workflow keeps its narrow staging list. Re-run the layout at 375, 768 and 1280px after layout changes, including every eligible image lead, the archive and a reader. Test native image-page navigation, no-JavaScript and failed-image fallbacks, caption/link consistency, complete uncropped artwork and layout stability during image loading.

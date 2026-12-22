@@ -423,6 +423,7 @@
   },
   "entries": {
     "unobstructed-views": {
+      "warm": true,
       "title": "Unobstructed Views",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -433,6 +434,7 @@
       "share_image": "/assets/browse/stills/unobstructed-views.webp"
     },
     "comfort-engineering": {
+      "warm": true,
       "title": "The Pursuit of Comfort",
       "group": "Writing",
       "kind": "Interactive comedy",
@@ -488,6 +490,7 @@
       "frame": "/is/building/shelf-life/#browse-view"
     },
     "a-long-way-back": {
+      "warm": true,
       "title": "A Long Way Back",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -497,6 +500,7 @@
       "share_description": "I rarely notice my depression coming back."
     },
     "breakfast-reading": {
+      "warm": true,
       "title": "Breakfast Reading",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -506,6 +510,7 @@
       "share_description": "You’ve read the entire milk carton. Even the bottom?"
     },
     "an-accidental-education": {
+      "warm": true,
       "title": "An Accidental Education",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -515,6 +520,7 @@
       "share_description": "You’ve burnt your finger on the air fryer. What do you do?"
     },
     "wireless-charging": {
+      "warm": true,
       "title": "Wireless Charging",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -524,6 +530,7 @@
       "share_description": "Two friends catch up over coffee, from ten to noon."
     },
     "personal-boundaries": {
+      "warm": true,
       "title": "Personal Boundaries",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -533,6 +540,7 @@
       "share_description": "A settings panel for managing access to your personal life."
     },
     "outlook-on-life": {
+      "warm": true,
       "title": "Outlook on Life",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -542,6 +550,7 @@
       "share_description": "A weather forecast for a slice of Basque cheesecake."
     },
     "skip-silence": {
+      "warm": true,
       "title": "Skip Silence",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -551,6 +560,7 @@
       "share_description": "One podcast episode ends. The next is already queued."
     },
     "manage-grudges": {
+      "warm": true,
       "title": "Manage Grudges",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -560,6 +570,7 @@
       "share_description": "Review your grudges and extend them individually or all at once. No one will be notified."
     },
     "take-out-earbud": {
+      "warm": true,
       "title": "Take Out Earbud",
       "group": "Writing",
       "kind": "Interactive cartoon",
@@ -580,6 +591,7 @@
       "share_image": "/assets/browse/stills/bic-adjudication.webp"
     },
     "the-shape-of-us": {
+      "warm": true,
       "title": "The Shape of Us",
       "group": "Cartoons",
       "kind": "Interactive cartoon",
@@ -600,6 +612,7 @@
       "frame": "/is/writing/the-department-store/#browse-view"
     },
     "a-life-in-seasons": {
+      "warm": true,
       "title": "A Life in Seasons",
       "group": "Cartoons",
       "kind": "Interactive cartoon",

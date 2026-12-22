@@ -32,11 +32,11 @@ function routeHomeLink(event) {
   link.target = "_top";
 }
 
-for (const frame of document.querySelectorAll("iframe[data-browse-embed]")) {
+function bindViewerFrame(frame) {
   const bind = () => {
     const embedded = frame.contentDocument;
     if (!embedded) return;
-    if (frame.id === "piece") {
+    if (frame.id === "piece" || frame.closest(".surface")) {
       embedded.documentElement?.setAttribute("data-browse-opening", "");
       for (const link of embedded.querySelectorAll("a[href]")) {
         if (siteHome(link)) hideViewerHome(link);
@@ -48,3 +48,5 @@ for (const frame of document.querySelectorAll("iframe[data-browse-embed]")) {
   frame.addEventListener("load", bind);
   bind();
 }
+
+document.querySelectorAll("iframe[data-browse-embed]").forEach(bindViewerFrame);

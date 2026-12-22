@@ -54,6 +54,7 @@ figure img{width:100%;height:auto;display:block}
 <script>
 (()=>{
 const root=document.getElementById('ajin-e12-view'),pic=root.querySelector('.av-picture'),layers=pic.querySelectorAll('canvas'),button=root.querySelector('button'),read=root.querySelector('.av-read')
+function draw(layers){
 let seed=831, c
 const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
 function start(i){c=layers[i].getContext('2d');c.scale(1.2,1.2)}
@@ -128,7 +129,7 @@ rect(0,514,900,386,grad(514,873,'#96c7bc','#4fa2a4','#257985','#205b63'))
 c.save();c.beginPath();c.rect(0,514,900,386);c.clip()
 // Each water ripple reads from the same mountains above the waterline.
 // Take one snapshot instead of copying the drawing surface into itself 173 times.
-const reflection=document.createElement('canvas')
+const reflection=typeof document==='undefined'?new OffscreenCanvas(1080,1080):document.createElement('canvas')
 reflection.width=layers[0].width
 reflection.height=layers[0].height
 reflection.getContext('2d').drawImage(layers[0],0,0)
@@ -258,6 +259,30 @@ path('#f6e9ca','M593 768 H705 Q704 829 674 843 H625 Q595 828 593 768Z')
 path('#dab995','M593 768 H619 Q621 821 644 843 H625 Q595 828 593 768Z')
 circle(649,768,56,'#ffefcf',11);circle(649,770,49,'#582e1c',7)
 grain(22)
+}
+// The four layers take hundreds of milliseconds to draw on a small phone.
+// Keep the reader responsive while the same artwork renders off the UI thread.
+function paint(){
+ if(!window.Worker||!window.OffscreenCanvas||!OffscreenCanvas.prototype.transferToImageBitmap){
+  draw(layers);return
+ }
+ const code=draw.toString()+'\nconst layers=Array.from({length:4},()=>new OffscreenCanvas(1080,1080));draw(layers);const frames=layers.map(c=>c.transferToImageBitmap());postMessage(frames,frames)'
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ let worker
+ const done=()=>{worker?.terminate();URL.revokeObjectURL(url);button.disabled=false;root.removeAttribute('aria-busy')}
+ const fallback=()=>{done();draw(layers)}
+ try{
+  button.disabled=true
+  root.setAttribute('aria-busy','true')
+  worker=new Worker(url)
+  worker.onmessage=({data})=>{
+   data.forEach((frame,i)=>{layers[i].getContext('2d').drawImage(frame,0,0);frame.close()})
+   done()
+  }
+  worker.onerror=e=>{e.preventDefault();fallback()}
+ }catch{fallback()}
+}
+paint()
 let phase=0,busy=false
 const outside='The concrete back wall of the Lake View Hotel blocks the lake and the mountain.',inside='Through the hotel room window, the entire lake and mountain are visible again.'
 button.addEventListener('click',async()=>{

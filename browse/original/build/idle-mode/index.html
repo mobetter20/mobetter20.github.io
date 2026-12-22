@@ -138,10 +138,12 @@ function update(){
 update();
 let timer=setInterval(update,200);
 // Avoid unnecessary rendering in a hidden tab. The elapsed-time clock catches up on return.
-document.addEventListener('visibilitychange',()=>{
+function resume(){
  clearInterval(timer);
- if(!document.hidden){update();timer=setInterval(update,200);}
-});
+ if(!document.hidden&&!window.frameElement?.closest('[inert]')){update();timer=setInterval(update,200);}
+}
+document.addEventListener('visibilitychange',resume);
+document.addEventListener('ajin:active',resume);
 window.addEventListener('pageshow',update);
 })();
 </script>
