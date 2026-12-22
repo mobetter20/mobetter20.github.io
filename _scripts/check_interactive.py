@@ -56,7 +56,7 @@ def changed(catalog, base):
 def payload(path):
     data = path.read_bytes()
     mime = mimetypes.guess_type(path)[0] or 'application/octet-stream'
-    compress = mime.startswith('text/') or mime in ('application/javascript', 'image/svg+xml')
+    compress = mime.startswith('text/') or mime in ('application/javascript', 'application/json', 'image/svg+xml')
     return gzip.compress(data, compresslevel=6) if compress else data, mime, compress
 
 

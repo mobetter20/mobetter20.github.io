@@ -16,8 +16,8 @@ const slugs = sequence.filter(s => entries[s] && (entries[s].frame || entries[s]
 
 // Runs inside the viewer page.
 function measure() {
-  const frame = document.querySelector('iframe[data-browse-embed]');
-  const surface = document.querySelector('.surface');
+  const frame = document.querySelector('.surface:not([inert]) iframe[data-browse-embed]');
+  const surface = document.querySelector('.surface:not([inert])');
   if (!frame) {
     const still = surface.querySelector('.entrance-card img');
     if (!still?.complete || !still.naturalWidth) throw new Error('Missing embed or entrance-card image');

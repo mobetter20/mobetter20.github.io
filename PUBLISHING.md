@@ -101,6 +101,12 @@ python3 _scripts/cartoon_publisher.py --image '/path/to/approved.png' \
 
 Share the canonical live link only when the command confirms the deployment and the public image. If it fails, check whether the PR has already merged and inspect saved progress; resume with exactly the same approved inputs, rather than starting a second release. This command publishes: do not run it for a preview. Social posting is separate and never automatic.
 
+## Viewer transitions
+
+Publish through the existing catalogue. Rebuilding the viewer also writes `browse/turns.json`. Include this file whenever it changes. The cartoon publisher stages it and checks it against the deployed site. Release checks walk every stop and verify the archive-only exits.
+
+For a new or edited piece, test the opening from both neighbours, a short cancelled swipe, a quick return and the bottom rail. At 375 × 620, use the piece through its largest essential state and check the control to continue or return. Let intentional reading scroll. Follow the [viewer guide](VIEWER.md#adding-a-piece-to-the-horizontal-viewer) for drag regions and safe loading. Timers, sound and saved progress must wait for the reader.
+
 ## Interactive pieces
 
 Choose the permanent home by what the reader does, not by whether the page contains code. An interactive cartoon whose main job is to tell a joke or story belongs in **Writing** ([A Life in Seasons](https://github.com/mobetter20/mobetter20.github.io/pull/273)). A game or tool whose main job is to be played or used belongs in **Building** ([Shelf Life](https://github.com/mobetter20/mobetter20.github.io/pull/274)). Archive filters describe the work; they are not a second home. Confirm placement if it isn't clear. A URL under Writing does not by itself add a piece to the Writing section index or the still-cartoon collection.

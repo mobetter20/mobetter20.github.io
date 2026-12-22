@@ -100,7 +100,10 @@
   const home = document.currentScript?.hasAttribute("data-home-visit");
   function display() {
     if (document.visibilityState !== "visible") return;
-    const id = home ? first[0] : document.body?.dataset.pieceId;
+    // Only the initial Home load may choose a different landing page.
+    // After an in-place turn the same document represents a permalink.
+    const landing = home && !window.ajinTurn;
+    const id = landing ? first[0] : document.body?.dataset.pieceId;
     if (!id) return;
     try {
       const now = Date.now();
@@ -118,7 +121,7 @@
       }
       if (!history.initial.length) history.initial = first;
       if (new Set(order).size !== first.length || !order.every(s => eligible.has(s))) return;
-      const redirect = home && order[0] !== id;
+      const redirect = landing && order[0] !== id;
       if (!redirect && eligible.has(id)) history.seen = [...history.seen.filter(s => s !== id), id];
       localStorage.setItem(historyKey, JSON.stringify(history));
       sessionStorage.setItem(visitKey, JSON.stringify({time:now, order}));
@@ -136,4 +139,5 @@
   if (home) document.addEventListener("DOMContentLoaded", display, {once:true});
   window.addEventListener("pageshow", event => { if (event.persisted) display(); });
   document.addEventListener("visibilitychange", display);
+  document.addEventListener("ajin:display", display);
 })(/* PLAN */);

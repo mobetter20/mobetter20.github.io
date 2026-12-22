@@ -1,8 +1,8 @@
 // Keep the full iframe size. Move the viewer's existing Share control only
 // when the piece provides a safe place. Otherwise leave it after the frame.
-(() => {
-  const frame = document.querySelector('.interactive-with-footer > iframe#piece');
-  const group = document.querySelector('.interactive-with-footer > .piece-engagement');
+function bindPieceShare(root) {
+  const frame = root.querySelector('.interactive-with-footer > iframe[data-browse-embed]');
+  const group = root.querySelector('.interactive-with-footer > .piece-engagement');
   if (!frame || !group) return;
   const slug = group.dataset.shareId;
   const slots = {
@@ -135,4 +135,5 @@
   }
   frame.addEventListener('load', place);
   place();
-})();
+}
+bindPieceShare(document);

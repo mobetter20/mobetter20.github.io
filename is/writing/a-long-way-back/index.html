@@ -555,7 +555,7 @@ room.append(art[2])
 art[2].alt='Seen from behind, I sit on the edge of the bed, looking across an enormous expanse of floor at the red shoes by the door.'
 const final1=add(room,'p','first','She’d be back from her walk by now.')
 const delays=[[.68,1.98,3.31,5],[.36,1.72,3.07,4.38],[.44,0,2.1,0],[.36,2.16,3.53,4.88],[.25,.85,1.45,2.05]]
-let prev=0,raf=0,enabled=true,loaded=false,readerAge=0,endingAge=0,wordsBegun=false,endBegun=false,initial=true
+let prev=0,raf=0,enabled=!window.frameElement?.closest("[inert]"),loaded=false,readerAge=0,endingAge=0,wordsBegun=false,endBegun=false,initial=true
 function paint(panel,t){
  g=panel.ctx;g.lineCap=g.lineJoin='round'
  rect(0,0,1254,403,'#fff')

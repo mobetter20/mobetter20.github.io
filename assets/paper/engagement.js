@@ -14,10 +14,15 @@
   }
   document.addEventListener('ajin:share-action', trackShare);
   // A control moved to a same-origin interactive footer keeps its original ID.
-  const footer = document.querySelector('.interactive-with-footer > .piece-engagement');
-  footer?.addEventListener('ajin:share-action', event => {
-    if (footer.ownerDocument !== document) trackShare(event);
-  });
+  function bindFooter(root) {
+    const footer = root.querySelector('.interactive-with-footer > .piece-engagement');
+    footer?.addEventListener('ajin:share-action', event => {
+      if (footer.ownerDocument !== document) trackShare(event);
+    });
+  }
+  bindFooter(document);
+  document.addEventListener('ajin:mount', event => bindFooter(event.target));
+  document.addEventListener('ajin:display', view);
   function trackNavigation(event) {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const control = event.target.closest?.('a[data-piece-action]');
