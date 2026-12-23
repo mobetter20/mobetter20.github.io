@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 import build_comedy
 import cartoon_displays
+import piece
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'mobetter20/mobetter20.github.io'
@@ -269,7 +270,7 @@ class Publisher:
             if not result.startswith('UNCHANGED'):
                 raise PublishError('An existing cartoon would be changed.')
             return False
-        self.helper('check')
+        self.helper('check', '--category-shared', f'{self.slug}=regular')
         paths = self.git('diff', '--name-only', '-z', base, work=True).stdout.split('\0')
         paths += self.git('ls-files', '--others', '--exclude-standard', '-z', work=True).stdout.split('\0')
         paths = sorted(set(filter(None, paths)))
@@ -401,7 +402,7 @@ class Publisher:
                 self.git('push', '-u', 'origin', self.branch, work=True)
                 if not pr:
                     body = self.directory / 'pr.md'
-                    body.write_text(f'Publish the approved cartoon “{self.title}”. Complete artwork, hidden external title and newest-first archive entry. The homepage and viewer are regenerated; the curated Writing selection is unchanged.\n\nValidated with the existing batch check. The local publisher will verify public pages and artwork after deployment.\n')
+                    body.write_text(f'Publish the approved cartoon “{self.title}”. Regular viewer placement, complete artwork, hidden external title and newest-first archive entry. The homepage and viewer are regenerated; the curated Writing selection is unchanged.\n\nValidated with the existing batch check. The local publisher will verify public pages and artwork after deployment.\n')
                     self.gh('pr', 'create', '--base', 'master', '--head', self.branch,
                             '--title', 'Publish cartoon: ' + self.title, '--body-file', str(body))
                     pr = self.find_pr()
@@ -457,6 +458,9 @@ def main():
     parser.add_argument('--image', type=Path)
     parser.add_argument('--title')
     parser.add_argument('--alt')
+    parser.add_argument('--category-shared', choices=['regular'],
+                        help='for assisted publication, recommend Regular with the preview or title options. '
+                             'Use the manual release path for other placements')
     parser.add_argument('--suggest-title', type=Path)
     parser.add_argument('--install-app', type=Path)
     args = parser.parse_args()
@@ -471,6 +475,11 @@ def main():
             return 0
         if args.image is None or args.title is None or args.alt is None:
             parser.error('--image, --title and --alt are required')
+        # Existing AppleScript launchers supply only image, title and alt.
+        if not args.category_shared and not piece.direct_mac_upload():
+            parser.error('Share the viewer category and placement with Ajin before publishing. '
+                         'Use --category-shared regular for the default slot or the manual '
+                         'release path for a different placement.')
         with launch_lock(STATE):
             publisher = Publisher(args.image, args.title, args.alt)
             print(publisher.publish())

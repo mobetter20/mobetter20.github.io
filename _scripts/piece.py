@@ -168,8 +168,60 @@ def run(command: list[str]) -> str:
     return result.stdout + result.stderr
 
 
-def check() -> None:
+def direct_mac_upload():
+    # Keep the installed Mac launcher working without an extra dialog.
+    return sys.platform == 'darwin' and not any(os.environ.get(key) for key in (
+        'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT'))
+
+
+def check_categories(shared):
+    """Compare the placements discussed with Ajin to a read-only viewer build."""
+    import build_browse
+    record = json.loads((ROOT / build_browse.RECORD).read_text())
+    sequence, entries = build_browse.catalogue(record)
+    # A preview may have already generated or committed the release record.
+    remote = subprocess.run(['git', 'show-ref', '--verify', '--quiet', 'refs/remotes/origin/master'],
+                            cwd=ROOT)
+    base = 'origin/master' if remote.returncode == 0 else 'HEAD'
+    previous = json.loads(run(['git', 'show', f'{base}:{build_browse.RECORD}']))
+    added = record['published'].keys() - previous['published'].keys()
+    # An older Mac checkout can invoke this newer helper in its isolated worktree.
+    if (added and not shared and direct_mac_upload() and ROOT.name == 'worktree'
+            and ROOT.parent.parent == Path.home() / '.local/share/cartoon-publisher'):
+        state = json.loads((ROOT.parent / 'state.json').read_text())
+        if state['phase'] == 'prepared' and added == {state['slug']}:
+            shared = [state['slug'] + '=regular']
+    declared = {}
+    for value in shared:
+        slug, _, role = value.partition('=')
+        if slug not in entries or slug == 'about' or role not in browse_order.CATEGORIES:
+            raise ValueError(f'Expected --category-shared SLUG=opener|regular|deep|archive. Got {value!r}')
+        if slug in declared:
+            raise ValueError(f'{slug}: give one final category per piece')
+        declared[slug] = role
+    missing = sorted(added - declared.keys())
+    if missing:
+        raise ValueError(f'{", ".join(missing)}: recommend a viewer category and placement to Ajin '
+                         'with the preview or title options before publishing. Then pass '
+                         '--category-shared SLUG=ROLE for each new work. Never assume Regular.')
+    for slug, role in declared.items():
+        actual = entries[slug]['category']
+        if actual != role:
+            raise ValueError(f'{slug}: shared {role}, viewer uses {actual}. Check the choice and '
+                             f'run piece.py category {slug} {role} if appropriate before building.')
+        if slug in added and record['published'][slug] != role:
+            raise ValueError(f'{slug}: stale preview placement. Rebuild from the published release '
+                             'record after discarding only the unpublished placement changes.')
+        position = 'outside rotation'
+        if slug in sequence:
+            index = sequence.index(slug)
+            position = 'Home' if index == 0 else f"#{index + 1} after {entries[sequence[index - 1]]['title']}"
+        print(f'{slug} — {role}, {position}')
+
+
+def check(shared=()) -> None:
     """One full batch check, with quiet successful builders and useful failures."""
+    check_categories(shared)
     cartoon_displays.generate(image_pieces.load_catalog(), ROOT)
     for script in ('build_comedy.py', 'build_essays.py', 'build_writes.py',
                    'build_wrote.py', 'build_root.py', 'build_sitemap.py'):
@@ -275,7 +327,8 @@ def set_category(slug, role):
     if path.read_text() != original:
         raise ValueError('Browse settings changed during preparation. Retry.')
     path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + '\n')
-    print(f'{slug} — {role}. Run piece.py check to rebuild and validate.')
+    print(f'{slug} — {role}. For a new work, confirm this was shared with Ajin before '
+          f'running piece.py check --category-shared {slug}={role}.')
 
 
 def parser() -> argparse.ArgumentParser:
@@ -295,7 +348,9 @@ def parser() -> argparse.ArgumentParser:
     edit = commands.add_parser('category', help='record a viewer category before the batch check')
     edit.add_argument('slug')
     edit.add_argument('role', choices=browse_order.CATEGORIES)
-    commands.add_parser('check', help='rebuild and validate once for the entire batch')
+    batch = commands.add_parser('check', help='rebuild and validate once for the entire batch')
+    batch.add_argument('--category-shared', action='append', default=[], metavar='SLUG=ROLE',
+                       help='category discussed with Ajin at preview or title selection, once per new work')
     live = commands.add_parser('verify-live', help='read-only public page and asset checks')
     live.add_argument('routes', nargs='+')
     live.add_argument('--cartoon-slug', type=str, help='check display variants for only this newly released cartoon')
@@ -313,9 +368,13 @@ def main() -> None:
             if args.mode == 'category':
                 set_category(args.slug, args.role)
             else:
-                print(prepare(args))
+                result = prepare(args)
+                print(result)
+                if args.mode == 'add' and result.startswith('READY'):
+                    print('Share a category and placement with Ajin alongside the title before release. '
+                          'Use check --category-shared SLUG=ROLE for each new work.')
         elif args.mode == 'check':
-            check()
+            check(args.category_shared)
         else:
             if not 0 <= args.wait <= 600:
                 raise ValueError('--wait must be between 0 and 600 seconds')
