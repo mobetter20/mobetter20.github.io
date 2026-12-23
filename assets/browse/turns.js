@@ -55,6 +55,7 @@
 
   function focusSlot(slot, active) {
     const {node, frame, id} = slot;
+    if (!active) stopDots(slot);
     node.inert = !active;
     const target = frame || node;
     if (active) target.id = frame ? 'piece' : 'main';
@@ -70,11 +71,53 @@
     }
   }
 
+  function stopDots(slot) {
+    clearTimeout(slot.indicator);
+    slot.dots?.remove();
+    slot.dots = null;
+  }
+
+  const failureText = 'This piece couldn’t load.';
+  const failureStatus = failureText + ' Try again.';
+
+  // Start the clock on arrival, never while preloading a neighbour.
+  function announceOpening(slot) {
+    const {id, cover} = slot;
+    status.textContent = slot.failed ? failureStatus : pieces[id].title;
+    if (cover.hidden || slot.failed) return;
+    slot.indicator = setTimeout(() => {
+      if (current !== id || !cover.isConnected || cover.hidden || slot.failed) return;
+      const dots = document.createElement('div');
+      dots.className = 'load-dots';
+      dots.setAttribute('aria-hidden','true');
+      for (let i = 0; i < 3; i++) dots.append(document.createElement('i'));
+      slot.dots = dots;
+      cover.append(dots);
+      status.textContent = 'Loading';
+    },600);
+  }
+
+  function reveal(slot) {
+    if (slot.cover.hidden || slot.failed) return;
+    if (slot.dots && slot.id === current) status.textContent = pieces[slot.id].title + ' loaded.';
+    stopDots(slot);
+    slot.cover.hidden = true;
+  }
+
   // Retry just this opening. The visitor already turned to it, so keep
   // both neighbours, the history entry and the recorded view intact.
-  function offerRetry({id, cover}) {
-    if (cover.hidden || !cover.isConnected || cover.firstChild) return;
+  function offerRetry(slot) {
+    const {id, cover} = slot;
+    if (cover.hidden || !cover.isConnected || slot.failed) return;
+    stopDots(slot);
+    slot.failed = true;
+    const group = document.createElement('div');
+    group.className = 'load-error';
+    const reason = document.createElement('p');
+    reason.id = 'turn-error-' + id;
+    reason.textContent = failureText;
     const retry = document.createElement('button');
+    retry.setAttribute('aria-describedby',reason.id);
     retry.type = 'button';
     retry.textContent = 'Try again';
     retry.addEventListener('click', () => {
@@ -83,10 +126,13 @@
       const fresh = mount(id,0);
       focusSlot(fresh,true);
       attach(fresh);
+      announceOpening(fresh);
       fresh.node.focus({preventScroll:true});
     });
     cover.removeAttribute('aria-hidden');
-    cover.append(retry);
+    group.append(reason,retry);
+    cover.append(group);
+    if (current === id) status.textContent = failureStatus;
   }
 
   function attach(slot) {
@@ -113,7 +159,7 @@
       const pendingImage = slot.id === 'wireless-charging' && !doc.querySelector('button img')?.complete;
       const pendingDrawing = slot.id === 'a-long-way-back' && !doc.querySelector('canvas[style*="visible"]');
       if (doc.readyState !== 'loading' && !pendingImage && !pendingDrawing &&
-          !doc.querySelector('#ajin-e12-view[aria-busy]')) cover.hidden = true;
+          !doc.querySelector('#ajin-e12-view[aria-busy]')) reveal(slot);
       return doc.readyState === 'complete' && cover.hidden;
     };
     frame.addEventListener('load', () => {
@@ -122,11 +168,11 @@
     });
     const started = performance.now();
     const watch = () => {
-      if (!node.isConnected || cover.firstChild || connect()) return;
+      if (!node.isConnected || slot.failed || connect()) return;
       // A slow connection alone isn't an error. Keep waiting for the
       // load event, but let an existing document show if its own signal stalls.
       if (performance.now() - started > 10000 && frame.contentDocument?.body &&
-          frame.contentDocument.URL !== 'about:blank') { cover.hidden = true; return; }
+          frame.contentDocument.URL !== 'about:blank') { reveal(slot); return; }
       slot.timer = setTimeout(watch,48);
     };
     watch();
@@ -162,13 +208,12 @@
       }
       if (image) {
         image.fetchPriority = side ? 'low' : 'high';
-        const ready = () => { cover.hidden = true; };
-        image.addEventListener('load',ready,{once:true});
+        image.addEventListener('load',() => reveal(slot),{once:true});
         image.addEventListener('error',() => offerRetry(slot),{once:true});
       }
       rail.before(node);
       node.dispatchEvent(new Event('ajin:mount', {bubbles:true}));
-      if (image?.complete && image.naturalWidth) cover.hidden = true;
+      if (image?.complete && image.naturalWidth) reveal(slot);
       if (frame && piece.warm && !conserve() && !document.hidden) attach(slot);
     } else if (frame) {
       // Never detach the live initial frame. Reparenting restarts games.
@@ -188,6 +233,7 @@
   }
 
   function discard(slot) {
+    stopDots(slot);
     clearTimeout(slot.timer);
     slot.node.remove();
     slots.delete(slot.id);
@@ -252,7 +298,7 @@
     }
     random.href = pieces[offset(id,2)].url;
     random.dataset.random = first.filter(slug => slug !== id).join(',');
-    status.textContent = piece.title;
+    announceOpening(slots.get(id));
     document.dispatchEvent(new CustomEvent('ajin:display',{detail:id}));
   }
 

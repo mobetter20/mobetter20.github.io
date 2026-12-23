@@ -31,6 +31,13 @@
   child.allow = 'web-share; clipboard-write';
   child.referrerPolicy = 'no-referrer';
   const cover = document.querySelector('.turn-cover');
+  // The day reader loads independently of the outer viewer.
+  const indicator = setTimeout(() => {
+    const dots = document.createElement('div');
+    dots.className = 'load-dots';
+    for (let i = 0; i < 3; i++) dots.append(document.createElement('i'));
+    cover.append(dots);
+  }, 600);
   const fallback = setTimeout(() => {
     const link = document.createElement('a');
     link.textContent = 'Open Sillok ↗';
@@ -38,7 +45,7 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     cover.removeAttribute('aria-hidden');
-    cover.append(link);
+    cover.replaceChildren(link);
   }, 12000);
 
   // Forward the horizontal gesture to the same recognizer as other works.
@@ -51,6 +58,7 @@
     if (event.origin !== origin || event.source !== child.contentWindow ||
         data?.channel !== 'sillok-day-v1') return;
     if (data.kind === 'ready') {
+      clearTimeout(indicator);
       clearTimeout(fallback);
       cover.hidden = true;
       cover.replaceChildren();

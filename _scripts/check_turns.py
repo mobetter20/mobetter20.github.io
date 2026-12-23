@@ -157,13 +157,29 @@ def run(browser, origin, full=False, slow=False, targets=()):
             assert cover.text_content() == ''
             page.wait_for_timeout(850)
             assert cover.is_visible() and cover.text_content() == ''
+            dots = cover.locator('.load-dots i')
+            assert dots.count() == 3
+            assert dots.evaluate_all("""els => els.map(el =>
+                getComputedStyle(el).animationDelay)""") == ['0s','0.18s','0.36s']
+            assert page.locator('.reader-rail [role=status]').text_content() == 'Loading'
+            page.emulate_media(reduced_motion='reduce')
+            assert dots.evaluate_all("els=>els.every(el=>getComputedStyle(el).animationName==='none')")
+            page.emulate_media(reduced_motion='no-preference')
             assert len(held) == 1, (id,held)
             if id == 'maternal-override':
                 held[0].abort()
-                cover.get_by_role('button',name='Try again').tap()
+                retry = cover.get_by_role('button',name='Try again')
+                retry.wait_for(state='visible')
+                assert not dots.count()
+                reason = cover.locator('.load-error p')
+                assert reason.inner_text() == 'This piece couldn’t load.'
+                assert retry.get_attribute('aria-describedby') == reason.get_attribute('id')
+                assert retry.bounding_box()['height'] >= 44
+                retry.tap()
             else:
                 held[0].continue_()
             check(id)
+            assert not dots.count() and not cover.is_visible()
             assert page.evaluate("views.filter(e=>e[0]==='piece_view').length") == 2
             print('PASS delayed opening without a title flash',id,flush=True)
         if full and 'sillok' in seq:
@@ -175,7 +191,6 @@ def run(browser, origin, full=False, slow=False, targets=()):
                   <script>
                   const send = (kind, extra = {}) => parent.postMessage(
                     {channel:'sillok-day-v1', kind, ...extra}, '*');
-                  send('ready');
                   function drag(dx) {
                     send('start', {time: 0});
                     send('move', {time: 100, dx, dy: 0});
@@ -189,8 +204,10 @@ def run(browser, origin, full=False, slow=False, targets=()):
             # The previous interactive frame may still be mounted under the same name.
             bridge = page.locator(ACTIVE + ' iframe#piece').element_handle().content_frame()
             assert bridge and bridge.url == origin + '/browse/original/sillok/', bridge
-            bridge.wait_for_selector('.turn-cover[hidden]', state='attached')
             child = next(f for f in bridge.child_frames if f.url == daily)
+            bridge.wait_for_selector('.turn-cover .load-dots i:nth-child(3)', state='visible')
+            child.evaluate("send('ready')")
+            bridge.wait_for_selector('.turn-cover[hidden]', state='attached')
             child.evaluate('drag(-20)')
             page.wait_for_timeout(310)
             check('sillok')
