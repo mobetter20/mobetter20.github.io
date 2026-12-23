@@ -6,6 +6,7 @@
   "unsupervised",
   "floaters",
   "wireless-charging",
+  "a-quiet-enthusiast",
   "an-objective-assessment",
   "i-cant-watch-tv-without-doing-math",
   "a-life-in-seasons",
@@ -170,6 +171,14 @@
    "format": "interactive-cartoon",
    "surface": "viewer",
    "warm": true
+  },
+  "a-quiet-enthusiast": {
+   "title": "A Quiet Enthusiast",
+   "url": "/browse/a-quiet-enthusiast.html",
+   "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"A Quiet Enthusiast\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">A Quiet Enthusiast</h1><figure class=\"drawing \" style=\"--ratio:0.66667\"><a href=\"/assets/paper/pieces/a-quiet-enthusiast.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/a-quiet-enthusiast.webp\" srcset=\"/assets/paper/cartoon-display/a-quiet-enthusiast/480.webp 480w, /assets/paper/cartoon-display/a-quiet-enthusiast/640.webp 640w, /assets/paper/cartoon-display/a-quiet-enthusiast/960.webp 960w, /assets/paper/cartoon-display/a-quiet-enthusiast/1024.webp 1024w\" sizes=\"(max-width: 600px) 100vw, min(864px, 50.00vh)\" alt=\"A birdwatcher spots a tiny kingfisher beside a winding river. At home, they watch the Tour de France on TV. A handful of cyclists follow a winding road through rolling fields. “I like my hobbies to involve an enormous amount of countryside and a very small amount of incident.”\" width=\"1024\" height=\"1536\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><footer class=\"frame foot\"><small class=\"footnote\">Words and ideas by Ajin. Illustrations generated with AI.</small></footer><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"a-quiet-enthusiast\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"A Quiet Enthusiast\" data-share-url=\"https://ajin.im/browse/a-quiet-enthusiast.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
+   "format": "cartoon",
+   "surface": "viewer",
+   "warm": false
   },
   "an-objective-assessment": {
    "title": "An Objective Assessment",
