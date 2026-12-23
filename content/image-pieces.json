@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "an-objective-assessment",
+      "title": "An Objective Assessment",
+      "published_date": "2026-12-23",
+      "image": "/assets/paper/pieces/an-objective-assessment.webp",
+      "width": 941,
+      "height": 1672,
+      "alt": "Two hikers climb through mist. “I think I’ve made a terrible mess of my life.” “You always say that when you’re miserable.” Higher up, the friend says, “You’ll change your mind at the top.” “I know. But I’ll be wrong then.” At the sunny summit, eating a sandwich above a lake, the first hiker smiles. “Actually, I think my life’s turned out rather well.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "floaters",
       "title": "Floaters",
       "published_date": "2026-12-22",
