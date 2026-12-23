@@ -6,6 +6,7 @@
   "unsupervised",
   "floaters",
   "wireless-charging",
+  "room-for-improvement",
   "a-quiet-enthusiast",
   "an-objective-assessment",
   "i-cant-watch-tv-without-doing-math",
@@ -171,6 +172,14 @@
    "format": "interactive-cartoon",
    "surface": "viewer",
    "warm": true
+  },
+  "room-for-improvement": {
+   "title": "Room for Improvement",
+   "url": "/browse/room-for-improvement.html",
+   "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"Room for Improvement\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">Room for Improvement</h1><figure class=\"drawing \" style=\"--ratio:0.66667\"><a href=\"/assets/paper/pieces/room-for-improvement.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/room-for-improvement.webp\" srcset=\"/assets/paper/cartoon-display/room-for-improvement/480.webp 480w, /assets/paper/cartoon-display/room-for-improvement/640.webp 640w, /assets/paper/cartoon-display/room-for-improvement/960.webp 960w, /assets/paper/cartoon-display/room-for-improvement/1024.webp 1024w\" sizes=\"(max-width: 600px) 100vw, min(864px, 50.00vh)\" alt=\"“I was having a perfectly lovely afternoon.” A reader curls up under a blanket with a book and hot tea as rain falls outside. “Until I thought I could get more out of it.” Now at a desk with a calculator, the reader charts happiness. Rain and a blanket score 89%, rain and tea 92%, all three 96%. Adding a cat brings it to 97%, circled in red. Behind the reader, a ginger cat has fallen asleep in the vacated armchair.\" width=\"1024\" height=\"1536\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><footer class=\"frame foot\"><small class=\"footnote\">Words and ideas by Ajin. Illustrations generated with AI.</small></footer><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"room-for-improvement\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"Room for Improvement\" data-share-url=\"https://ajin.im/browse/room-for-improvement.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
+   "format": "cartoon",
+   "surface": "viewer",
+   "warm": false
   },
   "a-quiet-enthusiast": {
    "title": "A Quiet Enthusiast",

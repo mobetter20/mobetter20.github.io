@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "room-for-improvement",
+      "title": "Room for Improvement",
+      "published_date": "2026-12-23",
+      "image": "/assets/paper/pieces/room-for-improvement.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "“I was having a perfectly lovely afternoon.” A reader curls up under a blanket with a book and hot tea as rain falls outside. “Until I thought I could get more out of it.” Now at a desk with a calculator, the reader charts happiness. Rain and a blanket score 89%, rain and tea 92%, all three 96%. Adding a cat brings it to 97%, circled in red. Behind the reader, a ginger cat has fallen asleep in the vacated armchair.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "a-quiet-enthusiast",
       "title": "A Quiet Enthusiast",
       "published_date": "2026-12-23",
