@@ -27,6 +27,29 @@ def green(sha='checked'):
                                                      status='COMPLETED', conclusion='SUCCESS')])
 
 
+class CategoryLaunchTest(unittest.TestCase):
+    command = ['publish', '--image', 'cartoon.png', '--title', 'Title', '--alt', 'Art']
+
+    def test_agent_must_share_category_before_any_upload(self):
+        with patch.object(publisher.sys, 'platform', 'darwin'), patch.dict(os.environ, {'CODEX_THREAD_ID': 'test'}), \
+                patch.object(publisher, 'launch_lock') as lock, patch('sys.stderr'):
+            for args in ([], ['--category-shared', 'deep']):
+                with patch('sys.argv', self.command + args), self.assertRaises(SystemExit):
+                    publisher.main()
+            lock.assert_not_called()
+
+    def test_direct_mac_and_assisted_regular_can_proceed(self):
+        with patch.object(publisher.sys, 'platform', 'darwin'), patch.dict(os.environ, {}, clear=True), \
+                patch.object(publisher, 'launch_lock'), patch.object(publisher, 'Publisher') as runner, \
+                patch('builtins.print'):
+            with patch('sys.argv', self.command):
+                self.assertEqual(publisher.main(), 0)
+            os.environ['CLAUDECODE'] = '1'
+            with patch('sys.argv', self.command + ['--category-shared', 'regular']):
+                self.assertEqual(publisher.main(), 0)
+            self.assertEqual(runner.return_value.publish.call_count, 2)
+
+
 class CartoonPublisherTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -324,7 +347,7 @@ class CartoonPublisherGitTest(unittest.TestCase):
                 return piece.prepare(piece.parser().parse_args(args), runner.worktree)
             except ValueError as exc:
                 raise publisher.PublishError(str(exc)) from exc
-        self.assertEqual(args, ('check',))
+        self.assertEqual(args, ('check', '--category-shared', f'{runner.slug}=regular'))
         self.render(runner.worktree)
         return 'PASS: fixture pages generated'
 
@@ -433,7 +456,7 @@ class CartoonPublisherGitTest(unittest.TestCase):
     def test_interrupted_staged_and_untracked_preparation_retries_over_advanced_master(self):
         def interrupted(*args, **kwargs):
             output = self.helper(self.runner, *args)
-            if args == ('check',):
+            if args[0] == 'check':
                 self.git('add', '--', 'content/image-pieces.json', cwd=self.runner.worktree)
                 raise publisher.PublishError('Interrupted after generating pages')
             return output

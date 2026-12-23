@@ -14,6 +14,73 @@ import image_pieces
 import piece
 
 
+class ViewerCategoryTest(unittest.TestCase):
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(piece, 'ROOT', root))
+        self.record = root / '_scripts/browse_releases.json'
+        self.record.parent.mkdir()
+        self.record.write_text('{"published": {}}')
+        self.enterContext(patch.object(piece, 'run', return_value='{"published": {"old": "opener"}}'))
+        self.enterContext(patch('piece.subprocess.run'))
+        self.roles = {'new': 'regular'}
+        self.enterContext(patch('build_browse.catalogue', side_effect=self.preview))
+
+    def preview(self, record):
+        roles = {'old': 'opener', **self.roles}
+        for slug, role in roles.items():
+            record['published'].setdefault(slug, role)
+        sequence = [slug for slug, role in roles.items() if role != 'archive']
+        return sequence, {s: dict(category=r, title=s.title()) for s, r in roles.items()}
+
+    def test_silent_regular_stops_before_writing_even_after_preview(self):
+        with patch.object(piece.cartoon_displays, 'generate') as generate:
+            for saved in ({}, self.roles):
+                self.record.write_text(json.dumps(dict(published=saved)))
+                with self.assertRaisesRegex(ValueError, 'new: recommend'):
+                    piece.check()
+            generate.assert_not_called()
+
+    def test_every_work_including_archive_needs_its_own_category(self):
+        self.roles = {role + '-piece': role for role in piece.browse_order.CATEGORIES}
+        flags = [item for slug, role in self.roles.items()
+                 for item in ('--category-shared', f'{slug}={role}')]
+        args = piece.parser().parse_args(['check', *flags])
+        with self.assertRaisesRegex(ValueError, 'archive-piece: recommend'):
+            piece.check_categories(args.category_shared[:-1])
+        with patch('builtins.print') as output:
+            piece.check_categories(args.category_shared)
+            output.assert_any_call('archive-piece — archive, outside rotation')
+
+    def test_mismatch_typo_duplicate_and_stale_preview(self):
+        for shared in (['new=deep'], ['other=regular'], ['new=reglar'], ['new=regular'] * 2):
+            with self.subTest(shared=shared), self.assertRaises(ValueError):
+                piece.check_categories(shared)
+        self.record.write_text('{"published": {"new": "deep"}}')
+        with self.assertRaisesRegex(ValueError, 'stale preview'):
+            piece.check_categories(['new=regular'])
+
+    def test_edits_and_identical_retries(self):
+        self.roles = {}
+        piece.check_categories([])
+        with patch('builtins.print') as output:
+            piece.check_categories(['old=opener'])
+            output.assert_called_once_with('old — opener, Home')
+
+    def test_legacy_mac_worktree_only_accepts_its_own_upload(self):
+        home = piece.ROOT
+        work = home / '.local/share/cartoon-publisher/key/worktree'
+        (work / '_scripts').mkdir(parents=True)
+        (work / '_scripts/browse_releases.json').write_text(self.record.read_text())
+        (work.parent / 'state.json').write_text('{"phase":"prepared","slug":"new"}')
+        with patch.object(piece, 'ROOT', work), patch.object(Path, 'home', return_value=home), \
+                patch.object(piece, 'direct_mac_upload', return_value=True), patch('builtins.print'):
+            piece.check_categories([])
+            self.roles['another'] = 'regular'
+            with self.assertRaisesRegex(ValueError, 'recommend'):
+                piece.check_categories([])
+
+
 class PieceWorkflowTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

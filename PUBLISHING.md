@@ -1,5 +1,7 @@
 # Publishing and managing ajin.im
 
+**Agents, start with placement.** When showing the publication preview or suggesting titles for each new work, [recommend a viewer category](#what-gets-featured) and explain where the piece would go. Ask about both choices in the same message.
+
 Start here for routine additions and edits. [MAINTENANCE.md](MAINTENANCE.md) maps the source files, checks and recovery procedures; [AGENTS.md](AGENTS.md) records the site's design and editorial rules. Exact changes and release evidence live in Git and release PRs.
 
 | What you want to do | Simplest route | What changes |
@@ -44,7 +46,7 @@ Maintainer installation, after the source is committed on canonical `master`:
 python3 _scripts/cartoon_publisher.py --install-app "$HOME/Applications"
 ```
 
-The app launcher points to that checkout's script, so ordinary source updates take effect without rebuilding the launcher. The app derives its URL from the title. A title with no usable Latin characters needs a separate URL slug, which the image preparation command or an agent can supply. The same operation for ordinary titles is available as `python3 _scripts/cartoon_publisher.py --image '/path/to/image.png' --title 'A title' --alt 'Scene and words.'`. Do not use the launcher for previews: clicking Publish authorizes the public release. Cancelling before Publish makes no publishing changes.
+The app launcher points to that checkout's script, so ordinary source updates take effect without rebuilding the launcher. The app derives its URL from the title. A title with no usable Latin characters needs a separate URL slug, which the image preparation command or an agent can supply. For [assisted releases](#publishing-with-an-agent), use `python3 _scripts/cartoon_publisher.py --image '/path/to/image.png' --title 'A title' --alt 'Scene and words.' --category-shared regular`. Do not use the launcher for previews: clicking Publish authorizes the public release. Cancelling before Publish makes no publishing changes.
 
 ## What gets featured
 
@@ -57,13 +59,17 @@ Everyone sees the same sequence. Keep the four editorial categories across forma
 | Deep discovery (`deep`) | Give work that needs more time a later gap, after at least ten stops. The default is after fourteen. |
 | Archive only (`archive`) | Publicly available through the archive and its own links. Excluded from Previous, Next, swipes and Random. |
 
-Use the same decision across formats. For an agent-assisted release, mention the proposed category with the preview and carry through any choice Ajin has made. A piece can be revised later. The private review is an editorial snapshot. Changes go live through this repository's release process.
+**Assisted releases of any format** follow the same editorial step.
 
-- **Ordinary releases** need no extra file or prompt. The cartoon app and prose folder use Regular. The prose builder uses the published excerpt or opening paragraph when no custom introduction exists. Check the opening and Continue reading link.
+1. With the preview or title options, name one category, explain why and give its effect on Home, the current neighbours or archive visibility. Check the latest order and protected groups before quoting a position. For example, “I’d put this in Regular at #7 after Wireless Charging because the chart rewards a second look. Which title would you like, and does that placement work?”
+2. Use Ajin’s choice. A title letter alone selects only the title. If Ajin authorizes publication after seeing the recommendation and gives no different placement, carry it through. If placement never came up, ask before release, even for an already titled piece. Avoid asking again on edits or retries.
+3. Pass the category actually discussed to the check below. Record the category in the release PR and include the checked position for manual releases. Confirm the live placement with the link. If the order changed, recheck any specific neighbour Ajin requested before merging.
+
+- **Direct uploads** through the standalone Mac app and automatic prose folder keep Regular without a new prompt. The prose builder uses the published excerpt or opening paragraph when no custom introduction exists. Check the opening and Continue reading link.
 - **Other placements** use the manual release path below. After adding the source on the feature branch, run `python3 _scripts/piece.py category SLUG opener` (or `regular`, `deep`, `archive`), then the usual batch check. This command changes only the editorial source. To use an exception from day one, prepare it before publication instead of triggering the automatic uploader first.
 - **New interactive work** needs a viewer entry in `content/browse.json`. Leave the reviewed `sequence` alone.
 - **Choose a gap** for an assisted Regular or Deep release by looking at its neighbours. Before building, you can add a mapping such as `"new-piece": "wireless-charging"` to `place_after` in `content/browse.json`. Automatic placement skips to the end of a protected group. Once a work joins, its position is recorded. Future builds keep earlier pieces in order.
-- **Before release**, run `python3 _scripts/piece.py check`. Include the changes to `_scripts/browse_releases.json` with Home, the viewer pages and `browse/turns.json`. The cartoon and prose publishers handle this automatically. Check Home, the new piece’s neighbours and a return visit on a phone. Confirm that removing the additions from the new order restores the previous order exactly.
+- **Manual check** from a branch based on current `origin/master` runs as `python3 _scripts/piece.py check --category-shared SLUG=ROLE`. Repeat the flag for each new work. The flag verifies the choice against the viewer, including the default Regular slot. It does not set the category. Omit it for edits with no new works. If a preview already recorded the wrong placement, discard only the unpublished record changes and rebuild. Include the changes to `_scripts/browse_releases.json` with Home, the viewer pages and `browse/turns.json`. The cartoon and prose publishers handle this automatically. Check Home, the new piece’s neighbours and a return visit on a phone. Confirm that removing the additions from the new order restores the previous order exactly.
 - **After the tenth publication**, flag the [Archive indicator review](VIEWER.md#archive-indicator-review) to Ajin. The count includes new Archive-only works. It excludes edits, rebuilds and reclassifications. Leave the interface unchanged pending that conversation.
 - **Retiring from rotation** keeps the archive and published reader. For full withdrawal remove the work and its category, preserving historical placement IDs for other works that follow them. Check that the public entry, reader and links are gone.
 
@@ -95,11 +101,11 @@ Neither workflow uses AI or needs Codex tokens when run directly. An agent remai
 
 ## Publishing with an agent
 
-Ajin can attach a finished cartoon and ask to publish. Use her chosen title or get her approval once before publishing; provide the accessible description and use the supplied image unchanged. For an ordinary single cartoon release, use the **same publisher as the Mac app**, from the current checkout on the Mac with its installed Python:
+Ajin can attach a finished cartoon and ask to publish. Use her chosen title or get her approval once before publishing; provide the accessible description and use the supplied image unchanged. For a single cartoon in the default Regular slot, after sharing that placement, use the **same publisher as the Mac app**, from the current checkout on the Mac with its installed Python:
 
 ```sh
 python3 _scripts/cartoon_publisher.py --image '/path/to/approved.png' \
-  --title 'Approved title' --alt 'Describe the scene and its relevant words.'
+  --title 'Approved title' --alt 'Describe the scene and its relevant words.' --category-shared regular
 ```
 
 Share the canonical live link only when the command confirms the deployment and the public image. If it fails, check whether the PR has already merged and inspect saved progress; resume with exactly the same approved inputs, rather than starting a second release. This command publishes: do not run it for a preview. Social posting is separate and never automatic.
@@ -116,7 +122,7 @@ Choose the permanent home by what the reader does, not by whether the page conta
 
 Preview the canonical page and any requested viewer placement together. For a viewer placement, add its entry under `entries` in `content/browse.json`; don't add interactive work to the still-image catalog just to make it show up. The viewer supplies the masthead and navigation, so hide duplicate site branding inside the embed while retaining the standalone page's own discreet way home. Prefer a still fallback when a cartoon needs interaction to reveal its full artwork.
 
-Run `python3 _scripts/piece.py check` before committing. It includes the [cold mobile opening check](MAINTENANCE.md#mobile-performance) for new and edited interactive pieces. Review the first drawing and first interaction in the phone viewer. Record the mobile results and explain any slow opening in the release PR.
+Run the [category check](#what-gets-featured) before committing. It includes the [cold mobile opening check](MAINTENANCE.md#mobile-performance) for new and edited interactive pieces. Review the first drawing and first interaction in the phone viewer. Record the mobile results and explain any slow opening in the release PR.
 
 Use the [maintainer checks for interactive work](MAINTENANCE.md#interactive-release-checks) and the [manual release steps](#manual-exception-path) after approval. Do not run the cartoon app or drop anything into the prose release folder to test this path.
 
@@ -125,7 +131,7 @@ For Sillok, use the [shared reader release](VIEWER.md#sillok). The one-day openi
 ## Fixed defaults for images
 
 - New cartoons get their own reader and a newest-first Writing entry. Date defaults to today in Asia/Seoul; confirm it if a preview spans days. Future publication dates are rejected.
-- New cartoons enter the archives and the viewing sequence automatically as Regular. Same-date releases use catalog order (new additions first); undated cartoons come after dated work within the cartoon ordering.
+- New cartoons enter the archive. The viewer defaults to Regular unless another placement is set before the first build. Same-date releases use catalog order (new additions first); undated cartoons come after dated work within the cartoon ordering.
 - Every catalog cartoon is surfaced through Writing, the overview and native slides. The viewer swaps prepared slides in place and warms only neighbouring artwork. Swipe is an optional touch enhancement; native arrows must remain sufficient without JavaScript or when enhanced loading fails.
 - Preserve the complete image in lossless WebP with a clean filename, actual dimensions and pixel verification. The same batch check generates smaller screen copies automatically. Opening the art full size still uses the lossless original. Publish the intended artwork as supplied; the workflow does not add a byline to an unsigned image.
 - Hide external titles on readers, slides and the cartoon overview by default, even when a title adds context. Use `--show-title` only when Ajin explicitly requests a visible heading. Supplying a title alone does not opt in. Keep titles in Writing, URLs, sharing metadata and accessible headings; preserve separate captions. Never infer panel divisions from aspect ratio.
@@ -138,7 +144,7 @@ Use this for local previews, custom presentation, batch releases, edits, or an i
 
 1. Check Git status. Reuse the review worktree on a fresh feature branch from current `origin/master`; leave the canonical checkout available for the essay publisher. Inspect the supplied art, use Ajin’s approved title for publication, and prepare its accessible description and any explicit presentation options.
 2. For an image addition, run `add` or `illustrate` below for each image. Identical retries do nothing; conflicts stop without overwriting published content. Batch additions before checking.
-3. Run `check` **once per batch**, then `node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js` when cartoon navigation changes. The batch check rebuilds pages and sitemap, runs the test suite, checks generated output and internal links, and prints a short result. Inspect each changed reader on a phone and desktop. Use 375, 768 and 1280px for any new layout or stylesheet change. Confirm the joke is readable and complete; use the native enlargement link for fine detail.
+3. Run `check` **once per batch** with [one category declaration per new work](#what-gets-featured), then `node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js` when cartoon navigation changes. The batch check rebuilds pages and sitemap, runs the test suite, checks generated output and internal links, and prints a short result. Inspect each changed reader on a phone and desktop. Use 375, 768 and 1280px for any new layout or stylesheet change. Confirm the joke is readable and complete; use the native enlargement link for fine detail.
 4. Commit only this batch, push and create its PR. Run the existing PR checks. When publication is authorized, merge with the checked head SHA and wait for the latest Pages deployment, including any generated-root commit. Do not treat green tests or a pushed commit as a live release.
 5. Update the review checkout to deployed `origin/master`, run `verify-live` for the changed readers, and inspect the public result. Record the release and checks in the PR. Clean up the release worktree and give Ajin the live links. Leave the canonical checkout alone during an isolated release. If it needs synchronization, follow the separate [maintenance procedure](MAINTENANCE.md#publishing-and-routine-maintenance).
 
@@ -162,7 +168,7 @@ python3 _scripts/piece.py add '/path/to/image.png' \
 python3 _scripts/piece.py illustrate '/path/to/image.png' \
   --slug mug-shot-of-my-desk --alt 'Describe the illustration.'
 
-python3 _scripts/piece.py check
+python3 _scripts/piece.py check --category-shared a-title=regular
 node --test _scripts/test_cartoon_swipe.js _scripts/test_cartoon_navigation.js
 
 # After deployment, using the checkout at the deployed commit:
