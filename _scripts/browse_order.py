@@ -1,14 +1,12 @@
-"""Build the native first visit and the small, browser-local return plan."""
-from hashlib import sha256
+"""Preserve one editorial order across publications and visits."""
 from html import escape
 import json
-from pathlib import Path
 import re
 
 CATEGORIES = ("opener", "regular", "deep", "archive")
 INTRO = ("skip-silence", "about", "secondnest-pelican-55")
 PAIR = ("against-my-better-judgment", "without-my-better-judgment")
-SCRIPT = Path(__file__).with_name("browse_visits.js")
+REVIEW_AFTER = 10
 
 
 def prose_opening(item, excerpt):
@@ -64,70 +62,79 @@ def units(order):
         i += len(group)
 
 
-def first_visit(saved, entries):
-    base = saved["sequence"]
-    if not base or len(base) != len(set(base)):
+def shared_order(saved, entries, record):
+    """Replay previous insertions, then place only works joining this edition.
+
+    The record is a private working copy. Only the normal viewer build saves it.
+    Keep absent anchors during replay so a withdrawal cannot move their neighbours.
+    """
+    order = saved["sequence"].copy()
+    if not order or len(set(order)) != len(order):
         raise ValueError("The editorial sequence must contain distinct IDs")
-    active = {slug for slug, item in entries.items() if item.get("category") != "archive"}
-    baseline = [slug for slug in base if slug in active]
-    # An edited title/date never turns an original work into a new release.
-    releases = [s for s in entries if s in active and s not in base]
-    releases.sort(key=lambda s: (entries[s].get("day") or "", entries[s].get("release_order", 0)),
-                  reverse=True)
-    # A future downgrade should also move an early piece past the introduction.
-    deferred = [s for s in baseline[:6] if entries[s].get("category") == "deep"]
-    if deferred:
-        baseline = [s for s in baseline if s not in deferred]
-        baseline[10:10] = deferred
-    # If an original opener moves category, promote the next eligible original.
-    opening = next((s for s in baseline if entries[s].get("category") == "opener"), None)
-    if not opening:
+    published = record["published"]
+    insertions = record["insertions"]
+    known = set(order) | set(record["prior_archive"]) | set(published)
+    for slug, anchor in insertions.items():
+        if slug in order or (anchor is not None and anchor not in order):
+            raise ValueError(f"Broken placement for {slug} after {anchor}")
+        order.insert(0 if anchor is None else order.index(anchor) + 1, slug)
+
+    active = {s for s, item in entries.items() if item.get("category") != "archive"}
+    order = [s for s in order if s in active]
+    # Dates only order additions within this batch. Correcting a date later is safe.
+    pending = [s for s in entries if s not in known or (s in active and s not in order)]
+    pending.sort(key=lambda s: (entries[s].get("day") or "", entries[s].get("release_order", 0)),
+                 reverse=True)
+    for slug in reversed(pending):
+        role = entries[slug]["category"]
+        if slug not in known:
+            published[slug] = role
+        if role == "archive":
+            continue
+        anchor = saved.get("place_after", {}).get(slug)
+        if role == "opener":
+            if anchor is not None:
+                raise ValueError(f"{slug}: a new opener always starts the sequence")
+            index = 0
+        else:
+            # Insert after a complete group. Record the actual neighbour once.
+            minimum = 10 if role == "deep" else 1
+            target = 14 if role == "deep" else 6
+            gaps = []
+            index = 0
+            for group in units(order):
+                index += len(group)
+                gaps.append(index)
+            if anchor is not None:
+                if anchor not in order or order.index(anchor)+1 not in gaps:
+                    raise ValueError(f"{slug}: unavailable or protected placement after {anchor}")
+                index = order.index(anchor)+1
+                if index < minimum:
+                    raise ValueError(f"{slug}: place Deep work after the first ten stops")
+            else:
+                index = next((i for i in gaps if i >= target), len(order))
+                anchor = order[index-1] if index else None
+        insertions[slug] = anchor
+        order.insert(index, slug)
+
+    # Only withdrawing or reclassifying the lead can require a replacement.
+    lead = next((s for s in order if entries[s].get("category") == "opener"), None)
+    if lead is None:
         raise ValueError("Choose an opener in the editorial sequence")
-    baseline.remove(opening)
-    baseline.insert(0, opening)
-    early = [s for s in releases if entries[s]["category"] != "deep"]
-    head = baseline[:10]
-    for index, slug in zip((4, 8), early):
-        if index < len(head):
-            head[index] = slug
-    pending = [s for s in releases if s not in head]
-    result = list(head)
-    # Displaced pieces remain in circulation. Start at #13, then every fifth place.
-    next_slot = 13
-    for group in units([s for s in baseline if s not in head]):
-        if pending and len(result)+1 >= next_slot:
-            result.append(pending.pop(0))
-            next_slot = len(result) + 5
-        result.extend(group)
-    result.extend(pending)
-    if len(result) != len(active) or set(result) != active:
+    if order[0] != lead:
+        order.remove(lead)
+        order.insert(0, lead)
+    if len(order) != len(active) or set(order) != active:
         raise ValueError("A viewer entry was lost or repeated")
-    list(units(result))
-    return result, releases
+    list(units(order))
+    return order
 
 
-def compile_plan(saved, entries, order, releases):
-    # The first-visit pager is fully static. Return navigation needs only IDs and link labels.
-    plan = dict(first=order, releases=releases,
-                openers=[s for s in dict.fromkeys(saved["return_openers"] + order)
-                         if s in order and entries[s].get("category") == "opener"],
-                deep=[s for s in order if entries[s].get("category") == "deep"],
-                mix=[s for s in saved["return_mix"] if s in order],
-                intro=INTRO, pair=PAIR, titles=[entries[s]["title"] for s in order])
-    data = json.dumps(plan, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    js = SCRIPT.read_text().replace("/* PLAN */", data)
-    version = sha256(js.encode()).hexdigest()[:12]
-    for slug, item in entries.items():
-        if slug in order or item.get("archive_viewer"):
-            item["rotation_version"] = version
-    entries[order[0]]["rotation_source"] = js
-    return js
-
-
-def head(item, home=False):
-    if home:
-        # Decide before the first paint or any analytics. No network request on Home.
-        return '<script data-home-visit>' + item["rotation_source"] + '</script>'
-    if "rotation_version" not in item:
-        return ""
-    return f'<script defer src="/browse/rotation.js?v={item["rotation_version"]}"></script>'
+def review_status(record):
+    count = len(record["published"])
+    if record.get("reviewed"):
+        return "Archive indicator review completed."
+    if count >= REVIEW_AFTER:
+        return (f"REVIEW DUE after {count} publications. Revisit the Archive indication "
+                "with Ajin (VIEWER.md, option C). No automatic UI change.")
+    return f"Archive indicator review (C): {count}/{REVIEW_AFTER} new publications."

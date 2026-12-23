@@ -83,7 +83,8 @@ class HomeBuildTest(unittest.TestCase):
         self.assertEqual(entries[sequence[0]]["category"], "opener")
         self.assertIn('href="/browse/archive.html" target="_self"', output)
         self.assertIn(f'href="{build_browse.route(sequence[1])}" target="_self" rel="next"', output)
-        self.assertIn('Illustrations generated with AI.', output)
+        if entries[sequence[0]].get('art'):
+            self.assertIn('Illustrations generated with AI.', output)
         self.assertNotIn('/is/running/', output)
         self.assertNotIn('content="noindex', output)
 

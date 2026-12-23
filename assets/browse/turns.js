@@ -30,19 +30,17 @@
     if (!response.ok) return;
     data = await response.json();
   } catch { return; }
-  const {sequence: first, pieces} = data;
-  const count = first.length;
-  // The visit planner owns the order. Read it again after each display,
-  // visibility change or history restore. Storage can be disabled.
+  // Use the same published order as the native links, including on return visits.
+  const {sequence: order, pieces} = data;
+  const count = order.length;
   const offset = (id, side) => {
-    const order = window.ajinVisitOrder || first;
     const i = order.indexOf(id);
     return order[((i < 0 && side < 0 ? 0 : i) + side + count) % count];
   };
   // A rolling deploy can briefly serve a new catalogue with old wrappers.
   if (!pieces[initial] || pieces[offset(initial,1)]?.url !== next.pathname ||
       pieces[offset(initial,-1)]?.url !== prev.pathname ||
-      random.dataset.random !== first.filter(id => id !== initial).join(',')) return;
+      random.dataset.random !== order.filter(id => id !== initial).join(',')) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const conserve = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
   const slots = new Map();
@@ -297,7 +295,7 @@
       link.setAttribute('aria-label',label + ', ' + item.title);
     }
     random.href = pieces[offset(id,2)].url;
-    random.dataset.random = first.filter(slug => slug !== id).join(',');
+    random.dataset.random = order.filter(slug => slug !== id).join(',');
     announceOpening(slots.get(id));
     document.dispatchEvent(new CustomEvent('ajin:display',{detail:id}));
   }

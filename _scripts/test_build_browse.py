@@ -49,7 +49,7 @@ class ViewingSequenceTest(unittest.TestCase):
         self.assertEqual(len(seq), len(set(seq)))
         self.assertEqual(entries[seq[0]]['category'], 'opener')
         self.assertNotIn('about', saved['categories'])
-        self.assertIn('data-home-visit', browse.home())
+        self.assertNotIn('data-home-visit', browse.home())
         self.assertIn('data-piece-id="' + seq[0] + '"', browse.home())
         for slug in seq:
             page = browse.pager(slug, seq, entries)
@@ -75,7 +75,8 @@ class ViewingSequenceTest(unittest.TestCase):
                 browse.build_writes, 'collect_items', return_value=[article, *records]):
             seq, entries = browse.catalogue()
             self.assertEqual(seq[:4], original[:4])
-            self.assertEqual((seq[4], seq[8]), ('fresh-cartoon', 'fresh-article'))
+            self.assertEqual([s for s in seq if s in original], original)
+            self.assertLess(seq.index('fresh-cartoon'), seq.index('fresh-article'))
             self.assertEqual(set(seq), set(original) | {'fresh-cartoon', 'fresh-article'})
             self.assertEqual(entries['fresh-cartoon']['category'], 'regular')
             self.assertNotIn('A </script> test', browse.home())
@@ -90,8 +91,12 @@ class ViewingSequenceTest(unittest.TestCase):
         for n in (0, 1, 5, 10, 18, 55, 160):
             extra = {f'future-{i}': dict(category=('regular','opener','deep','archive')[i%4],
                                         day='2099-01-01', release_order=i) for i in range(n)}
-            seq, new = policy.first_visit(saved, items | extra)
-            self.assertEqual(seq[:4], current[:4])
+            record = self.record(current, items)
+            seq = policy.shared_order(saved, items | extra, record)
+            self.assertEqual([s for s in seq if s in current], current)
+            openers = [s for s in extra if extra[s]['category'] == 'opener']
+            self.assertEqual([s for s in seq if s in openers], openers[::-1])
+            self.assertEqual(seq[0], openers[-1] if openers else current[0])
             self.assertEqual(seq.index(policy.PAIR[1])-seq.index(policy.PAIR[0]), 4)
             i = seq.index(policy.INTRO[0])
             self.assertEqual(tuple(seq[i:i+3]), policy.INTRO)
@@ -99,11 +104,44 @@ class ViewingSequenceTest(unittest.TestCase):
             self.assertEqual(set(seq), set(current) | expected)
             self.assertEqual(len(seq), len(set(seq)))
             self.assertFalse(any(s in extra and extra[s]['category']=='deep' for s in seq[:10]))
-            self.assertEqual(set(new), expected)
+            self.assertEqual(set(record['published']), set(extra))
+            self.assertEqual(policy.shared_order(saved, items | extra, record), seq)
+        record = self.record(current, items)
         del items[current[0]]
-        seq, _ = policy.first_visit(saved, items)
+        seq = policy.shared_order(saved, items, record)
         self.assertNotIn(current[0], seq)
         self.assertEqual(items[seq[0]]['category'], 'opener')
+
+    @staticmethod
+    def record(sequence, entries):
+        return dict(prior_archive=sorted(set(entries)-set(sequence)), published={}, insertions={})
+
+    def test_named_placements_and_retired_neighbours(self):
+        from browse_order import INTRO, shared_order
+        seq, entries = browse.catalogue()
+        record = self.record(seq, entries)
+        saved = dict(sequence=seq, place_after={'first-new':seq[5], 'next-new':'first-new'})
+        entries['first-new'] = dict(category='regular')
+        one = shared_order(saved, entries, record)
+        self.assertEqual(one[6], 'first-new')
+        entries['next-new'] = dict(category='regular')
+        two = shared_order(saved, entries, record)
+        self.assertEqual(two[7], 'next-new')
+        entries['first-new']['category'] = 'archive'
+        self.assertEqual(shared_order(saved, entries, record), [s for s in two if s != 'first-new'])
+        del entries['first-new']
+        self.assertEqual(shared_order(saved, entries, record)[6], 'next-new')
+        self.assertEqual(len(record['published']), 2)
+        for anchor in ('missing', INTRO[0]):
+            saved['place_after']['bad'] = anchor
+            with self.assertRaisesRegex(ValueError, 'placement'):
+                shared_order(saved, entries | {'bad':dict(category='regular')}, json.loads(json.dumps(record)))
+
+    def test_publication_record_includes_all_sources(self):
+        record = json.loads((browse.ROOT / browse.RECORD).read_text())
+        previous = json.dumps(record)
+        browse.catalogue(record)
+        self.assertEqual(json.dumps(record), previous, 'Build and commit the publication record')
 
     def test_invalid_roles_and_unviewable_additions_are_rejected(self):
         import browse_order as policy
@@ -118,6 +156,8 @@ class ViewingSequenceTest(unittest.TestCase):
         saved = json.loads((browse.ROOT / "content/browse.json").read_text())
         # Test a new publishing run against the current catalogue as its starting point.
         saved["sequence"] = sequence
+        record = self.record(sequence, entries)
+        order = sequence
         batch = ["regular", "regular", "deep", "opener", "archive",
                  "deep", "regular", "regular", "opener", "regular"]
         records = {}
@@ -133,11 +173,18 @@ class ViewingSequenceTest(unittest.TestCase):
             else:
                 item["frame"] = item["url"]
             entries[slug] = item
-        policy.assign(saved, entries, records)
-        order, releases = policy.first_visit(saved, entries)
-        self.assertEqual(order[:4], sequence[:4])
-        self.assertEqual((order[4], order[8]), ("example-10", "example-9"))
-        self.assertEqual(releases, [f"example-{n}" for n in range(10, 0, -1) if n != 5])
+            policy.assign(saved, entries, records)
+            before = order
+            order = policy.shared_order(saved, entries, record)
+            self.assertEqual([s for s in order if s != slug], before)
+            self.assertEqual(order[0], slug if role == 'opener' else before[0])
+            self.assertEqual(len(record["published"]), n)
+            self.assertEqual("REVIEW DUE" in policy.review_status(record), n == 10)
+            # A fresh build with the recorded placements and a date edit must agree.
+            record = json.loads(json.dumps(record))
+            entries[slug]["day"] = "1999-01-01"
+            self.assertEqual(policy.shared_order(saved, entries, record), order)
+        self.assertEqual(order[:2], ["example-9", "example-4"])
         self.assertEqual(len(order), len(sequence)+9)
         self.assertNotIn("example-5", order)
         self.assertEqual(entries["example-5"]["category"], "archive")
@@ -223,8 +270,10 @@ class ArchiveNavigationTest(unittest.TestCase):
 class EngagementPlacementTest(unittest.TestCase):
     def test_home_and_tall_cartoon_share_the_stable_viewer(self):
         sequence, entries = browse.catalogue()
-        for slug, page in ((sequence[0], browse.home()),
-                           ("when-you-grow-up-poor", browse.article("when-you-grow-up-poor", entries["when-you-grow-up-poor"], sequence, entries))):
+        pages = [("when-you-grow-up-poor", browse.article("when-you-grow-up-poor", entries["when-you-grow-up-poor"], sequence, entries))]
+        if entries[sequence[0]].get("art"):
+            pages.append((sequence[0], browse.home()))
+        for slug, page in pages:
             with self.subTest(slug=slug):
                 self.assertIn(f'data-piece-id="{slug}"', page)
                 self.assertIn(f'data-share-url="https://ajin.im/browse/{slug}.html"', page)

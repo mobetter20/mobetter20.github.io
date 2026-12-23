@@ -48,23 +48,26 @@ The app launcher points to that checkout's script, so ordinary source updates ta
 
 ## What gets featured
 
-Publish the work once. Its category sets where it may appear during a visit. **Regular** is automatic for a new still, a published essay or comedy, and a viewer-ready interactive entry. The Writing selection and Home share card stay independent. The archive keeps publication order.
+Everyone sees the same sequence. Keep the four editorial categories across formats. The Writing selection and Home share card stay independent. Archive keeps publication order.
 
 | Category | Placement |
 |---|---|
-| Opener (`opener`) | Can start a return visit. A newcomer can understand the premise immediately. |
-| Regular (`regular`) | Main sequence, including early release slots. |
-| Deep discovery (`deep`) | Give it room later in a visit. Use for work that needs time or context. |
+| Opener (`opener`) | A new Opener becomes Home for everyone. The previous opener follows it. |
+| Regular (`regular`) | Join the main sequence at a chosen gap. The automatic placement is after six stops. |
+| Deep discovery (`deep`) | Give work that needs more time a later gap, after at least ten stops. The default is after fourteen. |
 | Archive only (`archive`) | Publicly available through the archive and its own links. Excluded from Previous, Next, swipes and Random. |
 
 Use the same decision across formats. For an agent-assisted release, mention the proposed category with the preview and carry through any choice Ajin has made. A piece can be revised later. The private review is an editorial snapshot. Changes go live through this repository's release process.
 
 - **Ordinary releases** need no extra file or prompt. The cartoon app and prose folder use Regular. The prose builder uses the published excerpt or opening paragraph when no custom introduction exists. Check the opening and Continue reading link.
 - **Other placements** use the manual release path below. After adding the source on the feature branch, run `python3 _scripts/piece.py category SLUG opener` (or `regular`, `deep`, `archive`), then the usual batch check. This command changes only the editorial source. To use an exception from day one, prepare it before publication instead of triggering the automatic uploader first.
-- **New interactive work** needs a viewer entry in `content/browse.json`. Leave the reviewed `sequence` alone. The release builder slots the piece automatically. Check both a fresh visit and a return on a phone, including how the piece sits next to other work.
-- **Retiring from rotation** keeps the archive and published reader. Withdrawal from the site is separate. Remove the category and old sequence references when removing a work entirely.
+- **New interactive work** needs a viewer entry in `content/browse.json`. Leave the reviewed `sequence` alone.
+- **Choose a gap** for an assisted Regular or Deep release by looking at its neighbours. Before building, you can add a mapping such as `"new-piece": "wireless-charging"` to `place_after` in `content/browse.json`. Automatic placement skips to the end of a protected group. Once a work joins, its position is recorded. Future builds keep earlier pieces in order.
+- **Before release**, run `python3 _scripts/piece.py check`. Include the changes to `_scripts/browse_releases.json` with Home, the viewer pages and `browse/turns.json`. The cartoon and prose publishers handle this automatically. Check Home, the new piece’s neighbours and a return visit on a phone. Confirm that removing the additions from the new order restores the previous order exactly.
+- **After the tenth publication**, flag the [Archive indicator review](VIEWER.md#archive-indicator-review) to Ajin. The count includes new Archive-only works. It excludes edits, rebuilds and reclassifications. Leave the interface unchanged pending that conversation.
+- **Retiring from rotation** keeps the archive and published reader. For full withdrawal remove the work and its category, preserving historical placement IDs for other works that follow them. Check that the public entry, reader and links are gone.
 
-[Viewer ordering and tests](VIEWER.md#source-and-navigation) describe how a batch accumulates and how a returning reader catches up.
+[Viewer ordering and tests](VIEWER.md#source-and-navigation) explain publication order, protected groups and browser checks.
 
 Writing has two independent essay slots: the top slot above Scientist currently shows **An Open Letter to Jensen Huang From His Leather Jacket**; the lower brief shows **A good time to be Randall Flagg.** The selected comedy features include **Wife Evolves Into a Scarier Pokemon** and **Step on Me Please**. The editorial baseline in `content/browse.json` stays fixed during routine releases.
 

@@ -81,7 +81,7 @@ In GA4 Admin, register **event-scoped** custom dimensions for `piece_id`, `piece
 
 | Area | Owning source | Generated output or presentation |
 |---|---|---|
-| Home viewer and archive | `content/browse.json`, image catalog, `_scripts/build_browse.py` | `_scripts/build_root.py` calls the viewer build for Home. `_scripts/browse_order.py` and `_scripts/browse_visits.js` generate the first visit and browser-local return order. Include `browse/rotation.js` in viewer releases. Home’s share image is separate. |
+| Home viewer and archive | `content/browse.json`, source catalogs, `_scripts/browse_releases.json` | `_scripts/browse_order.py` places new works. `_scripts/build_browse.py` records the placements and rebuilds pages and `browse/turns.json`. `_scripts/build_root.py` reads the same order without changing the publication record. Home’s share image is separate. See [the ten-piece review](VIEWER.md#archive-indicator-review). |
 | Writing selection and Browse all | `templates/writing.html`, `_scripts/paper_site.py`, image/comedy catalogs and essay sources | `_scripts/build_sections.py` writes `is/writing/index.html`. |
 | Cartoon collection and slides | `content/image-pieces.json`, `_scripts/cartoon_collection.py`, `assets/paper/cartoons.css`, `assets/paper/cartoons.js` | `_scripts/build_sections.py` writes overview and native slide routes. |
 | Image readers | `content/image-pieces.json`, `_scripts/image_pieces.py` | `_scripts/build_sections.py` writes `is/writing/<slug>/index.html`; `assets/paper/image-pieces.css` and `writes.css` style it. |
