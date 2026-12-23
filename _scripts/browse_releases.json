@@ -123,10 +123,12 @@
   ],
   "published": {
     "an-objective-assessment": "regular",
-    "a-quiet-enthusiast": "regular"
+    "a-quiet-enthusiast": "regular",
+    "room-for-improvement": "regular"
   },
   "insertions": {
     "an-objective-assessment": "wireless-charging",
-    "a-quiet-enthusiast": "wireless-charging"
+    "a-quiet-enthusiast": "wireless-charging",
+    "room-for-improvement": "wireless-charging"
   }
 }
