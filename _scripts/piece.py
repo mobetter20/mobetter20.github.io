@@ -179,7 +179,7 @@ def check() -> None:
     run(['node', '--test', '_scripts/test_cartoon_swipe.js', '_scripts/test_cartoon_navigation.js', '_scripts/test_analytics.js', '_scripts/test_share.js',
          '_scripts/test_browse_random.js', '_scripts/test_browse_visits.js'])
     run([sys.executable, '_scripts/build_sections.py', '--check'])
-    run([sys.executable, '_scripts/build_browse.py', '--check'])
+    print(run([sys.executable, '_scripts/build_browse.py', '--check']).rstrip())
     run([sys.executable, '_scripts/build_root.py', '--check-home'])
     links = run([sys.executable, '_scripts/check_links.py'])
     print(next((line for line in links.splitlines() if line.startswith('OK:')), links.strip()))
@@ -235,7 +235,7 @@ def verify_live(routes: list[str], *, root: Path = ROOT, reader=fetch, cartoon_s
         source = local_path(route, root).read_text()
         parser.feed(source)
         if '/assets/browse/turns.js?' in source:
-            paths.update(('/browse/rotation.js', '/browse/turns.json'))
+            paths.update(('/assets/browse/turns.js', '/browse/turns.json'))
         paths.update(url for url in parser.paths if
                      not cartoon_slug or not url.startswith(f'/{cartoon_displays.BASE}/') or
                      url.startswith(f'/{cartoon_displays.BASE}/{cartoon_slug}/'))

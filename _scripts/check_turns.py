@@ -73,9 +73,6 @@ def run(browser, origin, full=False, slow=False, targets=()):
         assert actual[1] <= 3 and actual[2] == 1 and actual[3] <= 1, (id,actual)
         assert actual[4] == 355 and actual[5] >= 500 and actual[6] <= 620, (id,actual)
         assert actual[7:] == [pieces[seq[(i+1)%len(seq)]]['url'],pieces[seq[max(i,0)-1]]['url'],id,375,375], (id,actual)
-        if id in seq:
-            assert page.evaluate("JSON.parse(localStorage.getItem('ajin-reading-v1')).seen.at(-1)") == id, id
-        assert page.evaluate("window.ajinVisitOrder") == seq
         if errors:
             raise AssertionError((id,errors[:6]))
     def open_at(id=None):
@@ -94,7 +91,8 @@ def run(browser, origin, full=False, slow=False, targets=()):
         swipe(cdp,dx=-22)
         page.wait_for_timeout(290)
         check(seq[0],True)
-        assert page.evaluate("JSON.parse(localStorage.getItem('ajin-reading-v1')).seen") == seq[:1]
+        assert page.evaluate("localStorage.getItem('ajin-reading-v1')") is None
+        assert page.evaluate("sessionStorage.getItem('ajin-route-v1')") is None
         assert page.evaluate("JSON.parse(sessionStorage.getItem('ajin-random-visit-v1')).seen") == seq[:1]
         swipe(cdp)
         check(seq[1])
@@ -293,27 +291,27 @@ def run(browser, origin, full=False, slow=False, targets=()):
                 assert before==frame.locator('#piece').inner_html()
             print('PASS out and back',id,flush=True)
         page.emulate_media(reduced_motion='reduce')
-        open_at()
-        step(seq[1])
+        # Check a known Share-enabled work even when a future opener owns its own footer.
+        share_id = next(s for s in seq if 'class="share-button"' in pieces[s]['html'])
+        open_at(seq[seq.index(share_id)-1])
+        step(share_id)
         assert page.locator(ACTIVE).evaluate('n=>n.getAnimations().length')==0
         page.evaluate("Object.defineProperty(navigator,'share',{value:d=>{window.shared=d;return Promise.resolve()}})")
         page.locator(ACTIVE+' .share-button').click()
-        assert page.evaluate('window.shared?.url')=='https://ajin.im'+pieces[seq[1]]['url']
+        assert page.evaluate('window.shared?.url')=='https://ajin.im'+pieces[share_id]['url']
         print('PASS reduced motion and current Share URL',flush=True)
-        # Start a new visit with the same local reading history. Keep the
-        # chosen visit order, including protected groups, across in-place turns.
-        first = seq
+        # Simulate a reader upgrading mid-session with an old personalised route.
         page.evaluate("""ids => {
-          localStorage.setItem('ajin-reading-v1', JSON.stringify({initial:ids,seen:ids.slice(0,4)}));
+          localStorage.setItem('ajin-reading-v1', JSON.stringify({initial:ids,seen:ids.slice(0,16)}));
           sessionStorage.clear();
-        }""",first)
-        page.goto(origin+'/',wait_until='commit')
-        page.wait_for_url('**/browse/*.html',wait_until='domcontentloaded')
-        page.wait_for_function('!!window.ajinTurn')
-        seq = page.evaluate('window.ajinVisitOrder')
-        assert set(seq)==set(first) and len(seq)==len(first) and seq[0] not in first[:4]
-        check(seq[0])
-        assert page.evaluate("JSON.parse(localStorage.getItem('ajin-reading-v1')).seen") == first[:4]+seq[:1]
+          sessionStorage.setItem('ajin-route-v1', JSON.stringify({time:Date.now(),order:ids.slice().reverse()}));
+        }""",seq)
+        open_at()
+        open_at(seq[4])
+        step(seq[5])
+        page.evaluate("sessionStorage.clear()")
+        open_at()
+        assert page.evaluate("JSON.parse(localStorage.getItem('ajin-reading-v1')).seen") == seq[:16]
         swipe(cdp)
         check(seq[1])
         step(seq[2])
@@ -336,7 +334,7 @@ def run(browser, origin, full=False, slow=False, targets=()):
         if archive:
             open_at(archive)
             step(seq[0])
-        print('PASS return opener, swipe, links, history, Random, direct and archive arrivals',flush=True)
+        print('PASS shared order on return, swipe, links, history, Random, direct and archive arrivals',flush=True)
         assert not errors,errors[:5]
     except Exception:
         print('Failure at',page.url,errors[:4],page.evaluate("({slug:document.body.dataset.slug,views:window.views?.slice(-4)})"),flush=True)
