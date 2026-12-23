@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "a-quiet-enthusiast",
+      "title": "A Quiet Enthusiast",
+      "published_date": "2026-12-23",
+      "image": "/assets/paper/pieces/a-quiet-enthusiast.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "A birdwatcher spots a tiny kingfisher beside a winding river. At home, they watch the Tour de France on TV. A handful of cyclists follow a winding road through rolling fields. “I like my hobbies to involve an enormous amount of countryside and a very small amount of incident.”",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "an-objective-assessment",
       "title": "An Objective Assessment",
       "published_date": "2026-12-23",
