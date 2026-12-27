@@ -190,7 +190,6 @@ def main():
     parser.add_argument('--step', nargs=2, action='append', metavar=('CONTROL', 'NEW_STATE'),
                         help='tap/click then require a newly visible selector. Repeat for a sequence.')
     args = parser.parse_args()
-    catalog = json.loads((ROOT / CATALOG).read_text())
     draft = None
     if args.draft:
         path = args.draft.resolve()
@@ -202,8 +201,10 @@ def main():
             draft = path  # Only serve this specific file outside the checkout.
             url = '/__draft__.html'
         slugs = ['draft']
-        catalog['entries']['draft'] = {'frame': url, 'url': url, 'title': path.stem}
+        entries = {'draft': {'frame': url, 'url': url, 'title': path.stem}}
     else:
+        catalog = json.loads((ROOT / CATALOG).read_text())
+        entries = catalog['entries']
         slugs = list(dict.fromkeys(args.slugs)) or changed(catalog, args.base)
     if (args.step or args.motion) and len(slugs) != 1:
         parser.error('--step and --motion expect one work')
@@ -213,7 +214,7 @@ def main():
     if not slugs:
         return
     for slug in slugs:
-        item = catalog['entries'].get(slug, {})
+        item = entries.get(slug, {})
         if not re.fullmatch('[a-z0-9-]+', slug) or not item.get('frame'):
             parser.error(f'Unknown interactive piece: {slug}')
     if args.list:
@@ -234,7 +235,7 @@ def main():
         browser = pw.chromium.launch(executable_path=chrome)
         try:
             for slug in slugs:
-                item = catalog['entries'][slug]
+                item = entries[slug]
                 routes = [('draft', item['url'])] if args.draft else [
                     ('viewer', f'/browse/{slug}.html'), qa.standalone(item)]
                 rows = []

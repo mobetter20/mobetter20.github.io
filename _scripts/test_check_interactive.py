@@ -10,6 +10,26 @@ def catalog(path='/is/writing/story/'):
 
 
 class MobileChecks(unittest.TestCase):
+    def test_standalone_draft_needs_only_the_checker_files(self):
+        from pathlib import Path
+        import shutil
+        import subprocess
+        import sys
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / '_scripts'
+            scripts.mkdir()
+            for name in ('check_interactive.py', 'interactive_qa.py'):
+                shutil.copyfile(Path(__file__).with_name(name), scripts / name)
+            draft = root / 'new piece.html'
+            draft.write_text('<button>Start</button>')
+            selected = subprocess.check_output(
+                [sys.executable, '_scripts/check_interactive.py', '--quick',
+                 '--draft', draft.name, '--list'], cwd=root, text=True)
+            self.assertEqual(selected.strip(), 'draft')
+
     def test_new_or_replaced_embeds(self):
         old = {'entries': {}, 'sequence': []}
         self.assertEqual(list(perf.selected(catalog(), old, [])), ['story'])

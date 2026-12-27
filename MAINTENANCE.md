@@ -138,7 +138,7 @@ Then open `http://127.0.0.1:8745/is/writing/`. Use an available port and stop th
 
 #### Quick interactive preview
 
-Run these from the repository root after [installing Playwright](#mobile-performance). A quick pass skips the throttled timing runs. The optional report is a single local HTML file with screenshots, which must stay outside the checkout.
+Before sharing a new or changed interactive preview, run the quick check with its real controls after [installing Playwright](#mobile-performance). Quick mode skips throttled timings. For a draft without a checkout, copy just `_scripts/check_interactive.py` and `_scripts/interactive_qa.py` from the same revision into a temporary `_scripts/` directory. Run from its parent. Registered pieces need the built site. Save optional HTML screenshot reports outside the checkout.
 
 ```sh
 python3 _scripts/check_interactive.py breakfast-reading --quick --report /tmp/preview.html
