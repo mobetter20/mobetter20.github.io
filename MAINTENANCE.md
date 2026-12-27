@@ -136,6 +136,20 @@ Then open `http://127.0.0.1:8745/is/writing/`. Use an available port and stop th
 - In a browser, exercise the primary interaction on phone and desktop, both standalone and in the viewer. Check keyboard and touch as applicable, assets and no-JavaScript behavior, and that the outer pager is distinct from controls inside the work. Confirm the intended archive and section links. Don't move or duplicate the masthead to fix an embed; see the [standalone footer and embed example](https://github.com/mobetter20/mobetter20.github.io/pull/281).
 - Use the usual PR and Pages verification after approval. Recheck both public entry points and the assets the interaction actually uses. The read-only byte verifier does not follow every iframe or inspect assets loaded by game scripts; list the canonical and viewer routes explicitly and use a browser to catch what the byte check cannot.
 
+#### Quick interactive preview
+
+Run these from the repository root after [installing Playwright](#mobile-performance). A quick pass skips the throttled timing runs. The optional report is a single local HTML file with screenshots, which must stay outside the checkout.
+
+```sh
+python3 _scripts/check_interactive.py breakfast-reading --quick --report /tmp/preview.html
+python3 _scripts/check_interactive.py --draft /tmp/piece.html --quick --step '#play' '#playing' --motion '#stage'
+```
+
+- Use `--draft` with a trusted HTML file before registration. It checks only the standalone work. Use a self-contained file outside the repository or a path inside the checkout for local assets. The checker never edits the source or publishes a preview.
+- For a new interaction, give `--step` the control selector and a selector that becomes visible only after the action. Repeat for more steps. Use `--motion` on a fixed region whose pixels should change within two seconds. Replace the sample selectors with the piece's own. Save repeatable steps in `STEPS` in `_scripts/interactive_qa.py` so future checks pick them up. Unscripted interactions are explicitly left for manual review.
+- Registered works open in the real viewer and at their canonical URL at 375 × 620, 390 × 844, 768 × 1024 and 1280 × 800. External originals use the local copy only. The checker tests the pager's reachability and opens Next. It uses touch on the smaller screens and a mouse on desktop.
+- Inspect failures for overflow, unreachable scripted controls, script errors, failed assets and navigation problems. Vertical story scrolling is allowed. Check clipping warnings against the design. Emulated Chromium checks still need a visual review for timing, composition and device-specific behavior. Start with the short summary. Open screenshots or trace a failing selector only when needed.
+
 ### Mobile performance
 
 The standard build and `build_browse.py --check` cover every generated opening and the horizontal viewer catalogue. The batch command runs `check_turns.py --changed` for edited interactives. The release PR runs the full traversal even for a still cartoon or a change of order. The tests use a loopback server and block external traffic. Run the following for a viewer change.
@@ -147,7 +161,7 @@ python3 _scripts/check_turns.py --slow
 
 The first walks the ring by touch and checks each archive-only viewer. The second exercises a shorter route at 4 Mbps with 120 ms latency and a 2× CPU slowdown. Both test reversals, rapid turns, Share, history, reduced motion and interaction state. Check the [viewer instructions](VIEWER.md#adding-a-piece-to-the-horizontal-viewer) on a phone as well. A complete document can still be waiting for artwork. The preview picker must stay out of the release.
 
-Run the batch check before committing. It measures changed interactive pieces registered in `content/browse.json` in both the 375 × 620 viewer and the standalone page. It detects added or changed frame paths and changes inside a piece’s directory. A change only to navigation order or generated wrappers doesn’t trigger a run. For shared assets, custom routes or a change already committed, name each affected slug explicitly.
+Run the batch check before committing. It measures changed interactive pieces registered in `content/browse.json` in both the 375 × 620 viewer and the standalone page. It detects added or changed frame and canonical paths and changes inside either directory. A change to the checker itself runs Wireless Charging as a replay test if no work changed. A change only to navigation order or generated wrappers doesn’t trigger a run. For shared assets, custom routes or a change already committed, name each affected slug explicitly.
 
 Install Playwright in the Python environment used for publication. Use installed Chrome or Chromium, set `AJIN_CHROME` to a browser executable, or install the matching browser with Playwright. Ordinary cartoon and prose checks need no browser installation.
 
@@ -158,7 +172,7 @@ python3 _scripts/check_interactive.py --list
 python3 _scripts/check_interactive.py a-long-way-back
 ```
 
-Pull requests repeat the test against their merge base. Each result is the median of three fresh Chromium contexts with 4 Mbps down, 120 ms latency and 2× CPU slowdown. The preview serves local files with compressed text and blocks outside traffic. It excludes neighbours requested after page load. The content time is the first contentful paint inside the work measured from navigation, so a masthead alone does not count. Load time is the browser load event. Neither guarantees the scene is ready to use.
+Pull requests repeat the layout and timing checks for changed works against their merge base. Each timing result is the median of three fresh Chromium contexts with 4 Mbps down, 120 ms latency and 2× CPU slowdown. The preview serves local files with compressed text and blocks outside traffic. It excludes neighbours requested after page load. The content time is the first contentful paint inside the work measured from navigation, so a masthead alone does not count. Load time is the browser load event. Neither guarantees the scene is ready to use.
 
 Review missing paint, paint over 1.5 seconds, load over 2 seconds or more than 800 kB transferred for the opening. These are review targets. A timing outlier alone does not fail a release. Fix failed loads, missing frames and script errors. Inspect the opening and exercise the first action under throttling, including a quick swipe or scroll. Check that captions start with the art, later scenes arrive in time and reduced motion still works. Prefer lossless compression, prioritise the first scene and defer later assets. Keep original artwork, accessible fallbacks and intentional pauses intact. Record the result and any tradeoff in the PR.
 

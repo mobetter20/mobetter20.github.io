@@ -1,4 +1,4 @@
-"""Cold mobile openings of local interactive works in the actual ajin.im reader."""
+"""Check an interactive work in the ajin.im reader and on its own, or preview a local draft."""
 import argparse
 import functools
 import gzip
@@ -13,7 +13,9 @@ import socket
 from statistics import median
 import subprocess
 import threading
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
+
+import interactive_qa as qa
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = 'content/browse.json'
@@ -27,6 +29,12 @@ def selected(catalog, previous, files):
             return set(data["sequence"])
         return {s for s, item in data["entries"].items()
                 if data["categories"].get(s, "archive" if item.get("archive_viewer") else "regular") != "archive"}
+
+    def touched(path):
+        source = urlsplit(path).path.lstrip('/')
+        prefix = source if source.endswith('/') else source.rpartition('/')[0] + '/'
+        return any(f == source or f.startswith(prefix) for f in files)
+
     viewers = active(catalog)
     existing = active(previous)
     for slug, item in catalog['entries'].items():
@@ -34,12 +42,10 @@ def selected(catalog, previous, files):
         if not frame or not (slug in viewers or item.get('archive_viewer')):
             continue
         old = previous['entries'].get(slug, {})
-        source = urlsplit(frame).path.lstrip('/')
-        prefix = source if source.endswith('/') else source.rpartition('/')[0] + '/'
         added = (slug in viewers and slug not in existing) or (
             item.get('archive_viewer') and not old.get('archive_viewer'))
-        if (added or frame != old.get('frame') or
-                any(f == source or f.startswith(prefix) for f in files)):
+        if (added or frame != old.get('frame') or item.get('url') != old.get('url') or
+                touched(frame) or touched(qa.standalone(item)[1])):
             yield slug
 
 
@@ -49,7 +55,16 @@ def changed(catalog, base):
     old = json.loads(git('show', f'{base}:{CATALOG}'))
     files = git('diff', '--name-only', '-z', base, '--').split('\0')
     files += git('ls-files', '--others', '--exclude-standard', '-z').split('\0')
-    return sorted(selected(catalog, old, set(files)))
+    return targets(catalog, old, set(files))
+
+
+def targets(catalog, old, files):
+    slugs = sorted(selected(catalog, old, files))
+    # Keep the browser check alive when a PR changes only the checker itself.
+    runner = {'_scripts/check_interactive.py', '_scripts/interactive_qa.py'}
+    if not slugs and runner.intersection(files) and catalog['entries'].get('wireless-charging', {}).get('frame'):
+        return ['wireless-charging']
+    return slugs
 
 
 @functools.lru_cache(maxsize=128)
@@ -75,12 +90,17 @@ class Preview(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        path = ROOT / unquote(urlsplit(self.path).path).lstrip('/')
+        request = unquote(urlsplit(self.path).path).lstrip('/')
+        draft = getattr(self.server, 'draft', None)
+        if draft and request != '__draft__.html':
+            self.send_error(404)
+            return
+        path = draft or ROOT / request
         if path.is_dir():
             path /= 'index.html'
         path = path.resolve()
-        if (not path.is_relative_to(ROOT) or not path.is_file() or
-                any(part.startswith('.') for part in path.relative_to(ROOT).parts)):
+        if not draft and (not path.is_relative_to(ROOT) or not path.is_file() or
+                          any(part.startswith('.') for part in path.relative_to(ROOT).parts)):
             self.send_error(404)
             return
         data, mime, encoded = payload(path)
@@ -112,18 +132,10 @@ TIMINGS = """() => {
 
 
 def measure(browser, origin, path, embedded):
-    context = browser.new_context(viewport={'width': 375, 'height': 620},
-                                  is_mobile=True, has_touch=True, device_scale_factor=2.6,
-                                  service_workers='block')
     errors = []
+    context = qa.local_context(browser, origin, (375, 620), errors, scale=2.6)
     try:
-        context.add_init_script("""if (['https://ajin.im','http://ajin.im'].includes(location.origin))
-          localStorage.setItem('_notrack', '1')""")
-        # Only localhost. Keep analytics, third-party scripts and network noise out.
-        context.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin + '/') else r.abort())
         page = context.new_page()
-        page.on('pageerror', lambda e: errors.append(str(e)))
-        page.on('response', lambda r: errors.append(f'{r.status} {r.url}') if r.status >= 400 else None)
         cdp = context.new_cdp_session(page)
         cdp.send('Network.enable')
         cdp.send('Network.emulateNetworkConditions', dict(
@@ -162,6 +174,7 @@ def report(label, samples):
         prefix = '::warning::' if os.getenv('GITHUB_ACTIONS') else 'REVIEW: '
         line = prefix + line
     print(line, flush=True)
+    return line
 
 
 def main():
@@ -170,36 +183,87 @@ def main():
     parser.add_argument('--base', default='HEAD')
     parser.add_argument('--list', action='store_true', help='only list affected slugs')
     parser.add_argument('--runs', type=int, default=3, choices=range(1, 11))
+    parser.add_argument('--quick', action='store_true', help='skip cold timing samples during iteration')
+    parser.add_argument('--report', type=Path, help='save a self-contained HTML review outside the checkout')
+    parser.add_argument('--draft', type=Path, help='check a trusted local HTML file before registration')
+    parser.add_argument('--motion', metavar='SELECTOR', help='require visible change in a fixed artwork area')
+    parser.add_argument('--step', nargs=2, action='append', metavar=('CONTROL', 'NEW_STATE'),
+                        help='tap/click then require a newly visible selector. Repeat for a sequence.')
     args = parser.parse_args()
     catalog = json.loads((ROOT / CATALOG).read_text())
-    slugs = args.slugs or changed(catalog, args.base)
+    draft = None
+    if args.draft:
+        path = args.draft.resolve()
+        if args.slugs or not path.is_file() or path.suffix.lower() != '.html':
+            parser.error('--draft expects a local HTML file and no slugs')
+        if path.is_relative_to(ROOT):
+            url = '/' + quote(path.relative_to(ROOT).as_posix())
+        else:
+            draft = path  # Only serve this specific file outside the checkout.
+            url = '/__draft__.html'
+        slugs = ['draft']
+        catalog['entries']['draft'] = {'frame': url, 'url': url, 'title': path.stem}
+    else:
+        slugs = list(dict.fromkeys(args.slugs)) or changed(catalog, args.base)
+    if (args.step or args.motion) and len(slugs) != 1:
+        parser.error('--step and --motion expect one work')
+    if args.report and (args.report.resolve().is_relative_to(ROOT) or args.report.suffix.lower() != '.html'
+                        or args.report.resolve() == draft):
+        parser.error('choose a separate .html report file outside the repository')
     if not slugs:
         return
+    for slug in slugs:
+        item = catalog['entries'].get(slug, {})
+        if not re.fullmatch('[a-z0-9-]+', slug) or not item.get('frame'):
+            parser.error(f'Unknown interactive piece: {slug}')
     if args.list:
         print(*slugs, sep='\n')
         return
     try:
-        from playwright.sync_api import sync_playwright
+        from playwright.sync_api import Error, sync_playwright
     except ImportError:
         parser.error('Interactive changes found. Install Playwright and Chromium as described in MAINTENANCE.md.')
     chrome = os.getenv('AJIN_CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
+    turns = {} if args.draft else json.loads((ROOT / 'browse/turns.json').read_text())
+    results, timings = [], []
+    failed = False
     with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Preview) as server, sync_playwright() as pw:
+        server.draft = draft
         threading.Thread(target=server.serve_forever, daemon=True).start()
         origin = f'http://127.0.0.1:{server.server_port}'
         browser = pw.chromium.launch(executable_path=chrome)
         try:
             for slug in slugs:
-                item = catalog['entries'].get(slug, {})
-                if not re.fullmatch('[a-z0-9-]+', slug) or not item.get('frame'):
-                    parser.error(f'Unknown interactive piece: {slug}')
-                routes = [('standalone', item['frame'], False)]
-                routes.insert(0, ('viewer', f'/browse/{slug}.html', not item.get('entrance_card')))
-                for mode, path, embedded in routes:
-                    report(f'{slug} ({mode})', [measure(browser, origin, path, embedded)
-                                                for _ in range(args.runs)])
+                item = catalog['entries'][slug]
+                routes = [('draft', item['url'])] if args.draft else [
+                    ('viewer', f'/browse/{slug}.html'), qa.standalone(item)]
+                rows = []
+                for mode, path in routes:
+                    if not args.quick:
+                        embedded = mode == 'viewer' and not item.get('entrance_card')
+                        label = f'{slug} ({mode})'
+                        try:
+                            line = report(label, [measure(browser, origin, path, embedded)
+                                                 for _ in range(args.runs)])
+                        except (ValueError, Error) as exc:
+                            failed = True
+                            line = f'FAIL {label} · {str(exc).splitlines()[0]}'
+                            print(line, flush=True)
+                        timings.append(line)
+                    for size in qa.SIZES:
+                        rows.append(qa.inspect(browser, origin, path, mode, slug, item, size, turns,
+                                               capture=bool(args.report), steps=args.step, motion=args.motion))
+                if not qa.summarize(slug, rows):
+                    failed = True
+                results.extend(rows)
         finally:
             browser.close()
             server.shutdown()
+    if args.report:
+        qa.write_report(args.report, results, timings)
+        print('Review saved to', args.report)
+    if failed:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':
