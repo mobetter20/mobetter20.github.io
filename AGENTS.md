@@ -6,6 +6,8 @@ Static site hosted on GitHub Pages. Ajin's writing, cartoons, worlds and builds.
 
 ## With the preview or title options
 
+Before sharing a new or revised interactive HTML preview, run the [quick check](MAINTENANCE.md#quick-interactive-preview) and exercise the main action. Report any untested behavior.
+
 For **each new ajin.im viewer piece**, recommend **Opener, Regular, Deep discovery or Archive only** to Ajin with the first publication preview or title suggestions. Give one reason and say where it would go in the current sequence. Ask about title and placement together. If the title is settled and placement was missed, raise it before publishing. Carry forward Ajin’s choice across retries. Never silently assume Regular. Follow the [category check](PUBLISHING.md#what-gets-featured) on every assisted release, including manual GitHub releases.
 
 ## Maintenance documentation
