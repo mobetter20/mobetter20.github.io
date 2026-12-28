@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "next-stop-2027",
+      "title": "Next Stop, 2027",
+      "published_date": "2026-12-28",
+      "image": "/assets/paper/pieces/next-stop-2027.webp",
+      "width": 1229,
+      "height": 1584,
+      "alt": "What a new year feels like. At age 7, a child stands on a spaceship seat, gazing in awe as Earth marked 1997 gives way to a ringed planet marked 1998. At age 36, the same traveller checks their phone as the train arrives at 2027, one stop from 2026.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "room-for-improvement",
       "title": "Room for Improvement",
       "published_date": "2026-12-23",
