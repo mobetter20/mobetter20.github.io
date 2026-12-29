@@ -14,6 +14,7 @@
   "i-cant-watch-tv-without-doing-math",
   "a-life-in-seasons",
   "compound-regret",
+  "princess-maker",
   "intellectual-constipation",
   "breakfast-reading",
   "personal-boundaries",
@@ -237,6 +238,14 @@
    "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"Compound Regret\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">Compound Regret</h1><figure class=\"drawing \" style=\"--ratio:1.00000\"><a href=\"/assets/paper/pieces/compound-regret.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/compound-regret.webp\" srcset=\"/assets/paper/cartoon-display/compound-regret/480.webp 480w, /assets/paper/cartoon-display/compound-regret/640.webp 640w, /assets/paper/cartoon-display/compound-regret/960.webp 960w, /assets/paper/cartoon-display/compound-regret/1254.webp 1254w\" sizes=\"(max-width: 600px) 100vw, min(864px, 75.00vh)\" alt=\"A bitten sandwich on a red velvet cushion under a glass dome. The text reads: ‘I paid $20 for this sandwich. I’ve regretted it 25 times. Emotionally, I’m out $500.’\" width=\"1254\" height=\"1254\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"compound-regret\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"Compound Regret\" data-share-url=\"https://ajin.im/browse/compound-regret.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
    "format": "cartoon",
    "surface": "viewer",
+   "warm": false
+  },
+  "princess-maker": {
+   "title": "What Was Princess Maker Doing in the Children’s Section?",
+   "url": "/browse/princess-maker.html",
+   "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"What Was Princess Maker Doing in the Children’s Section?\"><div class=\"page-contents\"><article class=\"reading text\"><div class=\"manuscript excerpt\"><p class=\"writing-label\">is writing</p><h1>What Was Princess Maker Doing in the Children’s Section?</h1><div class=\"prose\"><p>In 2024, Japanese video game publisher Bliss Brain announced that it would be delaying the PlayStation release of Princess Maker 2 Regeneration to comply with ethical standards. Among the necessary adjustments were the removal of items that enlarged a child’s breasts and the option to marry your adopted daughter.</p></div><div class=\"row-piece text-tail\"><a href=\"/browse/read/princess-maker.html\" target=\"_self\" data-piece-action=\"piece_continue_reading\" class=\"continue\">Continue reading →</a><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"princess-maker\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"What Was Princess Maker Doing in the Children’s Section?\" data-share-url=\"https://ajin.im/writes/princess-maker/\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></article></div></main>",
+   "format": "essay",
+   "surface": "preview",
    "warm": false
   },
   "intellectual-constipation": {

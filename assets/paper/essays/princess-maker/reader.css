@@ -1,0 +1,94 @@
+/* Princess Maker: the approved illustrated essay reader. Shared base is writes.css. */
+:root{--game-rule:#c3a8af;--game-paper:#fcf3f1;--game-ink:#62444d}
+html{scroll-behavior:smooth}
+.read-page .shell{padding-block:2.5rem 1.5rem}
+
+
+.read-page .head{padding:0}
+.read-page h1{font-size:2.65rem;margin:0 0 1.45rem;line-height:1.09;text-wrap:balance}
+.read-page .post-subtitle{font-size:1.3rem;line-height:1.4;margin:0 0 2rem;max-width:34rem}
+.read-page .body{overflow-wrap:break-word}
+.read-page .body h2{font-size:1.58rem;line-height:1.25;margin:2.6rem 0 .9rem;text-wrap:balance}
+.read-page .body .cite{font:500 .62rem/1 var(--mono);vertical-align:super;white-space:nowrap;padding-left:.18em}
+.read-page .body .cite a{text-decoration:none}
+.read-page .body .cite a:hover{text-decoration:underline}
+.read-page .body figure{margin:1.7rem 0 2rem;min-width:0}
+.read-page .body .eyebrow,.read-page .body .figure-note,.read-page .body .table-sources{font:400 .69rem/1.5 var(--mono);color:var(--soft);margin:0 0 .75rem;letter-spacing:0}
+.read-page .body .figure-note{margin:.6rem 0 0}
+.read-page .body .figure-note a{color:var(--soft)}
+.read-page .body .achievement{padding:.9rem 1rem 1.05rem;background:var(--game-paper);border:1px solid var(--game-rule)}
+.read-page .body .achievement .eyebrow{color:var(--game-ink)}
+.read-page .body .achievement blockquote{padding:0;margin:0;border:0;color:var(--ink);font-style:normal}
+.read-page .body .achievement blockquote p{margin:0;line-height:1.35}
+.read-page .body .achievement blockquote strong{font-weight:600;font-size:1.5rem}
+.read-page .body .screenshot img{display:block;width:100%;height:auto;border:1px solid var(--line-soft)}
+.read-page .body .quote p{margin:0;font-size:1.35rem;line-height:1.48}
+.read-page .body .endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0;gap:1px;list-style:none;background:var(--game-rule);border:1px solid var(--game-rule)}
+.read-page .body .endings li{display:flex;justify-content:center;align-items:center;text-align:center;min-height:3.5rem;padding:.6rem .4rem;margin:0;background:var(--game-paper);color:var(--ink);font-size:1.06rem;line-height:1.2;overflow-wrap:normal}
+.read-page .body .data{margin:1rem 0 .4rem}
+.read-page .body table{width:100%;border-collapse:collapse;font-size:1.05rem;line-height:1.3;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.read-page .body th,.read-page .body td{padding:.66rem .35rem;text-align:right;border-bottom:1px solid var(--line-soft)}
+.read-page .body th:first-child{text-align:left}
+.read-page .body thead th{font:500 .64rem/1.4 var(--mono);color:var(--soft);vertical-align:bottom}
+.read-page .body td{font-family:var(--mono);font-size:.83rem;white-space:nowrap;color:var(--ink)}
+.read-page .body tbody th{font-weight:500;color:var(--ink)}
+.read-page .body .table-sources{margin:.35rem 0 1.4rem}
+.read-page .body .table-label{margin:1.6rem 0 .4rem;font-size:1.12rem}
+.read-page .body .korean-quote{font-family:system-ui,sans-serif;font-size:1.5rem;line-height:1.3;color:var(--ink);margin:1.25rem 0 .3rem}
+.read-page .body .translation{font-size:1.34rem;margin:0 0 1.5rem}
+.read-page .body .closing{margin-bottom:3rem}
+.sources{border-top:1px solid var(--line);padding-top:1.15rem;font:400 .73rem/1.65 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.read-page .sources h2{font:500 .8rem/1.5 var(--mono);margin:0 0 .75rem}
+.sources ol{margin:0;padding-left:1.5rem}
+.sources li{margin:.35rem 0}.sources a{color:var(--blue);text-decoration-thickness:.5px;text-underline-offset:2px}
+.preview-note{border-top:1px solid var(--line-soft);padding-top:1rem;margin-top:1.4rem}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:480px){
+ .read-page .shell{padding:1.6rem 1.25rem 2rem}
+
+ .read-page h1{font-size:2.12rem}
+ .read-page .body{font-size:1.2rem}
+ .read-page .post-subtitle{font-size:1.18rem;margin-bottom:1.65rem}
+ .read-page .body h2{font-size:1.47rem}
+ .read-page .body .endings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .read-page .body .endings li{min-height:3.15rem}
+ .read-page .body th,.read-page .body td{padding:.58rem .18rem}
+ .read-page .body thead th{font-size:.58rem}
+ .read-page .body td{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.read-page .shell{padding-top:0}body{background:white}}
+
+/* Minimal reader experiment: evidence is content, not a decorative panel. */
+.read-page .body .source-link{color:var(--blue);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.14em;text-decoration-thickness:1px}
+.read-page .body .source-link:hover{ text-decoration-color:var(--blue) }
+.read-page .body .achievement{padding:.12rem 0 .2rem 1rem;border:0;border-left:2px solid var(--line);background:none}
+.read-page .body .achievement .eyebrow{color:var(--soft);margin-bottom:.45rem}
+.read-page .body .achievement blockquote strong{font-size:1.35rem}
+.read-page .body .achievement blockquote p{font-size:1.22rem;line-height:1.45}
+.read-page .body .endings{display:grid;gap:.5rem 1rem;border:0;background:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 .7rem;border-bottom:1px solid var(--line-soft)}
+.read-page .body .endings li{justify-content:flex-start;align-items:baseline;text-align:left;border:0;background:none;padding:0;min-height:0;font-size:1.1rem;line-height:1.35}
+.read-page .body .endings li:first-child,.read-page .body .endings li:nth-child(2),.read-page .body .endings li:nth-child(3){padding-top:.3rem}
+.read-page .body .screenshot img{border:none}
+.read-page .body .table-sources a{color:var(--blue);text-decoration-color:var(--line)}
+.read-page .body strong{font-weight:600}
+@media(max-width:480px){.read-page .body .endings{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .9rem}.read-page .body .endings li{font-size:1.07rem}.read-page .body .endings li:nth-child(3){padding-top:0}}
+
+.read-page .body .cite{font:400 .65rem/1 var(--mono);vertical-align:super;white-space:nowrap;padding-left:.14em;color:var(--soft)}
+.read-page .body .cite a{color:var(--soft);text-decoration:none}
+.read-page .body .cite a:hover,.read-page .body .cite a:focus-visible{color:var(--blue);text-decoration:underline}
+.read-page .body .achievement-source img{width:min(100%,330px);height:auto}
+.read-page .body .historical-photo img{width:min(100%,300px);height:auto;margin:0 auto}
+.read-page .body .historical-photo .figure-note{max-width:300px;margin:.6rem auto 0}
+
+.read-page .body .manual-excerpt img{width:min(100%,370px);height:auto;margin:0 auto}
+.read-page .body .manual-excerpt .figure-note{max-width:370px;margin:.6rem auto 0}
+.read-page .body .education-screen img,.read-page .body .interview-portrait img{width:100%;height:auto}
+
+.read-page .body .achievement-source img{width:min(100%,330px);height:auto}
+.read-page .body .primary-quote{font-size:1.45rem;line-height:1.38;margin:1.35rem 0 .9rem;color:var(--ink)}
+.read-page .body .fujitsu-excerpt{margin:.65rem 0 1.85rem}
+.read-page .body .fujitsu-excerpt img{width:100%;height:auto;border:1px solid var(--line-soft)}
+
+.read-page .shell > .back{display:inline-block;margin-bottom:2.1rem}
+@media(max-width:480px){.read-page .shell > .back{margin-bottom:1.6rem}}

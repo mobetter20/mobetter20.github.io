@@ -19,7 +19,9 @@ WRITES_ROOT = REPO_ROOT / "writes"
 # Hand-built essays the generator does not render. They live at /writes/<slug>/.
 # (every-few-years moved to seoulcrushing.com/every-few-years/ on 2026-06-08;
 # /writes/ + /wrote/every-few-years/ are now redirect stubs.)
-BESPOKE_ESSAYS: list[dict] = []
+BESPOKE_ESSAYS: list[dict] = [
+    {'slug': 'princess-maker', 'title': 'What Was Princess Maker Doing in the Children’s Section?', 'order': 3.5, 'date': '2026-12-29', 'excerpt': 'In 2024, Japanese video game publisher Bliss Brain announced that it would be delaying the PlayStation release of Princess Maker 2 Regeneration to comply with ethical standards. Among the necessary adjustments were the removal of items that enlarged a child’s breasts and the option to marry your adopted daughter.'},
+]
 
 NOTE_HTML = '# a running log of thoughts. the comedy years &rarr; <a href="/wrote/">ajin.im/wrote</a>'
 
