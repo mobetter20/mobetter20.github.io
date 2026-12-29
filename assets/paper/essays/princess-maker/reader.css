@@ -45,7 +45,7 @@ html{scroll-behavior:smooth}
 a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:480px){
  .read-page .shell{padding:1.6rem 1.25rem 2rem}
- 
+
  .read-page h1{font-size:2.12rem}
  .read-page .body{font-size:1.2rem}
  .read-page .post-subtitle{font-size:1.18rem;margin-bottom:1.65rem}
