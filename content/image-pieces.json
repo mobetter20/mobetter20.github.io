@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "unnecessary-exertion",
+      "title": "Unnecessary Exertion",
+      "published_date": "2026-12-29",
+      "image": "/assets/paper/pieces/unnecessary-exertion.webp",
+      "width": 1122,
+      "height": 1402,
+      "alt": "A mint-green character uses a portable shoehorn on a gym bench, then runs uphill on a treadmill. Started taking a shoehorn to the gym. I like to decide when the exertion begins.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "my-tech-of-the-year-2026",
       "title": "My Tech of the Year 2026",
       "published_date": "2026-12-29",
