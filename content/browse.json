@@ -123,7 +123,8 @@
     "instrument-debug-u"
   ],
   "place_after": {
-    "unnecessary-exertion": "i-cant-watch-tv-without-doing-math"
+    "unnecessary-exertion": "i-cant-watch-tv-without-doing-math",
+    "an-acquired-taste": "sillok"
   },
   "categories": {
     "8-things-my-husband-doesn-t-know-about-me": "deep",
@@ -136,6 +137,7 @@
     "active-listening": "opener",
     "against-my-better-judgment": "regular",
     "an-accidental-education": "regular",
+    "an-acquired-taste": "regular",
     "an-attentive-landlord": "regular",
     "an-offer-to-remember": "archive",
     "an-open-letter-to-jensen-huang-from-his-leather-jacket": "deep",
