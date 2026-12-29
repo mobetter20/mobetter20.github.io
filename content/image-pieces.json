@@ -3,12 +3,23 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "my-tech-of-the-year-2026",
+      "title": "My Tech of the Year 2026",
+      "published_date": "2026-12-29",
+      "image": "/assets/paper/pieces/my-tech-of-the-year-2026.webp",
+      "width": 1122,
+      "height": 1402,
+      "alt": "My tech of the year 2026: The portable shoehorn. A red shoehorn. Honourable mentions: Generative AI, Humanoid robotics, Autonomous driving.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "next-stop-2027",
       "title": "Next Stop, 2027",
       "published_date": "2026-12-28",
-      "image": "/assets/paper/pieces/next-stop-2027.webp",
-      "width": 1229,
-      "height": 1584,
+      "image": "/assets/paper/pieces/next-stop-2027-v2.webp",
+      "width": 1121,
+      "height": 1403,
       "alt": "What a new year feels like. At age 7, a child stands on a spaceship seat, gazing in awe as Earth marked 1997 gives way to a ringed planet marked 1998. At age 36, the same traveller checks their phone as the train arrives at 2027, one stop from 2026.",
       "caption": "",
       "featured": false
