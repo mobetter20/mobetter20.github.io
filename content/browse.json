@@ -122,7 +122,9 @@
     "austen-at-work",
     "instrument-debug-u"
   ],
-  "place_after": {},
+  "place_after": {
+    "unnecessary-exertion": "i-cant-watch-tv-without-doing-math"
+  },
   "categories": {
     "8-things-my-husband-doesn-t-know-about-me": "deep",
     "a-brief-employment-history": "opener",
@@ -352,6 +354,7 @@
     "thought-time-insight": "regular",
     "to-be-continued": "regular",
     "unevenly-shaped-apple": "regular",
+    "unnecessary-exertion": "regular",
     "unobstructed-views": "opener",
     "unsupervised": "opener",
     "water-cooler-topics-for-wfh-spouses": "regular",
