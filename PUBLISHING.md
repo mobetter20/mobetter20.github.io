@@ -136,7 +136,7 @@ For Sillok, use the [shared reader release](VIEWER.md#sillok). The one-day openi
 - Preserve the complete image in lossless WebP with a clean filename, actual dimensions and pixel verification. The same batch check generates smaller screen copies automatically. Opening the art full size still uses the lossless original. Publish the intended artwork as supplied; the workflow does not add a byline to an unsigned image.
 - Hide external titles on readers, slides and the cartoon overview by default, even when a title adds context. Use `--show-title` only when Ajin explicitly requests a visible heading. Supplying a title alone does not opt in. Keep titles in Writing, URLs, sharing metadata and accessible headings; preserve separate captions. Never infer panel divisions from aspect ratio.
 - An illustration belongs to its existing article. Keep that article's title, text, publication date, URL and archive position.
-- Existing credits and reader styles apply. Routine additions do not require new design options or a review of the whole site.
+- The still-cartoon credit appears only in the All Cartoons overview footer; do not add it again to individual pieces, slides, the viewer or archive. Existing reader styles and prose illustration credits apply. Routine additions do not require new design options or a review of the whole site.
 
 ## Manual exception path
 

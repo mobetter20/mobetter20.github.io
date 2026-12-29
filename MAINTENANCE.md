@@ -8,7 +8,7 @@ The writing release-folder contract is tracked at [_scripts/writes_publisher/REL
 
 **Deployment evidence:** The release PR records the approved diff, build checks and public-page verification. A local preview, a branch push and a successful build are not proof of a live release. Historical checkpoints below describe the state at that time.
 
-The current image inventory is [content/image-pieces.json](content/image-pieces.json), which generates the public Writing list and cartoon collection. Home and the mixed-format sequence follow the [reviewed categories](PUBLISHING.md#what-gets-featured). Credits sit at the bottom of the overview, slides and readers, not in entrance pages or a generic Writing footer.
+The current image inventory is [content/image-pieces.json](content/image-pieces.json), which generates the public Writing list and cartoon collection. Home and the mixed-format sequence follow the [reviewed categories](PUBLISHING.md#what-gets-featured). The still-cartoon credit sits only at the bottom of All Cartoons, not on individual readers, slides, the viewer, archive or entrance pages.
 
 Preview ordinary pages with a loopback-only static server from a worktree. A localhost preview is temporary; visitors use <https://ajin.im/> and <https://ajin.im/is/writing/#all>.
 
@@ -54,7 +54,7 @@ Keep the entire image and its native full-size link on the artwork itself, witho
 
 Hide external titles on individual readers, slides and the overview by default, including “When you grow up poor”. Ajin will include necessary setup or context in the image. Only an explicit request to display a particular title permits `show_title: true`; naming the piece does not. Its title stays in the browser tab, social/sharing metadata, Writing list and accessible heading, and its URL stays unchanged. Preserve existing separate captions, including Austen’s joke.
 
-The shared credit is **“Words and ideas by Ajin. Illustrations generated with AI.”** Its source is `CREDIT` in [_scripts/image_pieces.py](_scripts/image_pieces.py). It belongs at the bottom of cartoon overview, slides and individual readers. It does not belong on Home, the Writing selection, Browse all or a generic Writing footer.
+The shared credit is **“Words and ideas by Ajin. Illustrations generated with AI.”** Its source is `CREDIT` in [_scripts/image_pieces.py](_scripts/image_pieces.py). It belongs only at the bottom of the All Cartoons overview (/is/writing/cartoons/), as Ajin approved on December 29, 2026. Do not repeat it on any individual reader, slide, viewer, archive, Home or Writing selection. Existing prose illustration credits remain unchanged.
 
 At 375px, check the actual joke, including small lettering. Do you cycle? uses `mobile_panels: 2` to stack its complete left and right halves on phones while keeping the original strip on larger screens. Going to the Market now uses the supplied vertical replacement and has no panel override. Do not infer panel boundaries from aspect ratio alone. Children’s Museum remains one scene; its small age labels benefit from enlargement. Just Checking the Weather and On privilege are already arranged vertically.
 
@@ -66,7 +66,7 @@ Use one Share icon per piece with a 44px tap target. When the device cannot shar
 
 Cancelling the native menu does nothing to the visible interface. Clipboard success says “Copied” only after the write succeeds; if copying is blocked, a selected, readonly URL can be copied manually. Without JavaScript the controls stay hidden. Use the control’s permanent, exact-piece URL. An embedded edition or off-site work usually needs its stable ajin.im viewer wrapper so recipients see the intended experience and can continue browsing. The browser share menu does not share image files or add tracking parameters.
 
-Keep Share in normal flow with the credit or destination link when available. Preserve the full opening height and fixed pager. A new same-origin embed may provide a persistent footer element with `data-piece-share-slot` or `data-piece-share-slot="dark"` on a dark surface. The viewer moves its existing control there after load. Without a matching slot the action follows the full-size frame. Use `IN_CONTENT` only when the original already owns the action. Check both the opening and the largest result on a 375 × 620 phone.
+Keep Share in normal flow in the existing piece footer, with a destination link when available. Preserve the full opening height and fixed pager. A new same-origin embed may provide a persistent footer element with `data-piece-share-slot` or `data-piece-share-slot="dark"` on a dark surface. The viewer moves its existing control there after load. Without a matching slot the action follows the full-size frame. Use `IN_CONTENT` only when the original already owns the action. Check both the opening and the largest result on a 375 × 620 phone.
 
 Long viewer openings use a 44px row with the destination link and Share. See [VIEWER.md](VIEWER.md). The shared implementation lives in `_scripts/engagement.py`, `assets/paper/engagement.{js,css}`, `assets/paper/share.js` and `assets/browse/piece-share.js`. Keep the same slug in `data-share-id` and the viewer's piece ID so the original and embedded surfaces report the right work.
 

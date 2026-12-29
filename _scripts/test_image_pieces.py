@@ -79,7 +79,7 @@ class ImagePiecesTest(unittest.TestCase):
         self.assertIn('aria-label="View First piece full size"', page)
         self.assertIn('width="7" height="9" alt="A first image"', page)
         self.assertIn('<figcaption>A caption</figcaption>', page)
-        self.assertIn(image_pieces.CREDIT, page)
+        self.assertNotIn(image_pieces.CREDIT, page)
         self.assertIn('property="og:image:width" content="7"', page)
         self.assertIn('name="twitter:card" content="summary_large_image"', page)
 
