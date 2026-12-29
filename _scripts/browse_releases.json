@@ -128,7 +128,8 @@
     "next-stop-2027": "regular",
     "my-tech-of-the-year-2026": "regular",
     "princess-maker": "deep",
-    "unnecessary-exertion": "regular"
+    "unnecessary-exertion": "regular",
+    "an-acquired-taste": "regular"
   },
   "insertions": {
     "an-objective-assessment": "wireless-charging",
@@ -137,6 +138,7 @@
     "next-stop-2027": "wireless-charging",
     "my-tech-of-the-year-2026": "wireless-charging",
     "princess-maker": "compound-regret",
-    "unnecessary-exertion": "i-cant-watch-tv-without-doing-math"
+    "unnecessary-exertion": "i-cant-watch-tv-without-doing-math",
+    "an-acquired-taste": "sillok"
   }
 }
