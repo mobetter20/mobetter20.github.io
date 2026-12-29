@@ -278,7 +278,8 @@ class EngagementPlacementTest(unittest.TestCase):
                 self.assertIn(f'data-piece-id="{slug}"', page)
                 self.assertIn(f'data-share-url="https://ajin.im/browse/{slug}.html"', page)
                 self.assertLess(page.index('</article>'), page.index('piece-share piece-engagement'))
-                self.assertLess(page.index('frame foot'), page.index('piece-share piece-engagement'))
+                self.assertLess(page.index('row-piece art-tail'), page.index('piece-share piece-engagement'))
+                self.assertNotIn('Words and ideas by Ajin. Illustrations generated with AI.', page)
                 self.assertLess(page.index('src="/analytics.js"'), page.index('src="/assets/paper/engagement.js?'))
                 self.assertNotIn('data-share-url="https://ajin.im/"', page)
 

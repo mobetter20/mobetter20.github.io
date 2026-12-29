@@ -6,6 +6,8 @@ import unittest
 import cartoon_collection
 import image_pieces
 import build_sitemap
+import build_browse
+import build_root
 
 
 class CartoonCollectionTest(unittest.TestCase):
@@ -73,6 +75,22 @@ class CartoonCollectionTest(unittest.TestCase):
                 for page in (reader, overview, slide):
                     self.assertIn(piece['caption'], page)
                     self.assertIn(piece['image'], page)
+
+    def test_cartoon_credit_belongs_only_to_the_collection_overview(self):
+        pieces = cartoon_collection.ordered(image_pieces.load_catalog())
+        pages = cartoon_collection.expected_pages()
+        for path, page in pages.items():
+            self.assertEqual(page.count(image_pieces.CREDIT),
+                             int(path == 'is/writing/cartoons/index.html'), path)
+        sequence, entries = build_browse.catalogue()
+        for slug, item in entries.items():
+            if item.get('art') and (slug in sequence or item.get('archive_viewer')):
+                viewer = build_browse.article(slug, item, sequence, entries)
+                self.assertNotIn(image_pieces.CREDIT, viewer, slug)
+                self.assertEqual(viewer.count('data-share-url='), 1, slug)
+        for view in ('All', 'Cartoons', 'Writing', 'Interactive'):
+            self.assertNotIn(image_pieces.CREDIT, build_browse.archive(sequence, entries, view))
+        self.assertNotIn(image_pieces.CREDIT, build_root.expected_root())
 
     def test_every_slide_shares_its_viewer(self):
         pieces = cartoon_collection.ordered(image_pieces.load_catalog())

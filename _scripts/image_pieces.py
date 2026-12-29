@@ -206,7 +206,6 @@ def render_piece(piece: dict) -> str:
         </a>
 {caption}      </figure>
       {actions}
-      <p class="piece-credit">{CREDIT}</p>
     </main>
     <footer class="site-foot piece-actions"><a class="back" href="/is/writing/#all" target="_self">← Back to writing</a></footer>
   </body>
