@@ -126,13 +126,15 @@
     "a-quiet-enthusiast": "regular",
     "room-for-improvement": "regular",
     "next-stop-2027": "regular",
-    "my-tech-of-the-year-2026": "regular"
+    "my-tech-of-the-year-2026": "regular",
+    "princess-maker": "deep"
   },
   "insertions": {
     "an-objective-assessment": "wireless-charging",
     "a-quiet-enthusiast": "wireless-charging",
     "room-for-improvement": "wireless-charging",
     "next-stop-2027": "wireless-charging",
-    "my-tech-of-the-year-2026": "wireless-charging"
+    "my-tech-of-the-year-2026": "wireless-charging",
+    "princess-maker": "compound-regret"
   }
 }
