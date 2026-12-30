@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "better-late-than-never",
+      "title": "Better Late Than Never",
+      "published_date": "2026-12-30",
+      "image": "/assets/paper/pieces/better-late-than-never.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Six panels compare age 3 with age 38. A crying child checks her stern mother’s expression and then sits quietly; as an adult, she sulks beside her older mother, who smiles and gently strokes her head. Caption: Mom has recently taken up gentle parenting.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "an-acquired-taste",
       "title": "An Acquired Taste",
       "published_date": "2026-12-29",
