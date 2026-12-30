@@ -124,7 +124,8 @@
   ],
   "place_after": {
     "unnecessary-exertion": "i-cant-watch-tv-without-doing-math",
-    "an-acquired-taste": "sillok"
+    "an-acquired-taste": "sillok",
+    "knowing-better": "my-tech-of-the-year-2026"
   },
   "categories": {
     "8-things-my-husband-doesn-t-know-about-me": "deep",
@@ -275,6 +276,7 @@
     "just-checking-the-weather": "regular",
     "karen-hawk": "archive",
     "kenbaiki": "deep",
+    "knowing-better": "regular",
     "little-moon": "regular",
     "livin-la-vida-local": "regular",
     "living-in-the-future-tense": "regular",

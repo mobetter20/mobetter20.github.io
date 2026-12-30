@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "knowing-better",
+      "title": "Knowing Better",
+      "published_date": "2026-12-30",
+      "image": "/assets/paper/pieces/knowing-better.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Three panels show a woman arguing with a man while a translucent version of herself steps away, pulls over a chair, and sits observing the argument. Text: I’d always assumed that once I became sufficiently self-aware, I’d stop behaving badly. It turns out you can watch yourself do it.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "better-late-than-never",
       "title": "Better Late Than Never",
       "published_date": "2026-12-30",

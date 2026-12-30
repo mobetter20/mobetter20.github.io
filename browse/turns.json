@@ -8,6 +8,7 @@
   "wireless-charging",
   "better-late-than-never",
   "my-tech-of-the-year-2026",
+  "knowing-better",
   "next-stop-2027",
   "room-for-improvement",
   "a-quiet-enthusiast",
@@ -191,6 +192,14 @@
    "title": "My Tech of the Year 2026",
    "url": "/browse/my-tech-of-the-year-2026.html",
    "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"My Tech of the Year 2026\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">My Tech of the Year 2026</h1><figure class=\"drawing \" style=\"--ratio:0.80029\"><a href=\"/assets/paper/pieces/my-tech-of-the-year-2026.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/my-tech-of-the-year-2026.webp\" srcset=\"/assets/paper/cartoon-display/my-tech-of-the-year-2026/480.webp 480w, /assets/paper/cartoon-display/my-tech-of-the-year-2026/640.webp 640w, /assets/paper/cartoon-display/my-tech-of-the-year-2026/960.webp 960w, /assets/paper/cartoon-display/my-tech-of-the-year-2026/1122.webp 1122w\" sizes=\"(max-width: 600px) 100vw, min(864px, 60.02vh)\" alt=\"My tech of the year 2026: The portable shoehorn. A red shoehorn. Honourable mentions: Generative AI, Humanoid robotics, Autonomous driving.\" width=\"1122\" height=\"1402\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"my-tech-of-the-year-2026\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"My Tech of the Year 2026\" data-share-url=\"https://ajin.im/browse/my-tech-of-the-year-2026.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
+   "format": "cartoon",
+   "surface": "viewer",
+   "warm": false
+  },
+  "knowing-better": {
+   "title": "Knowing Better",
+   "url": "/browse/knowing-better.html",
+   "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"Knowing Better\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">Knowing Better</h1><figure class=\"drawing \" style=\"--ratio:0.66667\"><a href=\"/assets/paper/pieces/knowing-better.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/knowing-better.webp\" srcset=\"/assets/paper/cartoon-display/knowing-better/480.webp 480w, /assets/paper/cartoon-display/knowing-better/640.webp 640w, /assets/paper/cartoon-display/knowing-better/960.webp 960w, /assets/paper/cartoon-display/knowing-better/1024.webp 1024w\" sizes=\"(max-width: 600px) 100vw, min(864px, 50.00vh)\" alt=\"Three panels show a woman arguing with a man while a translucent version of herself steps away, pulls over a chair, and sits observing the argument. Text: I’d always assumed that once I became sufficiently self-aware, I’d stop behaving badly. It turns out you can watch yourself do it.\" width=\"1024\" height=\"1536\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"knowing-better\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"Knowing Better\" data-share-url=\"https://ajin.im/browse/knowing-better.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
    "format": "cartoon",
    "surface": "viewer",
    "warm": false
