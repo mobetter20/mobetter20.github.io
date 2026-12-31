@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "the-good-life-per-night",
+      "title": "The Good Life, Per Night",
+      "published_date": "2026-12-31",
+      "image": "/assets/paper/pieces/the-good-life-per-night.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Three panels show the same idyllic countryside cottage. A mint-green guest enjoys tea and toast beside a sleeping cat; the mint guest rolls a suitcase away as a lavender guest arrives at the gate marked Holiday Cottage; lavender then enjoys exactly the same breakfast and view. Caption: Apparently, we can all have the life we want. Just not at the same time.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "local-delicacy",
       "title": "Local Delicacy",
       "published_date": "2026-12-31",
