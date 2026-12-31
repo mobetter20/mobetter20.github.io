@@ -28,6 +28,7 @@
   "of-my-own-making",
   "a-long-way-back",
   "i-know-mum",
+  "the-good-life-per-night",
   "skip-silence",
   "about",
   "secondnest-pelican-55",
@@ -354,6 +355,14 @@
    "title": "I Know, Mum",
    "url": "/browse/i-know-mum.html",
    "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"I Know, Mum\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">I Know, Mum</h1><figure class=\"drawing \" style=\"--ratio:0.57143\"><a href=\"/assets/paper/pieces/i-know-mum.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/i-know-mum.webp\" srcset=\"/assets/paper/cartoon-display/i-know-mum/480.webp 480w, /assets/paper/cartoon-display/i-know-mum/640.webp 640w, /assets/paper/cartoon-display/i-know-mum/948.webp 948w\" sizes=\"(max-width: 600px) 100vw, min(864px, 42.86vh)\" alt=\"A woman picks up a sponge: “I was just about to clean the sink.” Her mum appears in a thought bubble: “That sink needs cleaning.” She puts down the sponge and folds her arms: “Now I have to wait until it’s my idea again.”\" width=\"948\" height=\"1659\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"i-know-mum\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"I Know, Mum\" data-share-url=\"https://ajin.im/browse/i-know-mum.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
+   "format": "cartoon",
+   "surface": "viewer",
+   "warm": false
+  },
+  "the-good-life-per-night": {
+   "title": "The Good Life, Per Night",
+   "url": "/browse/the-good-life-per-night.html",
+   "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"The Good Life, Per Night\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">The Good Life, Per Night</h1><figure class=\"drawing \" style=\"--ratio:0.66667\"><a href=\"/assets/paper/pieces/the-good-life-per-night.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/the-good-life-per-night.webp\" srcset=\"/assets/paper/cartoon-display/the-good-life-per-night/480.webp 480w, /assets/paper/cartoon-display/the-good-life-per-night/640.webp 640w, /assets/paper/cartoon-display/the-good-life-per-night/960.webp 960w, /assets/paper/cartoon-display/the-good-life-per-night/1024.webp 1024w\" sizes=\"(max-width: 600px) 100vw, min(864px, 50.00vh)\" alt=\"Three panels show the same idyllic countryside cottage. A mint-green guest enjoys tea and toast beside a sleeping cat; the mint guest rolls a suitcase away as a lavender guest arrives at the gate marked Holiday Cottage; lavender then enjoys exactly the same breakfast and view. Caption: Apparently, we can all have the life we want. Just not at the same time.\" width=\"1024\" height=\"1536\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"the-good-life-per-night\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"The Good Life, Per Night\" data-share-url=\"https://ajin.im/browse/the-good-life-per-night.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
    "format": "cartoon",
    "surface": "viewer",
    "warm": false
