@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "playing-house",
+      "title": "Playing House",
+      "published_date": "2026-12-31",
+      "image": "/assets/paper/pieces/playing-house.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Two panels: a mint-green child plays with a dollhouse, where a little figure waters flowers. As an adult, the same character waters flowers inside a seaside holiday rental, beside a suitcase and sunhat. Text: As a child, I used to play house. Now I pay quite a lot of money to do it for two weeks a year.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "the-good-life-per-night",
       "title": "The Good Life, Per Night",
       "published_date": "2026-12-31",

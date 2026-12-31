@@ -134,7 +134,8 @@
     "knowing-better": "regular",
     "seoul-crushing-cartoon": "regular",
     "local-delicacy": "regular",
-    "the-good-life-per-night": "regular"
+    "the-good-life-per-night": "regular",
+    "playing-house": "regular"
   },
   "insertions": {
     "an-objective-assessment": "wireless-charging",
@@ -149,6 +150,7 @@
     "knowing-better": "my-tech-of-the-year-2026",
     "seoul-crushing-cartoon": "wireless-charging",
     "local-delicacy": "unnecessary-exertion",
-    "the-good-life-per-night": "i-know-mum"
+    "the-good-life-per-night": "i-know-mum",
+    "playing-house": "nonbinding-input"
   }
 }

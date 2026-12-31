@@ -38,6 +38,7 @@
   "competitive-frugality",
   "take-out-earbud",
   "nonbinding-input",
+  "playing-house",
   "an-accidental-education",
   "what-do-you-want-questions-from-my-fridge",
   "to-be-continued",
@@ -435,6 +436,14 @@
    "title": "Nonbinding Input",
    "url": "/browse/nonbinding-input.html",
    "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"Nonbinding Input\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">Nonbinding Input</h1><figure class=\"drawing \" style=\"--ratio:0.79900\"><a href=\"/assets/paper/pieces/nonbinding-input.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/nonbinding-input.webp\" srcset=\"/assets/paper/cartoon-display/nonbinding-input/480.webp 480w, /assets/paper/cartoon-display/nonbinding-input/640.webp 640w, /assets/paper/cartoon-display/nonbinding-input/960.webp 960w, /assets/paper/cartoon-display/nonbinding-input/1121.webp 1121w\" sizes=\"(max-width: 600px) 100vw, min(864px, 59.93vh)\" alt=\"Three panels. A green figure asks, “What do you think we should do?” A purple figure replies, “You decide,” then takes a sip from a mug. The green figure says, “I have. I always ask you afterwards.”\" width=\"1121\" height=\"1403\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"nonbinding-input\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"Nonbinding Input\" data-share-url=\"https://ajin.im/browse/nonbinding-input.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
+   "format": "cartoon",
+   "surface": "viewer",
+   "warm": false
+  },
+  "playing-house": {
+   "title": "Playing House",
+   "url": "/browse/playing-house.html",
+   "html": "<main id=\"main\" class=\"surface paper\" tabindex=\"-1\" aria-label=\"Playing House\"><div class=\"page-contents\"><article class=\"reading art\"><h1 class=\"sr\">Playing House</h1><figure class=\"drawing \" style=\"--ratio:0.66667\"><a href=\"/assets/paper/pieces/playing-house.webp\" target=\"_self\" class=\"enlarge\"><img class=\"whole\" src=\"/assets/paper/pieces/playing-house.webp\" srcset=\"/assets/paper/cartoon-display/playing-house/480.webp 480w, /assets/paper/cartoon-display/playing-house/640.webp 640w, /assets/paper/cartoon-display/playing-house/960.webp 960w, /assets/paper/cartoon-display/playing-house/1024.webp 1024w\" sizes=\"(max-width: 600px) 100vw, min(864px, 50.00vh)\" alt=\"Two panels: a mint-green child plays with a dollhouse, where a little figure waters flowers. As an adult, the same character waters flowers inside a seaside holiday rental, beside a suitcase and sunhat. Text: As a child, I used to play house. Now I pay quite a lot of money to do it for two weeks a year.\" width=\"1024\" height=\"1536\"><span class=\"sr\">Open full size</span></a></figure></article><div class=\"row-piece art-tail\"><div class=\"piece-share piece-engagement\" role=\"group\" aria-label=\"Share this piece\" data-share-id=\"playing-house\" hidden><span class=\"share-status\" role=\"status\" aria-atomic=\"true\"></span><button type=\"button\" class=\"share-button\" data-share-icon data-share-title=\"Playing House\" data-share-url=\"https://ajin.im/browse/playing-house.html\" aria-label=\"Share\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18.6 4.9L5.35 12l13.25 7.1\" stroke-width=\"1.45\"/><g stroke=\"none\" fill=\"currentColor\"><circle cx=\"18.6\" cy=\"4.9\" r=\"2.95\"/><circle cx=\"18.6\" cy=\"19.1\" r=\"2.95\"/><circle cx=\"5.35\" cy=\"12\" r=\"2.95\" fill=\"var(--share-red,#8d3e2c)\"/></g></svg></button></div></div></div></main>",
    "format": "cartoon",
    "surface": "viewer",
    "warm": false

@@ -127,7 +127,8 @@
     "an-acquired-taste": "sillok",
     "knowing-better": "my-tech-of-the-year-2026",
     "local-delicacy": "unnecessary-exertion",
-    "the-good-life-per-night": "i-know-mum"
+    "the-good-life-per-night": "i-know-mum",
+    "playing-house": "nonbinding-input"
   },
   "categories": {
     "8-things-my-husband-doesn-t-know-about-me": "deep",
@@ -317,6 +318,7 @@
     "passport-stamp-archive": "deep",
     "perch-chat": "deep",
     "personal-boundaries": "regular",
+    "playing-house": "regular",
     "portrait-by-ear": "regular",
     "princess-maker": "deep",
     "running-to-the-moon": "deep",
