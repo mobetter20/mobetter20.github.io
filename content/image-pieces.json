@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "local-delicacy",
+      "title": "Local Delicacy",
+      "published_date": "2026-12-31",
+      "image": "/assets/paper/pieces/local-delicacy.webp",
+      "width": 1122,
+      "height": 1402,
+      "alt": "Two residents stare at an 18,000-won bowl of noodles advertised with yen and dollar prices, while two tourists happily eat inside. Caption: Living like a local has become something of a luxury for us locals.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "seoul-crushing-cartoon",
       "title": "Seoul Crushing",
       "published_date": "2026-12-31",
