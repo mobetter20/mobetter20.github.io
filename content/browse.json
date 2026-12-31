@@ -125,7 +125,8 @@
   "place_after": {
     "unnecessary-exertion": "i-cant-watch-tv-without-doing-math",
     "an-acquired-taste": "sillok",
-    "knowing-better": "my-tech-of-the-year-2026"
+    "knowing-better": "my-tech-of-the-year-2026",
+    "local-delicacy": "unnecessary-exertion"
   },
   "categories": {
     "8-things-my-husband-doesn-t-know-about-me": "deep",
@@ -280,6 +281,7 @@
     "little-moon": "regular",
     "livin-la-vida-local": "regular",
     "living-in-the-future-tense": "regular",
+    "local-delicacy": "regular",
     "logical-fallacy-for-winning-at-marriage": "archive",
     "lunaronce": "archive",
     "manage-grudges": "opener",

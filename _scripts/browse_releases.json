@@ -132,7 +132,8 @@
     "an-acquired-taste": "regular",
     "better-late-than-never": "regular",
     "knowing-better": "regular",
-    "seoul-crushing-cartoon": "regular"
+    "seoul-crushing-cartoon": "regular",
+    "local-delicacy": "regular"
   },
   "insertions": {
     "an-objective-assessment": "wireless-charging",
@@ -145,6 +146,7 @@
     "an-acquired-taste": "sillok",
     "better-late-than-never": "wireless-charging",
     "knowing-better": "my-tech-of-the-year-2026",
-    "seoul-crushing-cartoon": "wireless-charging"
+    "seoul-crushing-cartoon": "wireless-charging",
+    "local-delicacy": "unnecessary-exertion"
   }
 }
