@@ -3,6 +3,17 @@
   "fallback_slug": "austen-at-work",
   "pieces": [
     {
+      "slug": "seoul-crushing-cartoon",
+      "title": "Seoul Crushing",
+      "published_date": "2026-12-31",
+      "image": "/assets/paper/pieces/seoul-crushing-cartoon.webp",
+      "width": 1155,
+      "height": 1362,
+      "alt": "A green resident carrying groceries stands outside a brick house on a Seoul street as two visitors photograph the neighbourhood, their phone framing the street without the resident. Caption: Lately, my city feels like a flat the landlord’s started showing people around.",
+      "caption": "",
+      "featured": false
+    },
+    {
       "slug": "knowing-better",
       "title": "Knowing Better",
       "published_date": "2026-12-30",
