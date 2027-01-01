@@ -135,7 +135,8 @@
     "seoul-crushing-cartoon": "regular",
     "local-delicacy": "regular",
     "the-good-life-per-night": "regular",
-    "playing-house": "regular"
+    "playing-house": "regular",
+    "me-vs-me": "deep"
   },
   "insertions": {
     "an-objective-assessment": "wireless-charging",
@@ -151,6 +152,7 @@
     "seoul-crushing-cartoon": "wireless-charging",
     "local-delicacy": "unnecessary-exertion",
     "the-good-life-per-night": "i-know-mum",
-    "playing-house": "nonbinding-input"
+    "playing-house": "nonbinding-input",
+    "me-vs-me": "an-objective-assessment"
   }
 }

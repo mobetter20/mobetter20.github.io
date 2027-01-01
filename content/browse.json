@@ -128,7 +128,8 @@
     "knowing-better": "my-tech-of-the-year-2026",
     "local-delicacy": "unnecessary-exertion",
     "the-good-life-per-night": "i-know-mum",
-    "playing-house": "nonbinding-input"
+    "playing-house": "nonbinding-input",
+    "me-vs-me": "an-objective-assessment"
   },
   "categories": {
     "8-things-my-husband-doesn-t-know-about-me": "deep",
@@ -289,6 +290,7 @@
     "manage-grudges": "opener",
     "management-material": "regular",
     "maternal-override": "opener",
+    "me-vs-me": "deep",
     "metro-match-daily": "deep",
     "mosquito-battle-song": "archive",
     "mug-shot-of-my-desk": "regular",
@@ -1991,6 +1993,15 @@
       "url": "https://sillok.ajin.im/",
       "frame": "/browse/original/sillok/",
       "share_description": "People glimpsed in nearly five centuries of Korea’s royal annals."
+    },
+    "me-vs-me": {
+      "title": "Me vs Me",
+      "group": "Writing",
+      "kind": "Interactive cartoon",
+      "day": "2027-01-01",
+      "url": "/is/writing/me-vs-me/",
+      "frame": "/is/writing/me-vs-me/#browse-view",
+      "share_description": "Me at LV.20 versus me at LV.38. Explore what changes when you level up."
     }
   }
 }
